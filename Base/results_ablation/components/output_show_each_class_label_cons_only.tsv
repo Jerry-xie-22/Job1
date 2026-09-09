@@ -1,0 +1,24 @@
+label_id	label_name	prec	rec	f1
+0	Complain	0.7115	0.6491	0.6789
+1	Praise	0.8889	0.9302	0.9091
+2	Apologise	1.0	0.9259	0.9615
+3	Thank	1.0	1.0	1.0
+4	Criticize	0.5172	0.6522	0.5769
+5	Agree	0.8462	0.9167	0.88
+6	Taunt	0.0	0.0	0.0
+7	Flaunt	0.5714	0.4	0.4706
+8	Joke	0.0	0.0	0.0
+9	Oppose	0.4	0.4	0.4
+10	Comfort	0.6667	0.8889	0.7619
+11	Care	0.9444	0.8947	0.9189
+12	Inform	0.6567	0.7719	0.7097
+13	Advise	0.7308	0.76	0.7451
+14	Arrange	0.64	0.7273	0.6809
+15	Introduce	0.6522	0.7143	0.6818
+16	Leave	0.7895	0.8824	0.8333
+17	Prevent	0.7647	0.8667	0.8125
+18	Greet	0.9167	0.9167	0.9167
+19	Ask for help	0.875	0.7	0.7778
+
+overall		acc	f1	prec	rec	wprec	wrec	wf1
+		0.7506	0.6858	0.6786	0.6998	0.7205	0.7506	0.7325

@@ -302,62 +302,62 @@ class MAG_BERT:
         test_results['best_eval_score'] = round(self.best_eval_score, 4)
         os.makedirs(args.results_path, exist_ok=True)
 
-        # 统计预测标签与真实标签
-        y_true = test_results.get('y_true', [])
-        y_pred = test_results.get('y_pred', [])
-        texts = test_results.get('texts', [])
-        indexes = test_results.get('indexes', [])
+        # # 统计预测标签与真实标签
+        # y_true = test_results.get('y_true', [])
+        # y_pred = test_results.get('y_pred', [])
+        # texts = test_results.get('texts', [])
+        # indexes = test_results.get('indexes', [])
 
-        label_list = args.label_list if hasattr(args, 'label_list') else None
+        # label_list = args.label_list if hasattr(args, 'label_list') else None
 
-        tsv_output_path = os.path.join(
-            args.results_path, f'test_predictions_{args.ablation_mode}.tsv')
-        with open(tsv_output_path, 'w', newline='', encoding='utf-8') as f:
-            writer = csv.writer(f, delimiter='\t')
-            writer.writerow(['index', 'text', 'true_label', 'true_label_id', 'pred_label', 'pred_label_id'])
-            for i in range(len(y_true)):
-                true_label = label_list[y_true[i]] if label_list else str(y_true[i])
-                pred_label = label_list[y_pred[i]] if label_list else str(y_pred[i])
-                text = texts[i] if i < len(texts) else ''
-                idx = indexes[i] if i < len(indexes) else ''
-                writer.writerow([idx, text, true_label, y_true[i], pred_label, y_pred[i]])
+        # tsv_output_path = os.path.join(
+        #     args.results_path, f'test_predictions_{args.ablation_mode}.tsv')
+        # with open(tsv_output_path, 'w', newline='', encoding='utf-8') as f:
+        #     writer = csv.writer(f, delimiter='\t')
+        #     writer.writerow(['index', 'text', 'true_label', 'true_label_id', 'pred_label', 'pred_label_id'])
+        #     for i in range(len(y_true)):
+        #         true_label = label_list[y_true[i]] if label_list else str(y_true[i])
+        #         pred_label = label_list[y_pred[i]] if label_list else str(y_pred[i])
+        #         text = texts[i] if i < len(texts) else ''
+        #         idx = indexes[i] if i < len(indexes) else ''
+        #         writer.writerow([idx, text, true_label, y_true[i], pred_label, y_pred[i]])
 
-        self.logger.info('Test predictions saved to %s', tsv_output_path)
+        # self.logger.info('Test predictions saved to %s', tsv_output_path)
 
 
-        # ---- per-class metrics TSV ----
-        labels = sorted(set(y_true))
-        per_class_prec = precision_score(y_true, y_pred, average=None, labels=labels)
-        per_class_rec = recall_score(y_true, y_pred, average=None, labels=labels)
-        per_class_f1 = f1_score(y_true, y_pred, average=None, labels=labels)
+        # # ---- per-class metrics TSV ----
+        # labels = sorted(set(y_true))
+        # per_class_prec = precision_score(y_true, y_pred, average=None, labels=labels)
+        # per_class_rec = recall_score(y_true, y_pred, average=None, labels=labels)
+        # per_class_f1 = f1_score(y_true, y_pred, average=None, labels=labels)
 
-        each_class_path = os.path.join(
-            args.results_path, f'output_show_each_class_{args.ablation_mode}.tsv')
-        with open(each_class_path, 'w', newline='', encoding='utf-8') as f:
-            writer = csv.writer(f, delimiter='\t')
-            writer.writerow(['label_id', 'label_name', 'prec', 'rec', 'f1'])
-            for idx, label_id in enumerate(labels):
-                name = label_list[label_id] if label_list else str(label_id)
-                writer.writerow([
-                    label_id, name,
-                    round(per_class_prec[idx], 4),
-                    round(per_class_rec[idx], 4),
-                    round(per_class_f1[idx], 4),
-                ])
-            writer.writerow([])
-            writer.writerow(['overall', '', 'acc', 'f1', 'prec', 'rec', 'wprec', 'wrec', 'wf1'])
-            writer.writerow([
-                '', '',
-                round(test_results['acc'], 4),
-                round(test_results['f1'], 4),
-                round(test_results['prec'], 4),
-                round(test_results['rec'], 4),
-                round(test_results['weighted_prec'], 4),
-                round(test_results['weighted_rec'], 4),
-                round(test_results['weighted_f1'], 4),
-            ])
+        # each_class_path = os.path.join(
+        #     args.results_path, f'output_show_each_class_{args.ablation_mode}.tsv')
+        # with open(each_class_path, 'w', newline='', encoding='utf-8') as f:
+        #     writer = csv.writer(f, delimiter='\t')
+        #     writer.writerow(['label_id', 'label_name', 'prec', 'rec', 'f1'])
+        #     for idx, label_id in enumerate(labels):
+        #         name = label_list[label_id] if label_list else str(label_id)
+        #         writer.writerow([
+        #             label_id, name,
+        #             round(per_class_prec[idx], 4),
+        #             round(per_class_rec[idx], 4),
+        #             round(per_class_f1[idx], 4),
+        #         ])
+        #     writer.writerow([])
+        #     writer.writerow(['overall', '', 'acc', 'f1', 'prec', 'rec', 'wprec', 'wrec', 'wf1'])
+        #     writer.writerow([
+        #         '', '',
+        #         round(test_results['acc'], 4),
+        #         round(test_results['f1'], 4),
+        #         round(test_results['prec'], 4),
+        #         round(test_results['rec'], 4),
+        #         round(test_results['weighted_prec'], 4),
+        #         round(test_results['weighted_rec'], 4),
+        #         round(test_results['weighted_f1'], 4),
+        #     ])
 
-        self.logger.info('Per-class metrics saved to %s', each_class_path)
+        # self.logger.info('Per-class metrics saved to %s', each_class_path)
 
         return test_results
 

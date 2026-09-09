@@ -41,7 +41,7 @@ conda activate mvcl-daf
 
 for dataset in "MIntRec2.0"
 do
-    for seed in 2
+    for seed in 4
     do
         python /public/home/202420144954/job1/Basefor2.0/run.py\
             --dataset $dataset \

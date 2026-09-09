@@ -1,7 +1,7 @@
 #!/bin/bash
-#SBATCH --job-name=job2
-#SBATCH --output=seed89_%j.log
-#SBATCH --error=seed89_error%j.log
+#SBATCH --job-name=job1
+#SBATCH --output=seedfinal_%j.log
+#SBATCH --error=seedfinal_error%j.log
 #SBATCH --partition=gpuA800
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=1
@@ -41,7 +41,7 @@ conda activate mvcl-daf
 
 for dataset in "MIntRec"
 do
-    for seed in 3
+    for seed in 6 7
     do
         python /public/home/202420144954/job1/Base/run.py\
             --dataset $dataset \
@@ -54,8 +54,8 @@ do
             --logger_name 'intra_inter_fusion' \
             --log_path '/public/home/202420144954/job1/Base/logs/rerun' \
             --config_file_name 'mag_bert' \
-            --results_file_name 'results_ablation.csv' \
-            --results_path '/public/home/202420144954/job1/Base/results_ablation' \
+            --results_file_name 'results_final.csv' \
+            --results_path '/public/home/202420144954/job1/Base/results_rerun' \
             --video_feats_path 'video_feats.pkl' \
             --audio_feats_path 'audio_feats.pkl' \
             --text_backbone 'bert-large-uncased'

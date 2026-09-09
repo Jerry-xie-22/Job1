@@ -1,0 +1,13 @@
+acc,f1,prec,rec,weighted_f1,weighted_prec,weighted_rec,eval_f1,dataset,method,text_backbone,seed,logger_name,lr,dropout_prob,ablation_mode,weight_decay,num_experts,nheads,n_levels,attn_dropout,embed_dropout
+71.46,66.72,66.81,67.66,70.9,71.55,71.46,0.7168,MIntRec,mag_bert,bert-large-uncased,9,mag_bert_MIntRec_multi-class_9_2026-09-08-22-31-45,2e-05,0.6,full,0.03,2,8,5,0.1,0.2
+73.93,68.53,69.72,69.22,73.13,73.43,73.93,0.7339,MIntRec,mag_bert,bert-large-uncased,9,mag_bert_MIntRec_multi-class_9_2026-09-08-22-35-57,2e-05,0.6,label_cons_only,0.03,2,8,5,0.1,0.2
+71.69,66.92,66.73,67.71,71.14,71.05,71.69,0.7142,MIntRec,mag_bert,bert-large-uncased,9,mag_bert_MIntRec_multi-class_9_2026-09-08-22-39-34,2e-05,0.6,label_classifier_only,0.03,2,8,5,0.1,0.2
+71.91,66.56,70.63,68.03,70.71,72.54,71.91,0.7011,MIntRec,mag_bert,bert-large-uncased,9,mag_bert_MIntRec_multi-class_9_2026-09-08-22-45-27,2e-05,0.6,without_both,0.03,2,8,5,0.1,0.2
+72.81,67.78,66.87,69.72,71.96,72.11,72.81,0.7118,MIntRec,mag_bert,bert-large-uncased,9,mag_bert_MIntRec_multi-class_9_2026-09-08-23-14-18,2.5e-05,0.6,full,0.03,23,8,5,0.1,0.2
+75.06,68.58,67.86,69.98,73.25,72.05,75.06,0.7103,MIntRec,mag_bert,bert-large-uncased,9,mag_bert_MIntRec_multi-class_9_2026-09-08-23-17-46,2.5e-05,0.6,label_cons_only,0.03,23,8,5,0.1,0.2
+27.87,12.16,13.03,17.99,17.33,16.73,27.87,0.1028,MIntRec,mag_bert,bert-large-uncased,9,mag_bert_MIntRec_multi-class_9_2026-09-08-23-20-26,2.5e-05,0.6,label_classifier_only,0.03,23,8,5,0.1,0.2
+18.88,5.73,9.19,9.09,10.13,11.86,18.88,0.0551,MIntRec,mag_bert,bert-large-uncased,9,mag_bert_MIntRec_multi-class_9_2026-09-08-23-22-24,2.5e-05,0.6,without_both,0.03,23,8,5,0.1,0.2
+75.96,72.4,73.38,72.73,75.62,76.4,75.96,0.7308,MIntRec,mag_bert,bert-large-uncased,7,mag_bert_MIntRec_multi-class_7_2026-09-09-09-21-59,2e-05,0.6,full,0.03,2,8,5,0.1,0.2
+76.4,71.29,71.96,72.1,75.59,75.6,76.4,0.7162,MIntRec,mag_bert,bert-large-uncased,7,mag_bert_MIntRec_multi-class_7_2026-09-09-09-34-19,2e-05,0.6,label_cons_only,0.03,2,8,5,0.1,0.2
+73.48,68.92,69.26,69.23,73.17,73.32,73.48,0.7208,MIntRec,mag_bert,bert-large-uncased,7,mag_bert_MIntRec_multi-class_7_2026-09-09-09-38-23,2e-05,0.6,label_classifier_only,0.03,2,8,5,0.1,0.2
+74.61,70.24,70.63,70.75,74.22,74.46,74.61,0.7314,MIntRec,mag_bert,bert-large-uncased,7,mag_bert_MIntRec_multi-class_7_2026-09-09-09-45-21,2e-05,0.6,without_both,0.03,2,8,5,0.1,0.2

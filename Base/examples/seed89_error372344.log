@@ -1,0 +1,63 @@
+============================== Params ==============================
+logger_name: mag_bert_MIntRec_multi-class_9_2026-09-09-00-12-16
+dataset: MIntRec
+data_mode: multi-class
+method: mag_bert
+text_backbone: bert-large-uncased
+seed: 9
+num_workers: 8
+gpu_id: 0
+data_path: /public/home/202420144954/MIntRec-TCLMAP
+train: True
+tune: True
+save_model: False
+save_results: True
+log_path: /public/home/202420144954/job1/Base/logs/rerun
+cache_path: cache
+video_data_path: video_data
+audio_data_path: audio_data
+video_feats_path: video_feats.pkl
+audio_feats_path: audio_feats.pkl
+results_path: /public/home/202420144954/job1/Base/results_ablation
+output_path: outputs
+model_path: models
+config_file_name: mag_bert
+results_file_name: results_ablation.csv
+padding_mode: zero
+padding_loc: end
+need_aligned: True
+eval_monitor: f1
+train_batch_size: 16
+eval_batch_size: 8
+test_batch_size: 8
+wait_patience: 4
+num_train_epochs: 100
+beta_shift: 0.005
+dropout_prob: 0.6
+warmup_proportion: 0.1
+lr: 2e-05
+aligned_method: ctc
+weight_decay: 0.03
+num_experts: 2
+nheads: 8
+n_levels: 5
+attn_dropout: 0.1
+relu_dropout: 0.0
+embed_dropout: 0.2
+res_dropout: 0.1
+attn_mask: True
+pred_output_path: outputs/mag_bert_MIntRec_multi-class_9_2026-09-09-00-12-16
+model_output_path: outputs/mag_bert_MIntRec_multi-class_9_2026-09-09-00-12-16/models
+============================== End Params ==============================
+Generate Text Features Begin...
+Generate Text Features Finished...
+Load Video Features Begin...
+Load Video Features Finished...
+Load Audio Features Begin...
+Load Audio Features Finished...
+Some weights of the model checkpoint at /public/home/202420144954/bert-large-uncased were not used when initializing MAG_BertForSequenceClassification: ['cls.seq_relationship.bias', 'cls.predictions.decoder.weight', 'cls.seq_relationship.weight', 'cls.predictions.transform.LayerNorm.weight', 'cls.predictions.transform.LayerNorm.bias', 'cls.predictions.bias', 'cls.predictions.transform.dense.weight', 'cls.predictions.transform.dense.bias']
+- This IS expected if you are initializing MAG_BertForSequenceClassification from the checkpoint of a model trained on another task or with another architecture (e.g. initializing a BertForSequenceClassification model from a BertForPreTraining model).
+- This IS NOT expected if you are initializing MAG_BertForSequenceClassification from the checkpoint of a model that you expect to be exactly identical (initializing a BertForSequenceClassification model from a BertForSequenceClassification model).
+Some weights of MAG_BertForSequenceClassification were not initialized from the model checkpoint at /public/home/202420144954/bert-large-uncased and are newly initialized: ['bert.MAG.W_hv.weight', 'bert.MAG.W_a.weight', 'bert.MAG.alignNet.ctc_t.pred_output_position_inclu_blank.weight_ih_l1', 'bert.MAG.alignNet.ctc_t.pred_output_position_inclu_blank.bias_ih_l0', 'bert.MAG.alignNet.ctc_a.pred_output_position_inclu_blank.bias_hh_l0', 'classifier.weight', 'bert.MAG.alignNet.ctc_t.pred_output_position_inclu_blank.weight_ih_l0', 'classifier.bias', 'bert.MAG.W_ha.weight', 'bert.MAG.alignNet.ctc_t.pred_output_position_inclu_blank.weight_hh_l1', 'bert.MAG.LayerNorm.bias', 'bert.MAG.alignNet.ctc_a.pred_output_position_inclu_blank.weight_hh_l0', 'bert.MAG.alignNet.ctc_a.pred_output_position_inclu_blank.weight_ih_l0', 'bert.MAG.W_a.bias', 'bert.MAG.alignNet.ctc_a.pred_output_position_inclu_blank.weight_ih_l1', 'bert.MAG.W_ha.bias', 'bert.MAG.alignNet.ctc_v.pred_output_position_inclu_blank.weight_ih_l0', 'bert.MAG.LayerNorm.weight', 'bert.MAG.alignNet.ctc_v.pred_output_position_inclu_blank.weight_hh_l1', 'bert.MAG.W_hv.bias', 'bert.MAG.alignNet.ctc_a.pred_output_position_inclu_blank.weight_hh_l1', 'bert.MAG.W_v.weight', 'bert.MAG.alignNet.ctc_t.pred_output_position_inclu_blank.bias_hh_l1', 'bert.MAG.alignNet.ctc_v.pred_output_position_inclu_blank.bias_hh_l0', 'bert.MAG.W_v.bias', 'bert.MAG.alignNet.ctc_v.pred_output_position_inclu_blank.bias_ih_l1', 'bert.MAG.alignNet.ctc_t.pred_output_position_inclu_blank.bias_hh_l0', 'bert.MAG.alignNet.ctc_v.pred_output_position_inclu_blank.weight_hh_l0', 'bert.MAG.alignNet.ctc_v.pred_output_position_inclu_blank.bias_hh_l1', 'bert.MAG.alignNet.ctc_a.pred_output_position_inclu_blank.bias_ih_l0', 'bert.MAG.alignNet.ctc_t.pred_output_position_inclu_blank.weight_hh_l0', 'bert.MAG.alignNet.ctc_a.pred_output_position_inclu_blank.bias_ih_l1', 'bert.MAG.alignNet.ctc_v.pred_output_position_inclu_blank.weight_ih_l1', 'bert.MAG.alignNet.ctc_a.pred_output_position_inclu_blank.bias_hh_l1', 'bert.MAG.alignNet.ctc_t.pred_output_position_inclu_blank.bias_ih_l1', 'bert.MAG.alignNet.ctc_v.pred_output_position_inclu_blank.bias_ih_l0']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+slurmstepd: error: *** JOB 372344 ON gpu1 CANCELLED AT 2026-09-09T00:12:30 ***

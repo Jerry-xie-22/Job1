@@ -7,7 +7,7 @@ class Param(BaseParam):
     def _get_hyper_parameters(self, args):
         parameters = super()._get_hyper_parameters(args)
         parameters['ablation_mode'] = [
-            'full',
+            # 'full',
             'label_cons_only',
             'label_classifier_only',
             'without_both',

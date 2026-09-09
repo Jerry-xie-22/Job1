@@ -1,0 +1,22 @@
+test_results      acc     f1   prec    rec  ...  nheads  n_levels  attn_dropout  embed_dropout
+0  71.46  66.72  66.81  67.66  ...       8         5           0.1            0.2
+
+[1 rows x 22 columns]
+test_results      acc     f1   prec    rec  ...  nheads  n_levels  attn_dropout  embed_dropout
+0  71.46  66.72  66.81  67.66  ...       8         5           0.1            0.2
+1  73.93  68.53  69.72  69.22  ...       8         5           0.1            0.2
+
+[2 rows x 22 columns]
+test_results      acc     f1   prec    rec  ...  nheads  n_levels  attn_dropout  embed_dropout
+0  71.46  66.72  66.81  67.66  ...       8         5           0.1            0.2
+1  73.93  68.53  69.72  69.22  ...       8         5           0.1            0.2
+2  71.69  66.92  66.73  67.71  ...       8         5           0.1            0.2
+
+[3 rows x 22 columns]
+test_results      acc     f1   prec    rec  ...  nheads  n_levels  attn_dropout  embed_dropout
+0  71.46  66.72  66.81  67.66  ...       8         5           0.1            0.2
+1  73.93  68.53  69.72  69.22  ...       8         5           0.1            0.2
+2  71.69  66.92  66.73  67.71  ...       8         5           0.1            0.2
+3  71.91  66.56  70.63  68.03  ...       8         5           0.1            0.2
+
+[4 rows x 22 columns]

@@ -1,0 +1,5 @@
+acc,f1,prec,rec,weighted_f1,weighted_prec,weighted_rec,eval_f1,dataset,method,text_backbone,seed,logger_name,lr,dropout_prob,weight_decay,num_experts,nheads,n_levels,attn_dropout,embed_dropout
+58.68,52.75,53.22,52.78,58.33,58.32,58.68,0.5093,MIntRec2.0,mag_bert,bert-large-uncased,2,mag_bert_MIntRec2.0_multi-class_2_2026-09-08-14-20-25,4e-06,0.5,0.03,5,8,5,0.1,0.2
+59.17,52.27,52.92,52.62,58.16,57.68,59.17,0.5148,MIntRec2.0,mag_bert,bert-large-uncased,4,mag_bert_MIntRec2.0_multi-class_4_2026-09-09-00-12-58,4e-06,0.5,0.03,0,8,5,0.1,0.2
+59.86,50.19,52.22,50.46,57.83,57.26,59.86,0.4841,MIntRec2.0,mag_bert,bert-large-uncased,4,mag_bert_MIntRec2.0_multi-class_4_2026-09-09-11-41-43,4e-06,0.6,0.03,0,8,5,0.1,0.2
+58.93,51.58,51.89,52.37,57.62,56.91,58.93,0.492,MIntRec2.0,mag_bert,bert-large-uncased,4,mag_bert_MIntRec2.0_multi-class_4_2026-09-09-12-15-53,4e-06,0.6,0.03,4,8,5,0.1,0.2

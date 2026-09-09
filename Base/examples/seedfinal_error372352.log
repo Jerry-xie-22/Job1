@@ -1,0 +1,2784 @@
+============================== Params ==============================
+logger_name: mag_bert_MIntRec_multi-class_6_2026-09-09-01-00-29
+dataset: MIntRec
+data_mode: multi-class
+method: mag_bert
+text_backbone: bert-large-uncased
+seed: 6
+num_workers: 8
+gpu_id: 0
+data_path: /public/home/202420144954/MIntRec-TCLMAP
+train: True
+tune: True
+save_model: False
+save_results: True
+log_path: /public/home/202420144954/job1/Base/logs/rerun
+cache_path: cache
+video_data_path: video_data
+audio_data_path: audio_data
+video_feats_path: video_feats.pkl
+audio_feats_path: audio_feats.pkl
+ablation_mode: full
+label_descriptions_path: /public/home/202420144954/job2/Base_for_emo_mintrec10_c2f_inject_large/data/label_descriptions_mintrec.pt
+results_path: /public/home/202420144954/job1/Base/results_rerun
+output_path: outputs
+model_path: models
+config_file_name: mag_bert
+results_file_name: results_final.csv
+padding_mode: zero
+padding_loc: end
+need_aligned: True
+eval_monitor: f1
+train_batch_size: 16
+eval_batch_size: 8
+test_batch_size: 8
+wait_patience: 4
+num_train_epochs: 100
+beta_shift: 0.005
+dropout_prob: 0.6
+warmup_proportion: 0.1
+lr: 2e-05
+aligned_method: ctc
+weight_decay: 0.03
+num_experts: 0
+nheads: 8
+n_levels: 5
+attn_dropout: 0.1
+relu_dropout: 0.0
+embed_dropout: 0.2
+res_dropout: 0.1
+attn_mask: True
+pred_output_path: outputs/mag_bert_MIntRec_multi-class_6_2026-09-09-01-00-29
+model_output_path: outputs/mag_bert_MIntRec_multi-class_6_2026-09-09-01-00-29/models
+============================== End Params ==============================
+Generate Text Features Begin...
+Generate Text Features Finished...
+Load Video Features Begin...
+Load Video Features Finished...
+Load Audio Features Begin...
+Load Audio Features Finished...
+Some weights of the model checkpoint at /public/home/202420144954/bert-large-uncased were not used when initializing MAG_BertForSequenceClassification: ['cls.predictions.bias', 'cls.predictions.transform.LayerNorm.weight', 'cls.predictions.transform.dense.bias', 'cls.predictions.decoder.weight', 'cls.predictions.transform.LayerNorm.bias', 'cls.seq_relationship.bias', 'cls.predictions.transform.dense.weight', 'cls.seq_relationship.weight']
+- This IS expected if you are initializing MAG_BertForSequenceClassification from the checkpoint of a model trained on another task or with another architecture (e.g. initializing a BertForSequenceClassification model from a BertForPreTraining model).
+- This IS NOT expected if you are initializing MAG_BertForSequenceClassification from the checkpoint of a model that you expect to be exactly identical (initializing a BertForSequenceClassification model from a BertForSequenceClassification model).
+Some weights of MAG_BertForSequenceClassification were not initialized from the model checkpoint at /public/home/202420144954/bert-large-uncased and are newly initialized: ['bert.MAG.W_v.bias', 'bert.MAG.alignNet.ctc_t.pred_output_position_inclu_blank.bias_ih_l1', 'bert.MAG.alignNet.ctc_a.pred_output_position_inclu_blank.bias_hh_l0', 'bert.MAG.alignNet.ctc_v.pred_output_position_inclu_blank.weight_ih_l1', 'bert.MAG.W_a.weight', 'bert.MAG.alignNet.ctc_v.pred_output_position_inclu_blank.bias_hh_l0', 'bert.MAG.alignNet.ctc_t.pred_output_position_inclu_blank.bias_ih_l0', 'bert.MAG.alignNet.ctc_t.pred_output_position_inclu_blank.weight_ih_l0', 'bert.MAG.alignNet.ctc_a.pred_output_position_inclu_blank.weight_hh_l0', 'bert.MAG.W_hv.weight', 'bert.MAG.alignNet.ctc_v.pred_output_position_inclu_blank.weight_hh_l1', 'bert.MAG.alignNet.ctc_t.pred_output_position_inclu_blank.weight_ih_l1', 'bert.MAG.alignNet.ctc_a.pred_output_position_inclu_blank.bias_ih_l0', 'bert.MAG.alignNet.ctc_t.pred_output_position_inclu_blank.weight_hh_l1', 'bert.MAG.alignNet.ctc_v.pred_output_position_inclu_blank.weight_hh_l0', 'bert.MAG.W_ha.weight', 'bert.MAG.W_v.weight', 'bert.MAG.LayerNorm.weight', 'bert.MAG.W_hv.bias', 'bert.MAG.alignNet.ctc_a.pred_output_position_inclu_blank.weight_ih_l0', 'bert.MAG.alignNet.ctc_a.pred_output_position_inclu_blank.weight_hh_l1', 'bert.MAG.alignNet.ctc_v.pred_output_position_inclu_blank.bias_hh_l1', 'bert.MAG.alignNet.ctc_v.pred_output_position_inclu_blank.weight_ih_l0', 'bert.MAG.alignNet.ctc_t.pred_output_position_inclu_blank.bias_hh_l0', 'bert.MAG.alignNet.ctc_a.pred_output_position_inclu_blank.bias_ih_l1', 'bert.MAG.W_ha.bias', 'bert.MAG.alignNet.ctc_a.pred_output_position_inclu_blank.bias_hh_l1', 'classifier.weight', 'bert.MAG.alignNet.ctc_a.pred_output_position_inclu_blank.weight_ih_l1', 'bert.MAG.alignNet.ctc_v.pred_output_position_inclu_blank.bias_ih_l0', 'bert.MAG.LayerNorm.bias', 'bert.MAG.alignNet.ctc_t.pred_output_position_inclu_blank.bias_hh_l1', 'bert.MAG.alignNet.ctc_t.pred_output_position_inclu_blank.weight_hh_l0', 'classifier.bias', 'bert.MAG.alignNet.ctc_v.pred_output_position_inclu_blank.bias_ih_l1', 'bert.MAG.W_a.bias']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+Ablation mode=full, label_classifier=True, label_cons_loss=True
+Multimodal intent recognition begins...
+Training begins...
+Epoch:   0%|          | 0/100 [00:00<?, ?it/s]
+Iteration:   0%|          | 0/84 [00:00<?, ?it/s][A
+Iteration:   1%|          | 1/84 [00:02<03:12,  2.32s/it][A
+Iteration:   2%|▏         | 2/84 [00:02<02:16,  1.66s/it][A
+Iteration:   4%|▎         | 3/84 [00:02<01:37,  1.20s/it][A
+Iteration:   5%|▍         | 4/84 [00:02<01:10,  1.14it/s][A
+Iteration:   6%|▌         | 5/84 [00:02<00:51,  1.54it/s][A
+Iteration:   7%|▋         | 6/84 [00:02<00:38,  2.04it/s][A
+Iteration:   8%|▊         | 7/84 [00:03<00:29,  2.64it/s][A
+Iteration:  10%|▉         | 8/84 [00:03<00:22,  3.32it/s][A
+Iteration:  11%|█         | 9/84 [00:03<00:18,  4.06it/s][A
+Iteration:  12%|█▏        | 10/84 [00:03<00:15,  4.80it/s][A
+Iteration:  13%|█▎        | 11/84 [00:03<00:13,  5.50it/s][A
+Iteration:  14%|█▍        | 12/84 [00:03<00:11,  6.13it/s][A
+Iteration:  15%|█▌        | 13/84 [00:03<00:10,  6.67it/s][A
+Iteration:  17%|█▋        | 14/84 [00:03<00:09,  7.10it/s][A
+Iteration:  18%|█▊        | 15/84 [00:04<00:09,  7.44it/s][A
+Iteration:  19%|█▉        | 16/84 [00:04<00:08,  7.70it/s][A
+Iteration:  20%|██        | 17/84 [00:04<00:08,  7.89it/s][A
+Iteration:  21%|██▏       | 18/84 [00:04<00:08,  8.02it/s][A
+Iteration:  23%|██▎       | 19/84 [00:04<00:07,  8.13it/s][A
+Iteration:  24%|██▍       | 20/84 [00:04<00:07,  8.20it/s][A
+Iteration:  25%|██▌       | 21/84 [00:04<00:07,  8.25it/s][A
+Iteration:  26%|██▌       | 22/84 [00:04<00:07,  8.28it/s][A
+Iteration:  27%|██▋       | 23/84 [00:04<00:07,  8.30it/s][A
+Iteration:  29%|██▊       | 24/84 [00:05<00:07,  8.31it/s][A
+Iteration:  30%|██▉       | 25/84 [00:05<00:07,  8.33it/s][A
+Iteration:  31%|███       | 26/84 [00:05<00:06,  8.34it/s][A
+Iteration:  32%|███▏      | 27/84 [00:05<00:06,  8.35it/s][A
+Iteration:  33%|███▎      | 28/84 [00:05<00:06,  8.36it/s][A
+Iteration:  35%|███▍      | 29/84 [00:05<00:06,  8.36it/s][A
+Iteration:  36%|███▌      | 30/84 [00:05<00:06,  8.36it/s][A
+Iteration:  37%|███▋      | 31/84 [00:05<00:06,  8.36it/s][A
+Iteration:  38%|███▊      | 32/84 [00:06<00:06,  8.36it/s][A
+Iteration:  39%|███▉      | 33/84 [00:06<00:06,  8.36it/s][A
+Iteration:  40%|████      | 34/84 [00:06<00:05,  8.36it/s][A
+Iteration:  42%|████▏     | 35/84 [00:06<00:05,  8.37it/s][A
+Iteration:  43%|████▎     | 36/84 [00:06<00:05,  8.37it/s][A
+Iteration:  44%|████▍     | 37/84 [00:06<00:05,  8.37it/s][A
+Iteration:  45%|████▌     | 38/84 [00:06<00:05,  8.36it/s][A
+Iteration:  46%|████▋     | 39/84 [00:06<00:05,  8.36it/s][A
+Iteration:  48%|████▊     | 40/84 [00:06<00:05,  8.36it/s][A
+Iteration:  49%|████▉     | 41/84 [00:07<00:05,  8.36it/s][A
+Iteration:  50%|█████     | 42/84 [00:07<00:05,  8.37it/s][A
+Iteration:  51%|█████     | 43/84 [00:07<00:04,  8.37it/s][A
+Iteration:  52%|█████▏    | 44/84 [00:07<00:04,  8.36it/s][A
+Iteration:  54%|█████▎    | 45/84 [00:07<00:04,  8.36it/s][A
+Iteration:  55%|█████▍    | 46/84 [00:07<00:04,  8.36it/s][A
+Iteration:  56%|█████▌    | 47/84 [00:07<00:04,  8.36it/s][A
+Iteration:  57%|█████▋    | 48/84 [00:07<00:04,  8.36it/s][A
+Iteration:  58%|█████▊    | 49/84 [00:08<00:04,  8.36it/s][A
+Iteration:  60%|█████▉    | 50/84 [00:08<00:04,  8.36it/s][A
+Iteration:  61%|██████    | 51/84 [00:08<00:03,  8.37it/s][A
+Iteration:  62%|██████▏   | 52/84 [00:08<00:03,  8.36it/s][A
+Iteration:  63%|██████▎   | 53/84 [00:08<00:03,  8.37it/s][A
+Iteration:  64%|██████▍   | 54/84 [00:08<00:03,  8.37it/s][A
+Iteration:  65%|██████▌   | 55/84 [00:08<00:03,  8.36it/s][A
+Iteration:  67%|██████▋   | 56/84 [00:08<00:03,  8.37it/s][A
+Iteration:  68%|██████▊   | 57/84 [00:09<00:03,  8.37it/s][A
+Iteration:  69%|██████▉   | 58/84 [00:09<00:03,  8.37it/s][A
+Iteration:  70%|███████   | 59/84 [00:09<00:02,  8.37it/s][A
+Iteration:  71%|███████▏  | 60/84 [00:09<00:02,  8.37it/s][A
+Iteration:  73%|███████▎  | 61/84 [00:09<00:02,  8.36it/s][A
+Iteration:  74%|███████▍  | 62/84 [00:09<00:02,  8.37it/s][A
+Iteration:  75%|███████▌  | 63/84 [00:09<00:02,  8.36it/s][A
+Iteration:  76%|███████▌  | 64/84 [00:09<00:02,  8.37it/s][A
+Iteration:  77%|███████▋  | 65/84 [00:09<00:02,  8.37it/s][A
+Iteration:  79%|███████▊  | 66/84 [00:10<00:02,  8.37it/s][A
+Iteration:  80%|███████▉  | 67/84 [00:10<00:02,  8.35it/s][A
+Iteration:  81%|████████  | 68/84 [00:10<00:01,  8.37it/s][A
+Iteration:  82%|████████▏ | 69/84 [00:10<00:01,  8.38it/s][A
+Iteration:  83%|████████▎ | 70/84 [00:10<00:01,  8.40it/s][A
+Iteration:  85%|████████▍ | 71/84 [00:10<00:01,  8.41it/s][A
+Iteration:  86%|████████▌ | 72/84 [00:10<00:01,  8.41it/s][A
+Iteration:  87%|████████▋ | 73/84 [00:10<00:01,  8.42it/s][A
+Iteration:  88%|████████▊ | 74/84 [00:11<00:01,  8.42it/s][A
+Iteration:  89%|████████▉ | 75/84 [00:11<00:01,  8.42it/s][A
+Iteration:  90%|█████████ | 76/84 [00:11<00:00,  8.43it/s][A
+Iteration:  92%|█████████▏| 77/84 [00:11<00:00,  8.42it/s][A
+Iteration:  93%|█████████▎| 78/84 [00:11<00:00,  8.43it/s][A
+Iteration:  94%|█████████▍| 79/84 [00:11<00:00,  8.43it/s][A
+Iteration:  95%|█████████▌| 80/84 [00:11<00:00,  8.44it/s][A
+Iteration:  96%|█████████▋| 81/84 [00:11<00:00,  8.44it/s][A
+Iteration:  98%|█████████▊| 82/84 [00:11<00:00,  8.45it/s][A
+Iteration:  99%|█████████▉| 83/84 [00:12<00:00,  8.46it/s][AIteration: 100%|██████████| 84/84 [00:12<00:00,  6.80it/s]
+
+Iteration:   0%|          | 0/56 [00:00<?, ?it/s][A
+Iteration:   2%|▏         | 1/56 [00:00<00:36,  1.52it/s][A
+Iteration:   4%|▎         | 2/56 [00:00<00:27,  1.98it/s][A
+Iteration:  12%|█▎        | 7/56 [00:00<00:17,  2.78it/s][A
+Iteration:  21%|██▏       | 12/56 [00:01<00:11,  3.87it/s][A
+Iteration:  30%|███       | 17/56 [00:01<00:07,  5.32it/s][A
+Iteration:  39%|███▉      | 22/56 [00:01<00:04,  7.23it/s][A
+Iteration:  48%|████▊     | 27/56 [00:01<00:03,  9.65it/s][A
+Iteration:  57%|█████▋    | 32/56 [00:01<00:01, 12.60it/s][A
+Iteration:  66%|██████▌   | 37/56 [00:01<00:01, 16.03it/s][A
+Iteration:  75%|███████▌  | 42/56 [00:01<00:00, 19.69it/s][A
+Iteration:  84%|████████▍ | 47/56 [00:01<00:00, 23.69it/s][A
+Iteration:  93%|█████████▎| 52/56 [00:01<00:00, 27.63it/s][AIteration: 100%|██████████| 56/56 [00:02<00:00, 25.82it/s]
+***** Epoch: 1: Eval results *****
+  train_loss = 7.468
+  cls_loss = 2.9938
+  label_cons_loss = 4.4741
+  best_eval_score = 0.0
+  eval_score = 0.0357
+Epoch:   1%|          | 1/100 [00:14<24:01, 14.56s/it]
+Iteration:   0%|          | 0/84 [00:00<?, ?it/s][A
+Iteration:   1%|          | 1/84 [00:00<01:10,  1.18it/s][A
+Iteration:   2%|▏         | 2/84 [00:01<00:53,  1.52it/s][A
+Iteration:   4%|▎         | 3/84 [00:01<00:40,  2.02it/s][A
+Iteration:   5%|▍         | 4/84 [00:01<00:30,  2.61it/s][A
+Iteration:   6%|▌         | 5/84 [00:01<00:24,  3.28it/s][A
+Iteration:   7%|▋         | 6/84 [00:01<00:19,  4.01it/s][A
+Iteration:   8%|▊         | 7/84 [00:01<00:16,  4.74it/s][A
+Iteration:  10%|▉         | 8/84 [00:01<00:13,  5.44it/s][A
+Iteration:  11%|█         | 9/84 [00:01<00:12,  6.06it/s][A
+Iteration:  12%|█▏        | 10/84 [00:02<00:11,  6.58it/s][A
+Iteration:  13%|█▎        | 11/84 [00:02<00:10,  7.01it/s][A
+Iteration:  14%|█▍        | 12/84 [00:02<00:09,  7.35it/s][A
+Iteration:  15%|█▌        | 13/84 [00:02<00:09,  7.61it/s][A
+Iteration:  17%|█▋        | 14/84 [00:02<00:08,  7.79it/s][A
+Iteration:  18%|█▊        | 15/84 [00:02<00:08,  7.95it/s][A
+Iteration:  19%|█▉        | 16/84 [00:02<00:08,  8.05it/s][A
+Iteration:  20%|██        | 17/84 [00:02<00:08,  8.11it/s][A
+Iteration:  21%|██▏       | 18/84 [00:02<00:08,  8.16it/s][A
+Iteration:  23%|██▎       | 19/84 [00:03<00:07,  8.19it/s][A
+Iteration:  24%|██▍       | 20/84 [00:03<00:07,  8.22it/s][A
+Iteration:  25%|██▌       | 21/84 [00:03<00:07,  8.23it/s][A
+Iteration:  26%|██▌       | 22/84 [00:03<00:07,  8.25it/s][A
+Iteration:  27%|██▋       | 23/84 [00:03<00:07,  8.26it/s][A
+Iteration:  29%|██▊       | 24/84 [00:03<00:07,  8.26it/s][A
+Iteration:  30%|██▉       | 25/84 [00:03<00:07,  8.27it/s][A
+Iteration:  31%|███       | 26/84 [00:03<00:07,  8.27it/s][A
+Iteration:  32%|███▏      | 27/84 [00:04<00:06,  8.28it/s][A
+Iteration:  33%|███▎      | 28/84 [00:04<00:06,  8.27it/s][A
+Iteration:  35%|███▍      | 29/84 [00:04<00:06,  8.28it/s][A
+Iteration:  36%|███▌      | 30/84 [00:04<00:06,  8.28it/s][A
+Iteration:  37%|███▋      | 31/84 [00:04<00:06,  8.29it/s][A
+Iteration:  38%|███▊      | 32/84 [00:04<00:06,  8.28it/s][A
+Iteration:  39%|███▉      | 33/84 [00:04<00:06,  8.28it/s][A
+Iteration:  40%|████      | 34/84 [00:04<00:06,  8.27it/s][A
+Iteration:  42%|████▏     | 35/84 [00:05<00:05,  8.27it/s][A
+Iteration:  43%|████▎     | 36/84 [00:05<00:05,  8.27it/s][A
+Iteration:  44%|████▍     | 37/84 [00:05<00:05,  8.26it/s][A
+Iteration:  45%|████▌     | 38/84 [00:05<00:05,  8.26it/s][A
+Iteration:  46%|████▋     | 39/84 [00:05<00:05,  8.27it/s][A
+Iteration:  48%|████▊     | 40/84 [00:05<00:05,  8.27it/s][A
+Iteration:  49%|████▉     | 41/84 [00:05<00:05,  8.27it/s][A
+Iteration:  50%|█████     | 42/84 [00:05<00:05,  8.27it/s][A
+Iteration:  51%|█████     | 43/84 [00:06<00:04,  8.27it/s][A
+Iteration:  52%|█████▏    | 44/84 [00:06<00:04,  8.27it/s][A
+Iteration:  54%|█████▎    | 45/84 [00:06<00:04,  8.27it/s][A
+Iteration:  55%|█████▍    | 46/84 [00:06<00:04,  8.28it/s][A
+Iteration:  56%|█████▌    | 47/84 [00:06<00:04,  8.28it/s][A
+Iteration:  57%|█████▋    | 48/84 [00:06<00:04,  8.29it/s][A
+Iteration:  58%|█████▊    | 49/84 [00:06<00:04,  8.30it/s][A
+Iteration:  60%|█████▉    | 50/84 [00:06<00:04,  8.30it/s][A
+Iteration:  61%|██████    | 51/84 [00:06<00:03,  8.31it/s][A
+Iteration:  62%|██████▏   | 52/84 [00:07<00:03,  8.30it/s][A
+Iteration:  63%|██████▎   | 53/84 [00:07<00:03,  8.28it/s][A
+Iteration:  64%|██████▍   | 54/84 [00:07<00:03,  8.27it/s][A
+Iteration:  65%|██████▌   | 55/84 [00:07<00:03,  8.28it/s][A
+Iteration:  67%|██████▋   | 56/84 [00:07<00:03,  8.28it/s][A
+Iteration:  68%|██████▊   | 57/84 [00:07<00:03,  8.28it/s][A
+Iteration:  69%|██████▉   | 58/84 [00:07<00:03,  8.27it/s][A
+Iteration:  70%|███████   | 59/84 [00:07<00:03,  8.26it/s][A
+Iteration:  71%|███████▏  | 60/84 [00:08<00:02,  8.27it/s][A
+Iteration:  73%|███████▎  | 61/84 [00:08<00:02,  8.26it/s][A
+Iteration:  74%|███████▍  | 62/84 [00:08<00:02,  8.26it/s][A
+Iteration:  75%|███████▌  | 63/84 [00:08<00:02,  8.26it/s][A
+Iteration:  76%|███████▌  | 64/84 [00:08<00:02,  8.26it/s][A
+Iteration:  77%|███████▋  | 65/84 [00:08<00:02,  8.27it/s][A
+Iteration:  79%|███████▊  | 66/84 [00:08<00:02,  8.26it/s][A
+Iteration:  80%|███████▉  | 67/84 [00:08<00:02,  8.26it/s][A
+Iteration:  81%|████████  | 68/84 [00:09<00:01,  8.27it/s][A
+Iteration:  82%|████████▏ | 69/84 [00:09<00:01,  8.29it/s][A
+Iteration:  83%|████████▎ | 70/84 [00:09<00:01,  8.31it/s][A
+Iteration:  85%|████████▍ | 71/84 [00:09<00:01,  8.33it/s][A
+Iteration:  86%|████████▌ | 72/84 [00:09<00:01,  8.34it/s][A
+Iteration:  87%|████████▋ | 73/84 [00:09<00:01,  8.36it/s][A
+Iteration:  88%|████████▊ | 74/84 [00:09<00:01,  8.38it/s][A
+Iteration:  89%|████████▉ | 75/84 [00:09<00:01,  8.38it/s][A
+Iteration:  90%|█████████ | 76/84 [00:09<00:00,  8.39it/s][A
+Iteration:  92%|█████████▏| 77/84 [00:10<00:00,  8.40it/s][A
+Iteration:  93%|█████████▎| 78/84 [00:10<00:00,  8.40it/s][A
+Iteration:  94%|█████████▍| 79/84 [00:10<00:00,  8.40it/s][A
+Iteration:  95%|█████████▌| 80/84 [00:10<00:00,  8.41it/s][A
+Iteration:  96%|█████████▋| 81/84 [00:10<00:00,  8.40it/s][A
+Iteration:  98%|█████████▊| 82/84 [00:10<00:00,  8.40it/s][A
+Iteration:  99%|█████████▉| 83/84 [00:10<00:00,  8.41it/s][AIteration: 100%|██████████| 84/84 [00:11<00:00,  7.61it/s]
+
+Iteration:   0%|          | 0/56 [00:00<?, ?it/s][A
+Iteration:   2%|▏         | 1/56 [00:00<00:38,  1.45it/s][A
+Iteration:   4%|▎         | 2/56 [00:00<00:28,  1.91it/s][A
+Iteration:  12%|█▎        | 7/56 [00:00<00:18,  2.68it/s][A
+Iteration:  21%|██▏       | 12/56 [00:01<00:11,  3.73it/s][A
+Iteration:  30%|███       | 17/56 [00:01<00:07,  5.14it/s][A
+Iteration:  39%|███▉      | 22/56 [00:01<00:04,  6.99it/s][A
+Iteration:  48%|████▊     | 27/56 [00:01<00:03,  9.35it/s][A
+Iteration:  57%|█████▋    | 32/56 [00:01<00:01, 12.24it/s][A
+Iteration:  66%|██████▌   | 37/56 [00:01<00:01, 15.62it/s][A
+Iteration:  75%|███████▌  | 42/56 [00:01<00:00, 19.38it/s][A
+Iteration:  84%|████████▍ | 47/56 [00:01<00:00, 23.38it/s][A
+Iteration:  93%|█████████▎| 52/56 [00:01<00:00, 27.30it/s][AIteration: 100%|██████████| 56/56 [00:02<00:00, 25.51it/s]
+***** Epoch: 2: Eval results *****
+  train_loss = 6.9796
+  cls_loss = 2.9677
+  label_cons_loss = 4.0118
+  best_eval_score = 0.0357
+  eval_score = 0.1048
+Epoch:   2%|▏         | 2/100 [00:27<23:09, 14.18s/it]
+Iteration:   0%|          | 0/84 [00:00<?, ?it/s][A
+Iteration:   1%|          | 1/84 [00:00<01:07,  1.22it/s][A
+Iteration:   2%|▏         | 2/84 [00:01<00:53,  1.53it/s][A
+Iteration:   4%|▎         | 3/84 [00:01<00:39,  2.03it/s][A
+Iteration:   5%|▍         | 4/84 [00:01<00:30,  2.62it/s][A
+Iteration:   6%|▌         | 5/84 [00:01<00:23,  3.30it/s][A
+Iteration:   7%|▋         | 6/84 [00:01<00:19,  4.03it/s][A
+Iteration:   8%|▊         | 7/84 [00:01<00:16,  4.76it/s][A
+Iteration:  10%|▉         | 8/84 [00:01<00:13,  5.47it/s][A
+Iteration:  11%|█         | 9/84 [00:01<00:12,  6.09it/s][A
+Iteration:  12%|█▏        | 10/84 [00:02<00:11,  6.63it/s][A
+Iteration:  13%|█▎        | 11/84 [00:02<00:10,  7.06it/s][A
+Iteration:  14%|█▍        | 12/84 [00:02<00:09,  7.40it/s][A
+Iteration:  15%|█▌        | 13/84 [00:02<00:09,  7.66it/s][A
+Iteration:  17%|█▋        | 14/84 [00:02<00:08,  7.84it/s][A
+Iteration:  18%|█▊        | 15/84 [00:02<00:08,  7.99it/s][A
+Iteration:  19%|█▉        | 16/84 [00:02<00:08,  8.09it/s][A
+Iteration:  20%|██        | 17/84 [00:02<00:08,  8.15it/s][A
+Iteration:  21%|██▏       | 18/84 [00:03<00:08,  8.21it/s][A
+Iteration:  23%|██▎       | 19/84 [00:03<00:07,  8.26it/s][A
+Iteration:  24%|██▍       | 20/84 [00:03<00:07,  8.28it/s][A
+Iteration:  25%|██▌       | 21/84 [00:03<00:07,  8.30it/s][A
+Iteration:  26%|██▌       | 22/84 [00:03<00:07,  8.31it/s][A
+Iteration:  27%|██▋       | 23/84 [00:03<00:07,  8.31it/s][A
+Iteration:  29%|██▊       | 24/84 [00:03<00:07,  8.31it/s][A
+Iteration:  30%|██▉       | 25/84 [00:03<00:07,  8.32it/s][A
+Iteration:  31%|███       | 26/84 [00:03<00:06,  8.31it/s][A
+Iteration:  32%|███▏      | 27/84 [00:04<00:06,  8.33it/s][A
+Iteration:  33%|███▎      | 28/84 [00:04<00:06,  8.32it/s][A
+Iteration:  35%|███▍      | 29/84 [00:04<00:06,  8.32it/s][A
+Iteration:  36%|███▌      | 30/84 [00:04<00:06,  8.32it/s][A
+Iteration:  37%|███▋      | 31/84 [00:04<00:06,  8.31it/s][A
+Iteration:  38%|███▊      | 32/84 [00:04<00:06,  8.31it/s][A
+Iteration:  39%|███▉      | 33/84 [00:04<00:06,  8.31it/s][A
+Iteration:  40%|████      | 34/84 [00:04<00:06,  8.32it/s][A
+Iteration:  42%|████▏     | 35/84 [00:05<00:05,  8.33it/s][A
+Iteration:  43%|████▎     | 36/84 [00:05<00:05,  8.33it/s][A
+Iteration:  44%|████▍     | 37/84 [00:05<00:05,  8.32it/s][A
+Iteration:  45%|████▌     | 38/84 [00:05<00:05,  8.32it/s][A
+Iteration:  46%|████▋     | 39/84 [00:05<00:05,  8.32it/s][A
+Iteration:  48%|████▊     | 40/84 [00:05<00:05,  8.31it/s][A
+Iteration:  49%|████▉     | 41/84 [00:05<00:05,  8.31it/s][A
+Iteration:  50%|█████     | 42/84 [00:05<00:05,  8.32it/s][A
+Iteration:  51%|█████     | 43/84 [00:06<00:04,  8.31it/s][A
+Iteration:  52%|█████▏    | 44/84 [00:06<00:04,  8.32it/s][A
+Iteration:  54%|█████▎    | 45/84 [00:06<00:04,  8.33it/s][A
+Iteration:  55%|█████▍    | 46/84 [00:06<00:04,  8.32it/s][A
+Iteration:  56%|█████▌    | 47/84 [00:06<00:04,  8.32it/s][A
+Iteration:  57%|█████▋    | 48/84 [00:06<00:04,  8.33it/s][A
+Iteration:  58%|█████▊    | 49/84 [00:06<00:04,  8.32it/s][A
+Iteration:  60%|█████▉    | 50/84 [00:06<00:04,  8.32it/s][A
+Iteration:  61%|██████    | 51/84 [00:06<00:03,  8.32it/s][A
+Iteration:  62%|██████▏   | 52/84 [00:07<00:03,  8.32it/s][A
+Iteration:  63%|██████▎   | 53/84 [00:07<00:03,  8.31it/s][A
+Iteration:  64%|██████▍   | 54/84 [00:07<00:03,  8.32it/s][A
+Iteration:  65%|██████▌   | 55/84 [00:07<00:03,  8.32it/s][A
+Iteration:  67%|██████▋   | 56/84 [00:07<00:03,  8.32it/s][A
+Iteration:  68%|██████▊   | 57/84 [00:07<00:03,  8.31it/s][A
+Iteration:  69%|██████▉   | 58/84 [00:07<00:03,  8.32it/s][A
+Iteration:  70%|███████   | 59/84 [00:07<00:03,  8.33it/s][A
+Iteration:  71%|███████▏  | 60/84 [00:08<00:02,  8.32it/s][A
+Iteration:  73%|███████▎  | 61/84 [00:08<00:02,  8.33it/s][A
+Iteration:  74%|███████▍  | 62/84 [00:08<00:02,  8.33it/s][A
+Iteration:  75%|███████▌  | 63/84 [00:08<00:02,  8.33it/s][A
+Iteration:  76%|███████▌  | 64/84 [00:08<00:02,  8.32it/s][A
+Iteration:  77%|███████▋  | 65/84 [00:08<00:02,  8.33it/s][A
+Iteration:  79%|███████▊  | 66/84 [00:08<00:02,  8.33it/s][A
+Iteration:  80%|███████▉  | 67/84 [00:08<00:02,  8.33it/s][A
+Iteration:  81%|████████  | 68/84 [00:09<00:01,  8.35it/s][A
+Iteration:  82%|████████▏ | 69/84 [00:09<00:01,  8.38it/s][A
+Iteration:  83%|████████▎ | 70/84 [00:09<00:01,  8.40it/s][A
+Iteration:  85%|████████▍ | 71/84 [00:09<00:01,  8.40it/s][A
+Iteration:  86%|████████▌ | 72/84 [00:09<00:01,  8.41it/s][A
+Iteration:  87%|████████▋ | 73/84 [00:09<00:01,  8.42it/s][A
+Iteration:  88%|████████▊ | 74/84 [00:09<00:01,  8.41it/s][A
+Iteration:  89%|████████▉ | 75/84 [00:09<00:01,  8.42it/s][A
+Iteration:  90%|█████████ | 76/84 [00:09<00:00,  8.43it/s][A
+Iteration:  92%|█████████▏| 77/84 [00:10<00:00,  8.42it/s][A
+Iteration:  93%|█████████▎| 78/84 [00:10<00:00,  8.43it/s][A
+Iteration:  94%|█████████▍| 79/84 [00:10<00:00,  8.42it/s][A
+Iteration:  95%|█████████▌| 80/84 [00:10<00:00,  8.42it/s][A
+Iteration:  96%|█████████▋| 81/84 [00:10<00:00,  8.42it/s][A
+Iteration:  98%|█████████▊| 82/84 [00:10<00:00,  8.42it/s][A
+Iteration:  99%|█████████▉| 83/84 [00:10<00:00,  8.43it/s][AIteration: 100%|██████████| 84/84 [00:11<00:00,  7.63it/s]
+
+Iteration:   0%|          | 0/56 [00:00<?, ?it/s][A
+Iteration:   2%|▏         | 1/56 [00:00<00:39,  1.40it/s][A
+Iteration:   4%|▎         | 2/56 [00:00<00:28,  1.88it/s][A
+Iteration:  12%|█▎        | 7/56 [00:00<00:18,  2.64it/s][A
+Iteration:  21%|██▏       | 12/56 [00:01<00:11,  3.67it/s][A
+Iteration:  30%|███       | 17/56 [00:01<00:07,  5.06it/s][A
+Iteration:  39%|███▉      | 22/56 [00:01<00:04,  6.89it/s][A
+Iteration:  48%|████▊     | 27/56 [00:01<00:03,  9.22it/s][A
+Iteration:  57%|█████▋    | 32/56 [00:01<00:01, 12.09it/s][A
+Iteration:  66%|██████▌   | 37/56 [00:01<00:01, 15.44it/s][A
+Iteration:  75%|███████▌  | 42/56 [00:01<00:00, 19.19it/s][A
+Iteration:  84%|████████▍ | 47/56 [00:01<00:00, 23.16it/s][A
+Iteration:  93%|█████████▎| 52/56 [00:01<00:00, 27.11it/s][AIteration: 100%|██████████| 56/56 [00:02<00:00, 25.63it/s]
+***** Epoch: 3: Eval results *****
+  train_loss = 6.7773
+  cls_loss = 2.9308
+  label_cons_loss = 3.8465
+  best_eval_score = 0.1048
+  eval_score = 0.2275
+Epoch:   3%|▎         | 3/100 [00:41<22:27, 13.89s/it]
+Iteration:   0%|          | 0/84 [00:00<?, ?it/s][A
+Iteration:   1%|          | 1/84 [00:00<01:07,  1.22it/s][A
+Iteration:   2%|▏         | 2/84 [00:01<00:52,  1.57it/s][A
+Iteration:   4%|▎         | 3/84 [00:01<00:38,  2.08it/s][A
+Iteration:   5%|▍         | 4/84 [00:01<00:29,  2.68it/s][A
+Iteration:   6%|▌         | 5/84 [00:01<00:23,  3.36it/s][A
+Iteration:   7%|▋         | 6/84 [00:01<00:19,  4.10it/s][A
+Iteration:   8%|▊         | 7/84 [00:01<00:15,  4.83it/s][A
+Iteration:  10%|▉         | 8/84 [00:01<00:13,  5.53it/s][A
+Iteration:  11%|█         | 9/84 [00:01<00:12,  6.15it/s][A
+Iteration:  12%|█▏        | 10/84 [00:01<00:11,  6.67it/s][A
+Iteration:  13%|█▎        | 11/84 [00:02<00:10,  7.10it/s][A
+Iteration:  14%|█▍        | 12/84 [00:02<00:09,  7.42it/s][A
+Iteration:  15%|█▌        | 13/84 [00:02<00:09,  7.67it/s][A
+Iteration:  17%|█▋        | 14/84 [00:02<00:08,  7.85it/s][A
+Iteration:  18%|█▊        | 15/84 [00:02<00:08,  7.98it/s][A
+Iteration:  19%|█▉        | 16/84 [00:02<00:08,  8.09it/s][A
+Iteration:  20%|██        | 17/84 [00:02<00:08,  8.16it/s][A
+Iteration:  21%|██▏       | 18/84 [00:02<00:08,  8.20it/s][A
+Iteration:  23%|██▎       | 19/84 [00:03<00:07,  8.24it/s][A
+Iteration:  24%|██▍       | 20/84 [00:03<00:07,  8.27it/s][A
+Iteration:  25%|██▌       | 21/84 [00:03<00:07,  8.27it/s][A
+Iteration:  26%|██▌       | 22/84 [00:03<00:07,  8.28it/s][A
+Iteration:  27%|██▋       | 23/84 [00:03<00:07,  8.30it/s][A
+Iteration:  29%|██▊       | 24/84 [00:03<00:07,  8.31it/s][A
+Iteration:  30%|██▉       | 25/84 [00:03<00:07,  8.31it/s][A
+Iteration:  31%|███       | 26/84 [00:03<00:06,  8.31it/s][A
+Iteration:  32%|███▏      | 27/84 [00:04<00:06,  8.32it/s][A
+Iteration:  33%|███▎      | 28/84 [00:04<00:06,  8.33it/s][A
+Iteration:  35%|███▍      | 29/84 [00:04<00:06,  8.32it/s][A
+Iteration:  36%|███▌      | 30/84 [00:04<00:06,  8.32it/s][A
+Iteration:  37%|███▋      | 31/84 [00:04<00:06,  8.32it/s][A
+Iteration:  38%|███▊      | 32/84 [00:04<00:06,  8.31it/s][A
+Iteration:  39%|███▉      | 33/84 [00:04<00:06,  8.30it/s][A
+Iteration:  40%|████      | 34/84 [00:04<00:06,  8.30it/s][A
+Iteration:  42%|████▏     | 35/84 [00:04<00:05,  8.29it/s][A
+Iteration:  43%|████▎     | 36/84 [00:05<00:05,  8.29it/s][A
+Iteration:  44%|████▍     | 37/84 [00:05<00:05,  8.30it/s][A
+Iteration:  45%|████▌     | 38/84 [00:05<00:05,  8.30it/s][A
+Iteration:  46%|████▋     | 39/84 [00:05<00:05,  8.31it/s][A
+Iteration:  48%|████▊     | 40/84 [00:05<00:05,  8.32it/s][A
+Iteration:  49%|████▉     | 41/84 [00:05<00:05,  8.33it/s][A
+Iteration:  50%|█████     | 42/84 [00:05<00:05,  8.33it/s][A
+Iteration:  51%|█████     | 43/84 [00:05<00:04,  8.32it/s][A
+Iteration:  52%|█████▏    | 44/84 [00:06<00:04,  8.33it/s][A
+Iteration:  54%|█████▎    | 45/84 [00:06<00:04,  8.32it/s][A
+Iteration:  55%|█████▍    | 46/84 [00:06<00:04,  8.32it/s][A
+Iteration:  56%|█████▌    | 47/84 [00:06<00:04,  8.33it/s][A
+Iteration:  57%|█████▋    | 48/84 [00:06<00:04,  8.34it/s][A
+Iteration:  58%|█████▊    | 49/84 [00:06<00:04,  8.33it/s][A
+Iteration:  60%|█████▉    | 50/84 [00:06<00:04,  8.33it/s][A
+Iteration:  61%|██████    | 51/84 [00:06<00:03,  8.33it/s][A
+Iteration:  62%|██████▏   | 52/84 [00:07<00:03,  8.32it/s][A
+Iteration:  63%|██████▎   | 53/84 [00:07<00:03,  8.32it/s][A
+Iteration:  64%|██████▍   | 54/84 [00:07<00:03,  8.32it/s][A
+Iteration:  65%|██████▌   | 55/84 [00:07<00:03,  8.31it/s][A
+Iteration:  67%|██████▋   | 56/84 [00:07<00:03,  8.32it/s][A
+Iteration:  68%|██████▊   | 57/84 [00:07<00:03,  8.33it/s][A
+Iteration:  69%|██████▉   | 58/84 [00:07<00:03,  8.32it/s][A
+Iteration:  70%|███████   | 59/84 [00:07<00:03,  8.33it/s][A
+Iteration:  71%|███████▏  | 60/84 [00:08<00:02,  8.32it/s][A
+Iteration:  73%|███████▎  | 61/84 [00:08<00:02,  8.32it/s][A
+Iteration:  74%|███████▍  | 62/84 [00:08<00:02,  8.32it/s][A
+Iteration:  75%|███████▌  | 63/84 [00:08<00:02,  8.32it/s][A
+Iteration:  76%|███████▌  | 64/84 [00:08<00:02,  8.33it/s][A
+Iteration:  77%|███████▋  | 65/84 [00:08<00:02,  8.34it/s][A
+Iteration:  79%|███████▊  | 66/84 [00:08<00:02,  8.32it/s][A
+Iteration:  80%|███████▉  | 67/84 [00:08<00:02,  8.32it/s][A
+Iteration:  81%|████████  | 68/84 [00:08<00:01,  8.34it/s][A
+Iteration:  82%|████████▏ | 69/84 [00:09<00:01,  8.35it/s][A
+Iteration:  83%|████████▎ | 70/84 [00:09<00:01,  8.37it/s][A
+Iteration:  85%|████████▍ | 71/84 [00:09<00:01,  8.39it/s][A
+Iteration:  86%|████████▌ | 72/84 [00:09<00:01,  8.40it/s][A
+Iteration:  87%|████████▋ | 73/84 [00:09<00:01,  8.41it/s][A
+Iteration:  88%|████████▊ | 74/84 [00:09<00:01,  8.41it/s][A
+Iteration:  89%|████████▉ | 75/84 [00:09<00:01,  8.42it/s][A
+Iteration:  90%|█████████ | 76/84 [00:09<00:00,  8.43it/s][A
+Iteration:  92%|█████████▏| 77/84 [00:10<00:00,  8.42it/s][A
+Iteration:  93%|█████████▎| 78/84 [00:10<00:00,  8.43it/s][A
+Iteration:  94%|█████████▍| 79/84 [00:10<00:00,  8.43it/s][A
+Iteration:  95%|█████████▌| 80/84 [00:10<00:00,  8.42it/s][A
+Iteration:  96%|█████████▋| 81/84 [00:10<00:00,  8.43it/s][A
+Iteration:  98%|█████████▊| 82/84 [00:10<00:00,  8.43it/s][A
+Iteration:  99%|█████████▉| 83/84 [00:10<00:00,  8.42it/s][AIteration: 100%|██████████| 84/84 [00:10<00:00,  7.67it/s]
+
+Iteration:   0%|          | 0/56 [00:00<?, ?it/s][A
+Iteration:   2%|▏         | 1/56 [00:00<00:37,  1.47it/s][A
+Iteration:   4%|▎         | 2/56 [00:00<00:27,  1.95it/s][A
+Iteration:  12%|█▎        | 7/56 [00:00<00:17,  2.73it/s][A
+Iteration:  21%|██▏       | 12/56 [00:01<00:11,  3.79it/s][A
+Iteration:  30%|███       | 17/56 [00:01<00:07,  5.23it/s][A
+Iteration:  39%|███▉      | 22/56 [00:01<00:04,  7.10it/s][A
+Iteration:  48%|████▊     | 27/56 [00:01<00:03,  9.49it/s][A
+Iteration:  57%|█████▋    | 32/56 [00:01<00:01, 12.41it/s][A
+Iteration:  66%|██████▌   | 37/56 [00:01<00:01, 15.82it/s][A
+Iteration:  75%|███████▌  | 42/56 [00:01<00:00, 19.59it/s][A
+Iteration:  84%|████████▍ | 47/56 [00:01<00:00, 23.58it/s][A
+Iteration:  93%|█████████▎| 52/56 [00:01<00:00, 27.50it/s][AIteration: 100%|██████████| 56/56 [00:02<00:00, 25.51it/s]
+***** Epoch: 4: Eval results *****
+  train_loss = 6.3639
+  cls_loss = 2.8466
+  label_cons_loss = 3.5172
+  best_eval_score = 0.2275
+  eval_score = 0.3733
+Epoch:   4%|▍         | 4/100 [00:54<21:53, 13.68s/it]
+Iteration:   0%|          | 0/84 [00:00<?, ?it/s][A
+Iteration:   1%|          | 1/84 [00:00<01:14,  1.11it/s][A
+Iteration:   2%|▏         | 2/84 [00:01<00:58,  1.41it/s][A
+Iteration:   4%|▎         | 3/84 [00:01<00:43,  1.88it/s][A
+Iteration:   5%|▍         | 4/84 [00:01<00:32,  2.45it/s][A
+Iteration:   6%|▌         | 5/84 [00:01<00:25,  3.11it/s][A
+Iteration:   7%|▋         | 6/84 [00:01<00:20,  3.83it/s][A
+Iteration:   8%|▊         | 7/84 [00:01<00:16,  4.57it/s][A
+Iteration:  10%|▉         | 8/84 [00:01<00:14,  5.28it/s][A
+Iteration:  11%|█         | 9/84 [00:02<00:12,  5.93it/s][A
+Iteration:  12%|█▏        | 10/84 [00:02<00:11,  6.49it/s][A
+Iteration:  13%|█▎        | 11/84 [00:02<00:10,  6.96it/s][A
+Iteration:  14%|█▍        | 12/84 [00:02<00:09,  7.31it/s][A
+Iteration:  15%|█▌        | 13/84 [00:02<00:09,  7.59it/s][A
+Iteration:  17%|█▋        | 14/84 [00:02<00:08,  7.80it/s][A
+Iteration:  18%|█▊        | 15/84 [00:02<00:08,  7.94it/s][A
+Iteration:  19%|█▉        | 16/84 [00:02<00:08,  8.06it/s][A
+Iteration:  20%|██        | 17/84 [00:02<00:08,  8.13it/s][A
+Iteration:  21%|██▏       | 18/84 [00:03<00:08,  8.19it/s][A
+Iteration:  23%|██▎       | 19/84 [00:03<00:07,  8.24it/s][A
+Iteration:  24%|██▍       | 20/84 [00:03<00:07,  8.26it/s][A
+Iteration:  25%|██▌       | 21/84 [00:03<00:07,  8.29it/s][A
+Iteration:  26%|██▌       | 22/84 [00:03<00:07,  8.30it/s][A
+Iteration:  27%|██▋       | 23/84 [00:03<00:07,  8.30it/s][A
+Iteration:  29%|██▊       | 24/84 [00:03<00:07,  8.31it/s][A
+Iteration:  30%|██▉       | 25/84 [00:03<00:07,  8.31it/s][A
+Iteration:  31%|███       | 26/84 [00:04<00:06,  8.31it/s][A
+Iteration:  32%|███▏      | 27/84 [00:04<00:06,  8.32it/s][A
+Iteration:  33%|███▎      | 28/84 [00:04<00:06,  8.32it/s][A
+Iteration:  35%|███▍      | 29/84 [00:04<00:06,  8.31it/s][A
+Iteration:  36%|███▌      | 30/84 [00:04<00:06,  8.32it/s][A
+Iteration:  37%|███▋      | 31/84 [00:04<00:06,  8.32it/s][A
+Iteration:  38%|███▊      | 32/84 [00:04<00:06,  8.32it/s][A
+Iteration:  39%|███▉      | 33/84 [00:04<00:06,  8.32it/s][A
+Iteration:  40%|████      | 34/84 [00:05<00:06,  8.32it/s][A
+Iteration:  42%|████▏     | 35/84 [00:05<00:05,  8.31it/s][A
+Iteration:  43%|████▎     | 36/84 [00:05<00:05,  8.31it/s][A
+Iteration:  44%|████▍     | 37/84 [00:05<00:05,  8.32it/s][A
+Iteration:  45%|████▌     | 38/84 [00:05<00:05,  8.33it/s][A
+Iteration:  46%|████▋     | 39/84 [00:05<00:05,  8.32it/s][A
+Iteration:  48%|████▊     | 40/84 [00:05<00:05,  8.31it/s][A
+Iteration:  49%|████▉     | 41/84 [00:05<00:05,  8.32it/s][A
+Iteration:  50%|█████     | 42/84 [00:05<00:05,  8.33it/s][A
+Iteration:  51%|█████     | 43/84 [00:06<00:04,  8.32it/s][A
+Iteration:  52%|█████▏    | 44/84 [00:06<00:04,  8.33it/s][A
+Iteration:  54%|█████▎    | 45/84 [00:06<00:04,  8.34it/s][A
+Iteration:  55%|█████▍    | 46/84 [00:06<00:04,  8.33it/s][A
+Iteration:  56%|█████▌    | 47/84 [00:06<00:04,  8.32it/s][A
+Iteration:  57%|█████▋    | 48/84 [00:06<00:04,  8.33it/s][A
+Iteration:  58%|█████▊    | 49/84 [00:06<00:04,  8.32it/s][A
+Iteration:  60%|█████▉    | 50/84 [00:06<00:04,  8.32it/s][A
+Iteration:  61%|██████    | 51/84 [00:07<00:03,  8.32it/s][A
+Iteration:  62%|██████▏   | 52/84 [00:07<00:03,  8.31it/s][A
+Iteration:  63%|██████▎   | 53/84 [00:07<00:03,  8.32it/s][A
+Iteration:  64%|██████▍   | 54/84 [00:07<00:03,  8.31it/s][A
+Iteration:  65%|██████▌   | 55/84 [00:07<00:03,  8.31it/s][A
+Iteration:  67%|██████▋   | 56/84 [00:07<00:03,  8.31it/s][A
+Iteration:  68%|██████▊   | 57/84 [00:07<00:03,  8.33it/s][A
+Iteration:  69%|██████▉   | 58/84 [00:07<00:03,  8.34it/s][A
+Iteration:  70%|███████   | 59/84 [00:08<00:02,  8.34it/s][A
+Iteration:  71%|███████▏  | 60/84 [00:08<00:02,  8.34it/s][A
+Iteration:  73%|███████▎  | 61/84 [00:08<00:02,  8.34it/s][A
+Iteration:  74%|███████▍  | 62/84 [00:08<00:02,  8.33it/s][A
+Iteration:  75%|███████▌  | 63/84 [00:08<00:02,  8.33it/s][A
+Iteration:  76%|███████▌  | 64/84 [00:08<00:02,  8.33it/s][A
+Iteration:  77%|███████▋  | 65/84 [00:08<00:02,  8.32it/s][A
+Iteration:  79%|███████▊  | 66/84 [00:08<00:02,  8.33it/s][A
+Iteration:  80%|███████▉  | 67/84 [00:08<00:02,  8.32it/s][A
+Iteration:  81%|████████  | 68/84 [00:09<00:01,  8.32it/s][A
+Iteration:  82%|████████▏ | 69/84 [00:09<00:01,  8.34it/s][A
+Iteration:  83%|████████▎ | 70/84 [00:09<00:01,  8.36it/s][A
+Iteration:  85%|████████▍ | 71/84 [00:09<00:01,  8.38it/s][A
+Iteration:  86%|████████▌ | 72/84 [00:09<00:01,  8.40it/s][A
+Iteration:  87%|████████▋ | 73/84 [00:09<00:01,  8.39it/s][A
+Iteration:  88%|████████▊ | 74/84 [00:09<00:01,  8.41it/s][A
+Iteration:  89%|████████▉ | 75/84 [00:09<00:01,  8.41it/s][A
+Iteration:  90%|█████████ | 76/84 [00:10<00:00,  8.41it/s][A
+Iteration:  92%|█████████▏| 77/84 [00:10<00:00,  8.42it/s][A
+Iteration:  93%|█████████▎| 78/84 [00:10<00:00,  8.42it/s][A
+Iteration:  94%|█████████▍| 79/84 [00:10<00:00,  8.41it/s][A
+Iteration:  95%|█████████▌| 80/84 [00:10<00:00,  8.41it/s][A
+Iteration:  96%|█████████▋| 81/84 [00:10<00:00,  8.42it/s][A
+Iteration:  98%|█████████▊| 82/84 [00:10<00:00,  8.42it/s][A
+Iteration:  99%|█████████▉| 83/84 [00:10<00:00,  8.42it/s][AIteration: 100%|██████████| 84/84 [00:11<00:00,  7.55it/s]
+
+Iteration:   0%|          | 0/56 [00:00<?, ?it/s][A
+Iteration:   2%|▏         | 1/56 [00:00<00:39,  1.41it/s][A
+Iteration:   4%|▎         | 2/56 [00:00<00:28,  1.87it/s][A
+Iteration:  12%|█▎        | 7/56 [00:00<00:18,  2.62it/s][A
+Iteration:  21%|██▏       | 12/56 [00:01<00:12,  3.65it/s][A
+Iteration:  30%|███       | 17/56 [00:01<00:07,  5.04it/s][A
+Iteration:  39%|███▉      | 22/56 [00:01<00:04,  6.86it/s][A
+Iteration:  48%|████▊     | 27/56 [00:01<00:03,  9.18it/s][A
+Iteration:  57%|█████▋    | 32/56 [00:01<00:01, 12.04it/s][A
+Iteration:  66%|██████▌   | 37/56 [00:01<00:01, 15.39it/s][A
+Iteration:  75%|███████▌  | 42/56 [00:01<00:00, 19.12it/s][A
+Iteration:  84%|████████▍ | 47/56 [00:01<00:00, 23.09it/s][A
+Iteration:  93%|█████████▎| 52/56 [00:01<00:00, 27.04it/s][AIteration: 100%|██████████| 56/56 [00:02<00:00, 25.52it/s]
+***** Epoch: 5: Eval results *****
+  train_loss = 5.91
+  cls_loss = 2.7478
+  label_cons_loss = 3.1621
+  best_eval_score = 0.3733
+  eval_score = 0.4419
+Epoch:   5%|▌         | 5/100 [01:07<21:30, 13.59s/it]
+Iteration:   0%|          | 0/84 [00:00<?, ?it/s][A
+Iteration:   1%|          | 1/84 [00:00<01:06,  1.24it/s][A
+Iteration:   2%|▏         | 2/84 [00:01<00:52,  1.56it/s][A
+Iteration:   4%|▎         | 3/84 [00:01<00:39,  2.06it/s][A
+Iteration:   5%|▍         | 4/84 [00:01<00:30,  2.66it/s][A
+Iteration:   6%|▌         | 5/84 [00:01<00:23,  3.34it/s][A
+Iteration:   7%|▋         | 6/84 [00:01<00:19,  4.07it/s][A
+Iteration:   8%|▊         | 7/84 [00:01<00:16,  4.81it/s][A
+Iteration:  10%|▉         | 8/84 [00:01<00:13,  5.51it/s][A
+Iteration:  11%|█         | 9/84 [00:01<00:12,  6.13it/s][A
+Iteration:  12%|█▏        | 10/84 [00:02<00:11,  6.66it/s][A
+Iteration:  13%|█▎        | 11/84 [00:02<00:10,  7.09it/s][A
+Iteration:  14%|█▍        | 12/84 [00:02<00:09,  7.41it/s][A
+Iteration:  15%|█▌        | 13/84 [00:02<00:09,  7.67it/s][A
+Iteration:  17%|█▋        | 14/84 [00:02<00:08,  7.86it/s][A
+Iteration:  18%|█▊        | 15/84 [00:02<00:08,  7.99it/s][A
+Iteration:  19%|█▉        | 16/84 [00:02<00:08,  8.09it/s][A
+Iteration:  20%|██        | 17/84 [00:02<00:08,  8.15it/s][A
+Iteration:  21%|██▏       | 18/84 [00:02<00:08,  8.21it/s][A
+Iteration:  23%|██▎       | 19/84 [00:03<00:07,  8.24it/s][A
+Iteration:  24%|██▍       | 20/84 [00:03<00:07,  8.26it/s][A
+Iteration:  25%|██▌       | 21/84 [00:03<00:07,  8.26it/s][A
+Iteration:  26%|██▌       | 22/84 [00:03<00:07,  8.28it/s][A
+Iteration:  27%|██▋       | 23/84 [00:03<00:07,  8.29it/s][A
+Iteration:  29%|██▊       | 24/84 [00:03<00:07,  8.30it/s][A
+Iteration:  30%|██▉       | 25/84 [00:03<00:07,  8.32it/s][A
+Iteration:  31%|███       | 26/84 [00:03<00:06,  8.32it/s][A
+Iteration:  32%|███▏      | 27/84 [00:04<00:06,  8.32it/s][A
+Iteration:  33%|███▎      | 28/84 [00:04<00:06,  8.32it/s][A
+Iteration:  35%|███▍      | 29/84 [00:04<00:06,  8.31it/s][A
+Iteration:  36%|███▌      | 30/84 [00:04<00:06,  8.32it/s][A
+Iteration:  37%|███▋      | 31/84 [00:04<00:06,  8.32it/s][A
+Iteration:  38%|███▊      | 32/84 [00:04<00:06,  8.32it/s][A
+Iteration:  39%|███▉      | 33/84 [00:04<00:06,  8.32it/s][A
+Iteration:  40%|████      | 34/84 [00:04<00:06,  8.33it/s][A
+Iteration:  42%|████▏     | 35/84 [00:05<00:05,  8.32it/s][A
+Iteration:  43%|████▎     | 36/84 [00:05<00:05,  8.32it/s][A
+Iteration:  44%|████▍     | 37/84 [00:05<00:05,  8.32it/s][A
+Iteration:  45%|████▌     | 38/84 [00:05<00:05,  8.31it/s][A
+Iteration:  46%|████▋     | 39/84 [00:05<00:05,  8.31it/s][A
+Iteration:  48%|████▊     | 40/84 [00:05<00:05,  8.32it/s][A
+Iteration:  49%|████▉     | 41/84 [00:05<00:05,  8.31it/s][A
+Iteration:  50%|█████     | 42/84 [00:05<00:05,  8.32it/s][A
+Iteration:  51%|█████     | 43/84 [00:05<00:04,  8.33it/s][A
+Iteration:  52%|█████▏    | 44/84 [00:06<00:04,  8.32it/s][A
+Iteration:  54%|█████▎    | 45/84 [00:06<00:04,  8.32it/s][A
+Iteration:  55%|█████▍    | 46/84 [00:06<00:04,  8.32it/s][A
+Iteration:  56%|█████▌    | 47/84 [00:06<00:04,  8.32it/s][A
+Iteration:  57%|█████▋    | 48/84 [00:06<00:04,  8.33it/s][A
+Iteration:  58%|█████▊    | 49/84 [00:06<00:04,  8.33it/s][A
+Iteration:  60%|█████▉    | 50/84 [00:06<00:04,  8.34it/s][A
+Iteration:  61%|██████    | 51/84 [00:06<00:03,  8.34it/s][A
+Iteration:  62%|██████▏   | 52/84 [00:07<00:03,  8.33it/s][A
+Iteration:  63%|██████▎   | 53/84 [00:07<00:03,  8.33it/s][A
+Iteration:  64%|██████▍   | 54/84 [00:07<00:03,  8.33it/s][A
+Iteration:  65%|██████▌   | 55/84 [00:07<00:03,  8.33it/s][A
+Iteration:  67%|██████▋   | 56/84 [00:07<00:03,  8.34it/s][A
+Iteration:  68%|██████▊   | 57/84 [00:07<00:03,  8.34it/s][A
+Iteration:  69%|██████▉   | 58/84 [00:07<00:03,  8.33it/s][A
+Iteration:  70%|███████   | 59/84 [00:07<00:03,  8.33it/s][A
+Iteration:  71%|███████▏  | 60/84 [00:08<00:02,  8.33it/s][A
+Iteration:  73%|███████▎  | 61/84 [00:08<00:02,  8.32it/s][A
+Iteration:  74%|███████▍  | 62/84 [00:08<00:02,  8.33it/s][A
+Iteration:  75%|███████▌  | 63/84 [00:08<00:02,  8.33it/s][A
+Iteration:  76%|███████▌  | 64/84 [00:08<00:02,  8.33it/s][A
+Iteration:  77%|███████▋  | 65/84 [00:08<00:02,  8.32it/s][A
+Iteration:  79%|███████▊  | 66/84 [00:08<00:02,  8.31it/s][A
+Iteration:  80%|███████▉  | 67/84 [00:08<00:02,  8.32it/s][A
+Iteration:  81%|████████  | 68/84 [00:08<00:01,  8.34it/s][A
+Iteration:  82%|████████▏ | 69/84 [00:09<00:01,  8.36it/s][A
+Iteration:  83%|████████▎ | 70/84 [00:09<00:01,  8.38it/s][A
+Iteration:  85%|████████▍ | 71/84 [00:09<00:01,  8.40it/s][A
+Iteration:  86%|████████▌ | 72/84 [00:09<00:01,  8.40it/s][A
+Iteration:  87%|████████▋ | 73/84 [00:09<00:01,  8.41it/s][A
+Iteration:  88%|████████▊ | 74/84 [00:09<00:01,  8.42it/s][A
+Iteration:  89%|████████▉ | 75/84 [00:09<00:01,  8.41it/s][A
+Iteration:  90%|█████████ | 76/84 [00:09<00:00,  8.42it/s][A
+Iteration:  92%|█████████▏| 77/84 [00:10<00:00,  8.42it/s][A
+Iteration:  93%|█████████▎| 78/84 [00:10<00:00,  8.42it/s][A
+Iteration:  94%|█████████▍| 79/84 [00:10<00:00,  8.43it/s][A
+Iteration:  95%|█████████▌| 80/84 [00:10<00:00,  8.42it/s][A
+Iteration:  96%|█████████▋| 81/84 [00:10<00:00,  8.43it/s][A
+Iteration:  98%|█████████▊| 82/84 [00:10<00:00,  8.43it/s][A
+Iteration:  99%|█████████▉| 83/84 [00:10<00:00,  8.42it/s][AIteration: 100%|██████████| 84/84 [00:10<00:00,  7.65it/s]
+
+Iteration:   0%|          | 0/56 [00:00<?, ?it/s][A
+Iteration:   2%|▏         | 1/56 [00:00<00:37,  1.47it/s][A
+Iteration:   4%|▎         | 2/56 [00:00<00:27,  1.94it/s][A
+Iteration:  12%|█▎        | 7/56 [00:00<00:18,  2.72it/s][A
+Iteration:  21%|██▏       | 12/56 [00:01<00:11,  3.79it/s][A
+Iteration:  30%|███       | 17/56 [00:01<00:07,  5.22it/s][A
+Iteration:  39%|███▉      | 22/56 [00:01<00:04,  7.09it/s][A
+Iteration:  48%|████▊     | 27/56 [00:01<00:03,  9.47it/s][A
+Iteration:  57%|█████▋    | 32/56 [00:01<00:01, 12.39it/s][A
+Iteration:  66%|██████▌   | 37/56 [00:01<00:01, 15.79it/s][A
+Iteration:  75%|███████▌  | 42/56 [00:01<00:00, 19.55it/s][A
+Iteration:  84%|████████▍ | 47/56 [00:01<00:00, 23.54it/s][A
+Iteration:  93%|█████████▎| 52/56 [00:01<00:00, 27.46it/s][AIteration: 100%|██████████| 56/56 [00:02<00:00, 25.88it/s]
+***** Epoch: 6: Eval results *****
+  train_loss = 5.592
+  cls_loss = 2.6778
+  label_cons_loss = 2.9142
+  best_eval_score = 0.4419
+  eval_score = 0.5405
+Epoch:   6%|▌         | 6/100 [01:20<21:05, 13.47s/it]
+Iteration:   0%|          | 0/84 [00:00<?, ?it/s][A
+Iteration:   1%|          | 1/84 [00:00<01:06,  1.24it/s][A
+Iteration:   2%|▏         | 2/84 [00:01<00:51,  1.58it/s][A
+Iteration:   4%|▎         | 3/84 [00:01<00:38,  2.09it/s][A
+Iteration:   5%|▍         | 4/84 [00:01<00:29,  2.69it/s][A
+Iteration:   6%|▌         | 5/84 [00:01<00:23,  3.38it/s][A
+Iteration:   7%|▋         | 6/84 [00:01<00:18,  4.11it/s][A
+Iteration:   8%|▊         | 7/84 [00:01<00:15,  4.84it/s][A
+Iteration:  10%|▉         | 8/84 [00:01<00:13,  5.54it/s][A
+Iteration:  11%|█         | 9/84 [00:01<00:12,  6.15it/s][A
+Iteration:  12%|█▏        | 10/84 [00:01<00:11,  6.67it/s][A
+Iteration:  13%|█▎        | 11/84 [00:02<00:10,  7.10it/s][A
+Iteration:  14%|█▍        | 12/84 [00:02<00:09,  7.42it/s][A
+Iteration:  15%|█▌        | 13/84 [00:02<00:09,  7.68it/s][A
+Iteration:  17%|█▋        | 14/84 [00:02<00:08,  7.87it/s][A
+Iteration:  18%|█▊        | 15/84 [00:02<00:08,  7.99it/s][A
+Iteration:  19%|█▉        | 16/84 [00:02<00:08,  8.09it/s][A
+Iteration:  20%|██        | 17/84 [00:02<00:08,  8.16it/s][A
+Iteration:  21%|██▏       | 18/84 [00:02<00:08,  8.21it/s][A
+Iteration:  23%|██▎       | 19/84 [00:03<00:07,  8.24it/s][A
+Iteration:  24%|██▍       | 20/84 [00:03<00:07,  8.27it/s][A
+Iteration:  25%|██▌       | 21/84 [00:03<00:07,  8.28it/s][A
+Iteration:  26%|██▌       | 22/84 [00:03<00:07,  8.30it/s][A
+Iteration:  27%|██▋       | 23/84 [00:03<00:07,  8.31it/s][A
+Iteration:  29%|██▊       | 24/84 [00:03<00:07,  8.32it/s][A
+Iteration:  30%|██▉       | 25/84 [00:03<00:07,  8.32it/s][A
+Iteration:  31%|███       | 26/84 [00:03<00:06,  8.32it/s][A
+Iteration:  32%|███▏      | 27/84 [00:04<00:06,  8.32it/s][A
+Iteration:  33%|███▎      | 28/84 [00:04<00:06,  8.32it/s][A
+Iteration:  35%|███▍      | 29/84 [00:04<00:06,  8.33it/s][A
+Iteration:  36%|███▌      | 30/84 [00:04<00:06,  8.33it/s][A
+Iteration:  37%|███▋      | 31/84 [00:04<00:06,  8.32it/s][A
+Iteration:  38%|███▊      | 32/84 [00:04<00:06,  8.33it/s][A
+Iteration:  39%|███▉      | 33/84 [00:04<00:06,  8.32it/s][A
+Iteration:  40%|████      | 34/84 [00:04<00:06,  8.33it/s][A
+Iteration:  42%|████▏     | 35/84 [00:05<00:05,  8.32it/s][A
+Iteration:  43%|████▎     | 36/84 [00:05<00:05,  8.33it/s][A
+Iteration:  44%|████▍     | 37/84 [00:05<00:05,  8.34it/s][A
+Iteration:  45%|████▌     | 38/84 [00:05<00:05,  8.33it/s][A
+Iteration:  46%|████▋     | 39/84 [00:05<00:05,  8.33it/s][A
+Iteration:  48%|████▊     | 40/84 [00:05<00:05,  8.34it/s][A
+Iteration:  49%|████▉     | 41/84 [00:05<00:05,  8.32it/s][A
+Iteration:  50%|█████     | 42/84 [00:05<00:05,  8.33it/s][A
+Iteration:  51%|█████     | 43/84 [00:05<00:04,  8.33it/s][A
+Iteration:  52%|█████▏    | 44/84 [00:06<00:04,  8.33it/s][A
+Iteration:  54%|█████▎    | 45/84 [00:06<00:04,  8.33it/s][A
+Iteration:  55%|█████▍    | 46/84 [00:06<00:04,  8.34it/s][A
+Iteration:  56%|█████▌    | 47/84 [00:06<00:04,  8.33it/s][A
+Iteration:  57%|█████▋    | 48/84 [00:06<00:04,  8.33it/s][A
+Iteration:  58%|█████▊    | 49/84 [00:06<00:04,  8.33it/s][A
+Iteration:  60%|█████▉    | 50/84 [00:06<00:04,  8.33it/s][A
+Iteration:  61%|██████    | 51/84 [00:06<00:03,  8.33it/s][A
+Iteration:  62%|██████▏   | 52/84 [00:07<00:03,  8.33it/s][A
+Iteration:  63%|██████▎   | 53/84 [00:07<00:03,  8.34it/s][A
+Iteration:  64%|██████▍   | 54/84 [00:07<00:03,  8.34it/s][A
+Iteration:  65%|██████▌   | 55/84 [00:07<00:03,  8.32it/s][A
+Iteration:  67%|██████▋   | 56/84 [00:07<00:03,  8.33it/s][A
+Iteration:  68%|██████▊   | 57/84 [00:07<00:03,  8.33it/s][A
+Iteration:  69%|██████▉   | 58/84 [00:07<00:03,  8.32it/s][A
+Iteration:  70%|███████   | 59/84 [00:07<00:03,  8.33it/s][A
+Iteration:  71%|███████▏  | 60/84 [00:08<00:02,  8.33it/s][A
+Iteration:  73%|███████▎  | 61/84 [00:08<00:02,  8.33it/s][A
+Iteration:  74%|███████▍  | 62/84 [00:08<00:02,  8.34it/s][A
+Iteration:  75%|███████▌  | 63/84 [00:08<00:02,  8.33it/s][A
+Iteration:  76%|███████▌  | 64/84 [00:08<00:02,  8.32it/s][A
+Iteration:  77%|███████▋  | 65/84 [00:08<00:02,  8.32it/s][A
+Iteration:  79%|███████▊  | 66/84 [00:08<00:02,  8.32it/s][A
+Iteration:  80%|███████▉  | 67/84 [00:08<00:02,  8.32it/s][A
+Iteration:  81%|████████  | 68/84 [00:08<00:01,  8.34it/s][A
+Iteration:  82%|████████▏ | 69/84 [00:09<00:01,  8.36it/s][A
+Iteration:  83%|████████▎ | 70/84 [00:09<00:01,  8.39it/s][A
+Iteration:  85%|████████▍ | 71/84 [00:09<00:01,  8.40it/s][A
+Iteration:  86%|████████▌ | 72/84 [00:09<00:01,  8.40it/s][A
+Iteration:  87%|████████▋ | 73/84 [00:09<00:01,  8.41it/s][A
+Iteration:  88%|████████▊ | 74/84 [00:09<00:01,  8.42it/s][A
+Iteration:  89%|████████▉ | 75/84 [00:09<00:01,  8.41it/s][A
+Iteration:  90%|█████████ | 76/84 [00:09<00:00,  8.42it/s][A
+Iteration:  92%|█████████▏| 77/84 [00:10<00:00,  8.42it/s][A
+Iteration:  93%|█████████▎| 78/84 [00:10<00:00,  8.41it/s][A
+Iteration:  94%|█████████▍| 79/84 [00:10<00:00,  8.42it/s][A
+Iteration:  95%|█████████▌| 80/84 [00:10<00:00,  8.42it/s][A
+Iteration:  96%|█████████▋| 81/84 [00:10<00:00,  8.42it/s][A
+Iteration:  98%|█████████▊| 82/84 [00:10<00:00,  8.42it/s][A
+Iteration:  99%|█████████▉| 83/84 [00:10<00:00,  8.42it/s][AIteration: 100%|██████████| 84/84 [00:10<00:00,  7.66it/s]
+
+Iteration:   0%|          | 0/56 [00:00<?, ?it/s][A
+Iteration:   2%|▏         | 1/56 [00:00<00:36,  1.49it/s][A
+Iteration:   4%|▎         | 2/56 [00:00<00:27,  1.93it/s][A
+Iteration:  12%|█▎        | 7/56 [00:00<00:18,  2.70it/s][A
+Iteration:  21%|██▏       | 12/56 [00:01<00:11,  3.76it/s][A
+Iteration:  30%|███       | 17/56 [00:01<00:07,  5.19it/s][A
+Iteration:  39%|███▉      | 22/56 [00:01<00:04,  7.05it/s][A
+Iteration:  48%|████▊     | 27/56 [00:01<00:03,  9.43it/s][A
+Iteration:  57%|█████▋    | 32/56 [00:01<00:01, 12.33it/s][A
+Iteration:  66%|██████▌   | 37/56 [00:01<00:01, 15.72it/s][A
+Iteration:  75%|███████▌  | 42/56 [00:01<00:00, 19.47it/s][A
+Iteration:  84%|████████▍ | 47/56 [00:01<00:00, 23.46it/s][A
+Iteration:  93%|█████████▎| 52/56 [00:01<00:00, 27.40it/s][AIteration: 100%|██████████| 56/56 [00:02<00:00, 25.39it/s]
+***** Epoch: 7: Eval results *****
+  train_loss = 5.3028
+  cls_loss = 2.6148
+  label_cons_loss = 2.688
+  best_eval_score = 0.5405
+  eval_score = 0.6081
+Epoch:   7%|▋         | 7/100 [01:34<20:45, 13.39s/it]
+Iteration:   0%|          | 0/84 [00:00<?, ?it/s][A
+Iteration:   1%|          | 1/84 [00:00<01:19,  1.05it/s][A
+Iteration:   2%|▏         | 2/84 [00:01<00:57,  1.42it/s][A
+Iteration:   4%|▎         | 3/84 [00:01<00:42,  1.89it/s][A
+Iteration:   5%|▍         | 4/84 [00:01<00:32,  2.46it/s][A
+Iteration:   6%|▌         | 5/84 [00:01<00:25,  3.11it/s][A
+Iteration:   7%|▋         | 6/84 [00:01<00:20,  3.83it/s][A
+Iteration:   8%|▊         | 7/84 [00:01<00:16,  4.56it/s][A
+Iteration:  10%|▉         | 8/84 [00:01<00:14,  5.27it/s][A
+Iteration:  11%|█         | 9/84 [00:01<00:12,  5.91it/s][A
+Iteration:  12%|█▏        | 10/84 [00:02<00:11,  6.47it/s][A
+Iteration:  13%|█▎        | 11/84 [00:02<00:10,  6.91it/s][A
+Iteration:  14%|█▍        | 12/84 [00:02<00:09,  7.27it/s][A
+Iteration:  15%|█▌        | 13/84 [00:02<00:09,  7.55it/s][A
+Iteration:  17%|█▋        | 14/84 [00:02<00:09,  7.75it/s][A
+Iteration:  18%|█▊        | 15/84 [00:02<00:08,  7.90it/s][A
+Iteration:  19%|█▉        | 16/84 [00:02<00:08,  8.01it/s][A
+Iteration:  20%|██        | 17/84 [00:02<00:08,  8.08it/s][A
+Iteration:  21%|██▏       | 18/84 [00:03<00:08,  8.13it/s][A
+Iteration:  23%|██▎       | 19/84 [00:03<00:07,  8.17it/s][A
+Iteration:  24%|██▍       | 20/84 [00:03<00:07,  8.21it/s][A
+Iteration:  25%|██▌       | 21/84 [00:03<00:07,  8.23it/s][A
+Iteration:  26%|██▌       | 22/84 [00:03<00:07,  8.24it/s][A
+Iteration:  27%|██▋       | 23/84 [00:03<00:07,  8.24it/s][A
+Iteration:  29%|██▊       | 24/84 [00:03<00:07,  8.25it/s][A
+Iteration:  30%|██▉       | 25/84 [00:03<00:07,  8.26it/s][A
+Iteration:  31%|███       | 26/84 [00:03<00:07,  8.26it/s][A
+Iteration:  32%|███▏      | 27/84 [00:04<00:06,  8.26it/s][A
+Iteration:  33%|███▎      | 28/84 [00:04<00:06,  8.27it/s][A
+Iteration:  35%|███▍      | 29/84 [00:04<00:06,  8.27it/s][A
+Iteration:  36%|███▌      | 30/84 [00:04<00:06,  8.28it/s][A
+Iteration:  37%|███▋      | 31/84 [00:04<00:06,  8.28it/s][A
+Iteration:  38%|███▊      | 32/84 [00:04<00:06,  8.28it/s][A
+Iteration:  39%|███▉      | 33/84 [00:04<00:06,  8.28it/s][A
+Iteration:  40%|████      | 34/84 [00:04<00:06,  8.28it/s][A
+Iteration:  42%|████▏     | 35/84 [00:05<00:05,  8.28it/s][A
+Iteration:  43%|████▎     | 36/84 [00:05<00:05,  8.28it/s][A
+Iteration:  44%|████▍     | 37/84 [00:05<00:05,  8.28it/s][A
+Iteration:  45%|████▌     | 38/84 [00:05<00:05,  8.28it/s][A
+Iteration:  46%|████▋     | 39/84 [00:05<00:05,  8.27it/s][A
+Iteration:  48%|████▊     | 40/84 [00:05<00:05,  8.28it/s][A
+Iteration:  49%|████▉     | 41/84 [00:05<00:05,  8.27it/s][A
+Iteration:  50%|█████     | 42/84 [00:05<00:05,  8.27it/s][A
+Iteration:  51%|█████     | 43/84 [00:06<00:04,  8.28it/s][A
+Iteration:  52%|█████▏    | 44/84 [00:06<00:04,  8.28it/s][A
+Iteration:  54%|█████▎    | 45/84 [00:06<00:04,  8.28it/s][A
+Iteration:  55%|█████▍    | 46/84 [00:06<00:04,  8.29it/s][A
+Iteration:  56%|█████▌    | 47/84 [00:06<00:04,  8.28it/s][A
+Iteration:  57%|█████▋    | 48/84 [00:06<00:04,  8.28it/s][A
+Iteration:  58%|█████▊    | 49/84 [00:06<00:04,  8.28it/s][A
+Iteration:  60%|█████▉    | 50/84 [00:06<00:04,  8.28it/s][A
+Iteration:  61%|██████    | 51/84 [00:07<00:03,  8.28it/s][A
+Iteration:  62%|██████▏   | 52/84 [00:07<00:03,  8.28it/s][A
+Iteration:  63%|██████▎   | 53/84 [00:07<00:03,  8.28it/s][A
+Iteration:  64%|██████▍   | 54/84 [00:07<00:03,  8.30it/s][A
+Iteration:  65%|██████▌   | 55/84 [00:07<00:03,  8.30it/s][A
+Iteration:  67%|██████▋   | 56/84 [00:07<00:03,  8.31it/s][A
+Iteration:  68%|██████▊   | 57/84 [00:07<00:03,  8.31it/s][A
+Iteration:  69%|██████▉   | 58/84 [00:07<00:03,  8.30it/s][A
+Iteration:  70%|███████   | 59/84 [00:07<00:03,  8.27it/s][A
+Iteration:  71%|███████▏  | 60/84 [00:08<00:02,  8.26it/s][A
+Iteration:  73%|███████▎  | 61/84 [00:08<00:02,  8.25it/s][A
+Iteration:  74%|███████▍  | 62/84 [00:08<00:02,  8.26it/s][A
+Iteration:  75%|███████▌  | 63/84 [00:08<00:02,  8.26it/s][A
+Iteration:  76%|███████▌  | 64/84 [00:08<00:02,  8.27it/s][A
+Iteration:  77%|███████▋  | 65/84 [00:08<00:02,  8.27it/s][A
+Iteration:  79%|███████▊  | 66/84 [00:08<00:02,  8.27it/s][A
+Iteration:  80%|███████▉  | 67/84 [00:08<00:02,  8.27it/s][A
+Iteration:  81%|████████  | 68/84 [00:09<00:01,  8.28it/s][A
+Iteration:  82%|████████▏ | 69/84 [00:09<00:01,  8.29it/s][A
+Iteration:  83%|████████▎ | 70/84 [00:09<00:01,  8.30it/s][A
+Iteration:  85%|████████▍ | 71/84 [00:09<00:01,  8.31it/s][A
+Iteration:  86%|████████▌ | 72/84 [00:09<00:01,  8.31it/s][A
+Iteration:  87%|████████▋ | 73/84 [00:09<00:01,  8.31it/s][A
+Iteration:  88%|████████▊ | 74/84 [00:09<00:01,  8.30it/s][A
+Iteration:  89%|████████▉ | 75/84 [00:09<00:01,  8.31it/s][A
+Iteration:  90%|█████████ | 76/84 [00:10<00:00,  8.32it/s][A
+Iteration:  92%|█████████▏| 77/84 [00:10<00:00,  8.35it/s][A
+Iteration:  93%|█████████▎| 78/84 [00:10<00:00,  8.38it/s][A
+Iteration:  94%|█████████▍| 79/84 [00:10<00:00,  8.38it/s][A
+Iteration:  95%|█████████▌| 80/84 [00:10<00:00,  8.40it/s][A
+Iteration:  96%|█████████▋| 81/84 [00:10<00:00,  8.40it/s][A
+Iteration:  98%|█████████▊| 82/84 [00:10<00:00,  8.41it/s][A
+Iteration:  99%|█████████▉| 83/84 [00:10<00:00,  8.42it/s][AIteration: 100%|██████████| 84/84 [00:11<00:00,  7.59it/s]
+
+Iteration:   0%|          | 0/56 [00:00<?, ?it/s][A
+Iteration:   2%|▏         | 1/56 [00:00<00:37,  1.47it/s][A
+Iteration:   4%|▎         | 2/56 [00:00<00:28,  1.92it/s][A
+Iteration:  12%|█▎        | 7/56 [00:00<00:18,  2.69it/s][A
+Iteration:  21%|██▏       | 12/56 [00:01<00:11,  3.75it/s][A
+Iteration:  30%|███       | 17/56 [00:01<00:07,  5.16it/s][A
+Iteration:  39%|███▉      | 22/56 [00:01<00:04,  7.00it/s][A
+Iteration:  48%|████▊     | 27/56 [00:01<00:03,  9.36it/s][A
+Iteration:  57%|█████▋    | 32/56 [00:01<00:01, 12.25it/s][A
+Iteration:  66%|██████▌   | 37/56 [00:01<00:01, 15.63it/s][A
+Iteration:  75%|███████▌  | 42/56 [00:01<00:00, 19.38it/s][A
+Iteration:  84%|████████▍ | 47/56 [00:01<00:00, 23.36it/s][A
+Iteration:  93%|█████████▎| 52/56 [00:01<00:00, 27.30it/s][AIteration: 100%|██████████| 56/56 [00:02<00:00, 25.36it/s]
+***** Epoch: 8: Eval results *****
+  train_loss = 5.0852
+  cls_loss = 2.5679
+  label_cons_loss = 2.5173
+  best_eval_score = 0.6081
+  eval_score = 0.6463
+Epoch:   8%|▊         | 8/100 [01:47<20:29, 13.37s/it]
+Iteration:   0%|          | 0/84 [00:00<?, ?it/s][A
+Iteration:   1%|          | 1/84 [00:00<01:06,  1.24it/s][A
+Iteration:   2%|▏         | 2/84 [00:01<00:51,  1.60it/s][A
+Iteration:   4%|▎         | 3/84 [00:01<00:38,  2.11it/s][A
+Iteration:   5%|▍         | 4/84 [00:01<00:29,  2.72it/s][A
+Iteration:   6%|▌         | 5/84 [00:01<00:23,  3.40it/s][A
+Iteration:   7%|▋         | 6/84 [00:01<00:18,  4.14it/s][A
+Iteration:   8%|▊         | 7/84 [00:01<00:15,  4.88it/s][A
+Iteration:  10%|▉         | 8/84 [00:01<00:13,  5.56it/s][A
+Iteration:  11%|█         | 9/84 [00:01<00:12,  6.18it/s][A
+Iteration:  12%|█▏        | 10/84 [00:01<00:11,  6.70it/s][A
+Iteration:  13%|█▎        | 11/84 [00:02<00:10,  7.11it/s][A
+Iteration:  14%|█▍        | 12/84 [00:02<00:09,  7.43it/s][A
+Iteration:  15%|█▌        | 13/84 [00:02<00:09,  7.67it/s][A
+Iteration:  17%|█▋        | 14/84 [00:02<00:08,  7.85it/s][A
+Iteration:  18%|█▊        | 15/84 [00:02<00:08,  7.99it/s][A
+Iteration:  19%|█▉        | 16/84 [00:02<00:08,  8.09it/s][A
+Iteration:  20%|██        | 17/84 [00:02<00:08,  8.14it/s][A
+Iteration:  21%|██▏       | 18/84 [00:02<00:08,  8.20it/s][A
+Iteration:  23%|██▎       | 19/84 [00:03<00:07,  8.23it/s][A
+Iteration:  24%|██▍       | 20/84 [00:03<00:07,  8.26it/s][A
+Iteration:  25%|██▌       | 21/84 [00:03<00:07,  8.28it/s][A
+Iteration:  26%|██▌       | 22/84 [00:03<00:07,  8.30it/s][A
+Iteration:  27%|██▋       | 23/84 [00:03<00:07,  8.30it/s][A
+Iteration:  29%|██▊       | 24/84 [00:03<00:07,  8.31it/s][A
+Iteration:  30%|██▉       | 25/84 [00:03<00:07,  8.31it/s][A
+Iteration:  31%|███       | 26/84 [00:03<00:06,  8.32it/s][A
+Iteration:  32%|███▏      | 27/84 [00:04<00:06,  8.31it/s][A
+Iteration:  33%|███▎      | 28/84 [00:04<00:06,  8.30it/s][A
+Iteration:  35%|███▍      | 29/84 [00:04<00:06,  8.31it/s][A
+Iteration:  36%|███▌      | 30/84 [00:04<00:06,  8.32it/s][A
+Iteration:  37%|███▋      | 31/84 [00:04<00:06,  8.32it/s][A
+Iteration:  38%|███▊      | 32/84 [00:04<00:06,  8.33it/s][A
+Iteration:  39%|███▉      | 33/84 [00:04<00:06,  8.33it/s][A
+Iteration:  40%|████      | 34/84 [00:04<00:06,  8.32it/s][A
+Iteration:  42%|████▏     | 35/84 [00:04<00:05,  8.32it/s][A
+Iteration:  43%|████▎     | 36/84 [00:05<00:05,  8.32it/s][A
+Iteration:  44%|████▍     | 37/84 [00:05<00:05,  8.31it/s][A
+Iteration:  45%|████▌     | 38/84 [00:05<00:05,  8.33it/s][A
+Iteration:  46%|████▋     | 39/84 [00:05<00:05,  8.32it/s][A
+Iteration:  48%|████▊     | 40/84 [00:05<00:05,  8.32it/s][A
+Iteration:  49%|████▉     | 41/84 [00:05<00:05,  8.33it/s][A
+Iteration:  50%|█████     | 42/84 [00:05<00:05,  8.32it/s][A
+Iteration:  51%|█████     | 43/84 [00:05<00:04,  8.33it/s][A
+Iteration:  52%|█████▏    | 44/84 [00:06<00:04,  8.32it/s][A
+Iteration:  54%|█████▎    | 45/84 [00:06<00:04,  8.32it/s][A
+Iteration:  55%|█████▍    | 46/84 [00:06<00:04,  8.33it/s][A
+Iteration:  56%|█████▌    | 47/84 [00:06<00:04,  8.34it/s][A
+Iteration:  57%|█████▋    | 48/84 [00:06<00:04,  8.32it/s][A
+Iteration:  58%|█████▊    | 49/84 [00:06<00:04,  8.33it/s][A
+Iteration:  60%|█████▉    | 50/84 [00:06<00:04,  8.33it/s][A
+Iteration:  61%|██████    | 51/84 [00:06<00:03,  8.33it/s][A
+Iteration:  62%|██████▏   | 52/84 [00:07<00:03,  8.33it/s][A
+Iteration:  63%|██████▎   | 53/84 [00:07<00:03,  8.33it/s][A
+Iteration:  64%|██████▍   | 54/84 [00:07<00:03,  8.33it/s][A
+Iteration:  65%|██████▌   | 55/84 [00:07<00:03,  8.33it/s][A
+Iteration:  67%|██████▋   | 56/84 [00:07<00:03,  8.33it/s][A
+Iteration:  68%|██████▊   | 57/84 [00:07<00:03,  8.32it/s][A
+Iteration:  69%|██████▉   | 58/84 [00:07<00:03,  8.32it/s][A
+Iteration:  70%|███████   | 59/84 [00:07<00:03,  8.32it/s][A
+Iteration:  71%|███████▏  | 60/84 [00:07<00:02,  8.32it/s][A
+Iteration:  73%|███████▎  | 61/84 [00:08<00:02,  8.33it/s][A
+Iteration:  74%|███████▍  | 62/84 [00:08<00:02,  8.33it/s][A
+Iteration:  75%|███████▌  | 63/84 [00:08<00:02,  8.34it/s][A
+Iteration:  76%|███████▌  | 64/84 [00:08<00:02,  8.34it/s][A
+Iteration:  77%|███████▋  | 65/84 [00:08<00:02,  8.33it/s][A
+Iteration:  79%|███████▊  | 66/84 [00:08<00:02,  8.33it/s][A
+Iteration:  80%|███████▉  | 67/84 [00:08<00:02,  8.33it/s][A
+Iteration:  81%|████████  | 68/84 [00:08<00:01,  8.34it/s][A
+Iteration:  82%|████████▏ | 69/84 [00:09<00:01,  8.37it/s][A
+Iteration:  83%|████████▎ | 70/84 [00:09<00:01,  8.39it/s][A
+Iteration:  85%|████████▍ | 71/84 [00:09<00:01,  8.39it/s][A
+Iteration:  86%|████████▌ | 72/84 [00:09<00:01,  8.39it/s][A
+Iteration:  87%|████████▋ | 73/84 [00:09<00:01,  8.41it/s][A
+Iteration:  88%|████████▊ | 74/84 [00:09<00:01,  8.40it/s][A
+Iteration:  89%|████████▉ | 75/84 [00:09<00:01,  8.41it/s][A
+Iteration:  90%|█████████ | 76/84 [00:09<00:00,  8.41it/s][A
+Iteration:  92%|█████████▏| 77/84 [00:10<00:00,  8.42it/s][A
+Iteration:  93%|█████████▎| 78/84 [00:10<00:00,  8.43it/s][A
+Iteration:  94%|█████████▍| 79/84 [00:10<00:00,  8.42it/s][A
+Iteration:  95%|█████████▌| 80/84 [00:10<00:00,  8.43it/s][A
+Iteration:  96%|█████████▋| 81/84 [00:10<00:00,  8.43it/s][A
+Iteration:  98%|█████████▊| 82/84 [00:10<00:00,  8.42it/s][A
+Iteration:  99%|█████████▉| 83/84 [00:10<00:00,  8.42it/s][AIteration: 100%|██████████| 84/84 [00:10<00:00,  7.68it/s]
+
+Iteration:   0%|          | 0/56 [00:00<?, ?it/s][A
+Iteration:   2%|▏         | 1/56 [00:00<00:39,  1.38it/s][A
+Iteration:   5%|▌         | 3/56 [00:00<00:27,  1.90it/s][A
+Iteration:  14%|█▍        | 8/56 [00:00<00:17,  2.67it/s][A
+Iteration:  23%|██▎       | 13/56 [00:01<00:11,  3.71it/s][A
+Iteration:  32%|███▏      | 18/56 [00:01<00:07,  5.12it/s][A
+Iteration:  41%|████      | 23/56 [00:01<00:04,  6.96it/s][A
+Iteration:  50%|█████     | 28/56 [00:01<00:03,  9.31it/s][A
+Iteration:  59%|█████▉    | 33/56 [00:01<00:01, 12.19it/s][A
+Iteration:  68%|██████▊   | 38/56 [00:01<00:01, 15.56it/s][A
+Iteration:  77%|███████▋  | 43/56 [00:01<00:00, 19.32it/s][A
+Iteration:  86%|████████▌ | 48/56 [00:01<00:00, 23.29it/s][A
+Iteration:  95%|█████████▍| 53/56 [00:01<00:00, 27.22it/s][AIteration: 100%|██████████| 56/56 [00:02<00:00, 25.51it/s]
+***** Epoch: 9: Eval results *****
+  train_loss = 4.9345
+  cls_loss = 2.5361
+  label_cons_loss = 2.3984
+  best_eval_score = 0.6463
+  eval_score = 0.6533
+Epoch:   9%|▉         | 9/100 [02:00<20:11, 13.31s/it]
+Iteration:   0%|          | 0/84 [00:00<?, ?it/s][A
+Iteration:   1%|          | 1/84 [00:00<01:08,  1.21it/s][A
+Iteration:   2%|▏         | 2/84 [00:01<00:53,  1.53it/s][A
+Iteration:   4%|▎         | 3/84 [00:01<00:39,  2.03it/s][A
+Iteration:   5%|▍         | 4/84 [00:01<00:30,  2.62it/s][A
+Iteration:   6%|▌         | 5/84 [00:01<00:23,  3.30it/s][A
+Iteration:   7%|▋         | 6/84 [00:01<00:19,  4.02it/s][A
+Iteration:   8%|▊         | 7/84 [00:01<00:16,  4.75it/s][A
+Iteration:  10%|▉         | 8/84 [00:01<00:13,  5.45it/s][A
+Iteration:  11%|█         | 9/84 [00:01<00:12,  6.08it/s][A
+Iteration:  12%|█▏        | 10/84 [00:02<00:11,  6.60it/s][A
+Iteration:  13%|█▎        | 11/84 [00:02<00:10,  7.03it/s][A
+Iteration:  14%|█▍        | 12/84 [00:02<00:09,  7.37it/s][A
+Iteration:  15%|█▌        | 13/84 [00:02<00:09,  7.63it/s][A
+Iteration:  17%|█▋        | 14/84 [00:02<00:08,  7.82it/s][A
+Iteration:  18%|█▊        | 15/84 [00:02<00:08,  7.95it/s][A
+Iteration:  19%|█▉        | 16/84 [00:02<00:08,  8.05it/s][A
+Iteration:  20%|██        | 17/84 [00:02<00:08,  8.14it/s][A
+Iteration:  21%|██▏       | 18/84 [00:03<00:08,  8.19it/s][A
+Iteration:  23%|██▎       | 19/84 [00:03<00:07,  8.22it/s][A
+Iteration:  24%|██▍       | 20/84 [00:03<00:07,  8.25it/s][A
+Iteration:  25%|██▌       | 21/84 [00:03<00:07,  8.26it/s][A
+Iteration:  26%|██▌       | 22/84 [00:03<00:07,  8.27it/s][A
+Iteration:  27%|██▋       | 23/84 [00:03<00:07,  8.29it/s][A
+Iteration:  29%|██▊       | 24/84 [00:03<00:07,  8.29it/s][A
+Iteration:  30%|██▉       | 25/84 [00:03<00:07,  8.30it/s][A
+Iteration:  31%|███       | 26/84 [00:03<00:06,  8.29it/s][A
+Iteration:  32%|███▏      | 27/84 [00:04<00:06,  8.29it/s][A
+Iteration:  33%|███▎      | 28/84 [00:04<00:06,  8.29it/s][A
+Iteration:  35%|███▍      | 29/84 [00:04<00:07,  6.96it/s][A
+Iteration:  36%|███▌      | 30/84 [00:04<00:07,  7.32it/s][A
+Iteration:  37%|███▋      | 31/84 [00:04<00:06,  7.59it/s][A
+Iteration:  38%|███▊      | 32/84 [00:04<00:06,  7.79it/s][A
+Iteration:  39%|███▉      | 33/84 [00:04<00:06,  7.93it/s][A
+Iteration:  40%|████      | 34/84 [00:05<00:06,  8.03it/s][A
+Iteration:  42%|████▏     | 35/84 [00:05<00:06,  8.11it/s][A
+Iteration:  43%|████▎     | 36/84 [00:05<00:05,  8.16it/s][A
+Iteration:  44%|████▍     | 37/84 [00:05<00:05,  8.21it/s][A
+Iteration:  45%|████▌     | 38/84 [00:05<00:05,  8.24it/s][A
+Iteration:  46%|████▋     | 39/84 [00:05<00:05,  8.25it/s][A
+Iteration:  48%|████▊     | 40/84 [00:05<00:05,  8.27it/s][A
+Iteration:  49%|████▉     | 41/84 [00:05<00:05,  8.28it/s][A
+Iteration:  50%|█████     | 42/84 [00:05<00:05,  8.28it/s][A
+Iteration:  51%|█████     | 43/84 [00:06<00:04,  8.28it/s][A
+Iteration:  52%|█████▏    | 44/84 [00:06<00:04,  8.28it/s][A
+Iteration:  54%|█████▎    | 45/84 [00:06<00:04,  8.29it/s][A
+Iteration:  55%|█████▍    | 46/84 [00:06<00:04,  8.29it/s][A
+Iteration:  56%|█████▌    | 47/84 [00:06<00:04,  8.29it/s][A
+Iteration:  57%|█████▋    | 48/84 [00:06<00:04,  8.30it/s][A
+Iteration:  58%|█████▊    | 49/84 [00:06<00:04,  8.29it/s][A
+Iteration:  60%|█████▉    | 50/84 [00:06<00:04,  8.28it/s][A
+Iteration:  61%|██████    | 51/84 [00:07<00:03,  8.30it/s][A
+Iteration:  62%|██████▏   | 52/84 [00:07<00:03,  8.30it/s][A
+Iteration:  63%|██████▎   | 53/84 [00:07<00:03,  8.30it/s][A
+Iteration:  64%|██████▍   | 54/84 [00:07<00:03,  8.30it/s][A
+Iteration:  65%|██████▌   | 55/84 [00:07<00:03,  8.30it/s][A
+Iteration:  67%|██████▋   | 56/84 [00:07<00:03,  8.31it/s][A
+Iteration:  68%|██████▊   | 57/84 [00:07<00:03,  8.31it/s][A
+Iteration:  69%|██████▉   | 58/84 [00:07<00:03,  8.30it/s][A
+Iteration:  70%|███████   | 59/84 [00:08<00:03,  8.29it/s][A
+Iteration:  71%|███████▏  | 60/84 [00:08<00:02,  8.29it/s][A
+Iteration:  73%|███████▎  | 61/84 [00:08<00:02,  8.30it/s][A
+Iteration:  74%|███████▍  | 62/84 [00:08<00:02,  8.30it/s][A
+Iteration:  75%|███████▌  | 63/84 [00:08<00:02,  8.31it/s][A
+Iteration:  76%|███████▌  | 64/84 [00:08<00:02,  8.31it/s][A
+Iteration:  77%|███████▋  | 65/84 [00:08<00:02,  8.30it/s][A
+Iteration:  79%|███████▊  | 66/84 [00:08<00:02,  8.31it/s][A
+Iteration:  80%|███████▉  | 67/84 [00:08<00:02,  8.32it/s][A
+Iteration:  81%|████████  | 68/84 [00:09<00:01,  8.33it/s][A
+Iteration:  82%|████████▏ | 69/84 [00:09<00:01,  8.36it/s][A
+Iteration:  83%|████████▎ | 70/84 [00:09<00:01,  8.38it/s][A
+Iteration:  85%|████████▍ | 71/84 [00:09<00:01,  8.38it/s][A
+Iteration:  86%|████████▌ | 72/84 [00:09<00:01,  8.40it/s][A
+Iteration:  87%|████████▋ | 73/84 [00:09<00:01,  8.41it/s][A
+Iteration:  88%|████████▊ | 74/84 [00:09<00:01,  8.40it/s][A
+Iteration:  89%|████████▉ | 75/84 [00:09<00:01,  8.41it/s][A
+Iteration:  90%|█████████ | 76/84 [00:10<00:00,  8.41it/s][A
+Iteration:  92%|█████████▏| 77/84 [00:10<00:00,  8.41it/s][A
+Iteration:  93%|█████████▎| 78/84 [00:10<00:00,  8.42it/s][A
+Iteration:  94%|█████████▍| 79/84 [00:10<00:00,  8.41it/s][A
+Iteration:  95%|█████████▌| 80/84 [00:10<00:00,  8.42it/s][A
+Iteration:  96%|█████████▋| 81/84 [00:10<00:00,  8.42it/s][A
+Iteration:  98%|█████████▊| 82/84 [00:10<00:00,  8.41it/s][A
+Iteration:  99%|█████████▉| 83/84 [00:10<00:00,  8.42it/s][AIteration: 100%|██████████| 84/84 [00:11<00:00,  7.54it/s]
+
+Iteration:   0%|          | 0/56 [00:00<?, ?it/s][A
+Iteration:   2%|▏         | 1/56 [00:00<00:37,  1.46it/s][A
+Iteration:   4%|▎         | 2/56 [00:00<00:28,  1.90it/s][A
+Iteration:  12%|█▎        | 7/56 [00:00<00:18,  2.66it/s][A
+Iteration:  21%|██▏       | 12/56 [00:01<00:11,  3.71it/s][A
+Iteration:  30%|███       | 17/56 [00:01<00:07,  5.11it/s][A
+Iteration:  39%|███▉      | 22/56 [00:01<00:04,  6.95it/s][A
+Iteration:  48%|████▊     | 27/56 [00:01<00:03,  9.30it/s][A
+Iteration:  57%|█████▋    | 32/56 [00:01<00:01, 12.18it/s][A
+Iteration:  66%|██████▌   | 37/56 [00:01<00:01, 15.55it/s][A
+Iteration:  75%|███████▌  | 42/56 [00:01<00:00, 19.30it/s][A
+Iteration:  84%|████████▍ | 47/56 [00:01<00:00, 23.28it/s][A
+Iteration:  93%|█████████▎| 52/56 [00:01<00:00, 27.20it/s][AIteration: 100%|██████████| 56/56 [00:02<00:00, 25.37it/s]
+***** Epoch: 10: Eval results *****
+  train_loss = 4.7872
+  cls_loss = 2.5047
+  label_cons_loss = 2.2825
+  best_eval_score = 0.6533
+  eval_score = 0.6792
+Epoch:  10%|█         | 10/100 [02:13<20:00, 13.33s/it]
+Iteration:   0%|          | 0/84 [00:00<?, ?it/s][A
+Iteration:   1%|          | 1/84 [00:00<01:11,  1.16it/s][A
+Iteration:   2%|▏         | 2/84 [00:00<00:52,  1.57it/s][A
+Iteration:   4%|▎         | 3/84 [00:01<00:39,  2.07it/s][A
+Iteration:   5%|▍         | 4/84 [00:01<00:29,  2.67it/s][A
+Iteration:   6%|▌         | 5/84 [00:01<00:23,  3.35it/s][A
+Iteration:   7%|▋         | 6/84 [00:01<00:19,  4.08it/s][A
+Iteration:   8%|▊         | 7/84 [00:01<00:15,  4.82it/s][A
+Iteration:  10%|▉         | 8/84 [00:01<00:13,  5.52it/s][A
+Iteration:  11%|█         | 9/84 [00:01<00:12,  6.13it/s][A
+Iteration:  12%|█▏        | 10/84 [00:01<00:11,  6.66it/s][A
+Iteration:  13%|█▎        | 11/84 [00:02<00:10,  7.08it/s][A
+Iteration:  14%|█▍        | 12/84 [00:02<00:09,  7.40it/s][A
+Iteration:  15%|█▌        | 13/84 [00:02<00:09,  7.65it/s][A
+Iteration:  17%|█▋        | 14/84 [00:02<00:08,  7.83it/s][A
+Iteration:  18%|█▊        | 15/84 [00:02<00:08,  7.96it/s][A
+Iteration:  19%|█▉        | 16/84 [00:02<00:08,  8.06it/s][A
+Iteration:  20%|██        | 17/84 [00:02<00:08,  8.14it/s][A
+Iteration:  21%|██▏       | 18/84 [00:02<00:08,  8.19it/s][A
+Iteration:  23%|██▎       | 19/84 [00:03<00:07,  8.23it/s][A
+Iteration:  24%|██▍       | 20/84 [00:03<00:07,  8.27it/s][A
+Iteration:  25%|██▌       | 21/84 [00:03<00:07,  8.29it/s][A
+Iteration:  26%|██▌       | 22/84 [00:03<00:07,  8.29it/s][A
+Iteration:  27%|██▋       | 23/84 [00:03<00:07,  8.28it/s][A
+Iteration:  29%|██▊       | 24/84 [00:03<00:07,  8.29it/s][A
+Iteration:  30%|██▉       | 25/84 [00:03<00:07,  8.29it/s][A
+Iteration:  31%|███       | 26/84 [00:03<00:07,  8.28it/s][A
+Iteration:  32%|███▏      | 27/84 [00:03<00:06,  8.29it/s][A
+Iteration:  33%|███▎      | 28/84 [00:04<00:06,  8.29it/s][A
+Iteration:  35%|███▍      | 29/84 [00:04<00:06,  8.29it/s][A
+Iteration:  36%|███▌      | 30/84 [00:04<00:06,  8.30it/s][A
+Iteration:  37%|███▋      | 31/84 [00:04<00:06,  8.30it/s][A
+Iteration:  38%|███▊      | 32/84 [00:04<00:06,  8.32it/s][A
+Iteration:  39%|███▉      | 33/84 [00:04<00:06,  8.32it/s][A
+Iteration:  40%|████      | 34/84 [00:04<00:06,  8.32it/s][A
+Iteration:  42%|████▏     | 35/84 [00:04<00:05,  8.31it/s][A
+Iteration:  43%|████▎     | 36/84 [00:05<00:05,  8.32it/s][A
+Iteration:  44%|████▍     | 37/84 [00:05<00:05,  8.32it/s][A
+Iteration:  45%|████▌     | 38/84 [00:05<00:05,  8.31it/s][A
+Iteration:  46%|████▋     | 39/84 [00:05<00:05,  8.31it/s][A
+Iteration:  48%|████▊     | 40/84 [00:05<00:05,  8.31it/s][A
+Iteration:  49%|████▉     | 41/84 [00:05<00:05,  8.31it/s][A
+Iteration:  50%|█████     | 42/84 [00:05<00:05,  8.31it/s][A
+Iteration:  51%|█████     | 43/84 [00:05<00:04,  8.31it/s][A
+Iteration:  52%|█████▏    | 44/84 [00:06<00:04,  8.32it/s][A
+Iteration:  54%|█████▎    | 45/84 [00:06<00:04,  8.32it/s][A
+Iteration:  55%|█████▍    | 46/84 [00:06<00:04,  8.31it/s][A
+Iteration:  56%|█████▌    | 47/84 [00:06<00:04,  8.31it/s][A
+Iteration:  57%|█████▋    | 48/84 [00:06<00:04,  8.32it/s][A
+Iteration:  58%|█████▊    | 49/84 [00:06<00:04,  8.31it/s][A
+Iteration:  60%|█████▉    | 50/84 [00:06<00:04,  8.31it/s][A
+Iteration:  61%|██████    | 51/84 [00:06<00:03,  8.32it/s][A
+Iteration:  62%|██████▏   | 52/84 [00:06<00:03,  8.32it/s][A
+Iteration:  63%|██████▎   | 53/84 [00:07<00:03,  8.31it/s][A
+Iteration:  64%|██████▍   | 54/84 [00:07<00:03,  8.31it/s][A
+Iteration:  65%|██████▌   | 55/84 [00:07<00:03,  8.30it/s][A
+Iteration:  67%|██████▋   | 56/84 [00:07<00:03,  8.30it/s][A
+Iteration:  68%|██████▊   | 57/84 [00:07<00:03,  8.31it/s][A
+Iteration:  69%|██████▉   | 58/84 [00:07<00:03,  8.32it/s][A
+Iteration:  70%|███████   | 59/84 [00:07<00:03,  8.32it/s][A
+Iteration:  71%|███████▏  | 60/84 [00:07<00:02,  8.33it/s][A
+Iteration:  73%|███████▎  | 61/84 [00:08<00:02,  8.32it/s][A
+Iteration:  74%|███████▍  | 62/84 [00:08<00:02,  8.32it/s][A
+Iteration:  75%|███████▌  | 63/84 [00:08<00:02,  8.31it/s][A
+Iteration:  76%|███████▌  | 64/84 [00:08<00:02,  8.32it/s][A
+Iteration:  77%|███████▋  | 65/84 [00:08<00:02,  8.33it/s][A
+Iteration:  79%|███████▊  | 66/84 [00:08<00:02,  8.32it/s][A
+Iteration:  80%|███████▉  | 67/84 [00:08<00:02,  8.32it/s][A
+Iteration:  81%|████████  | 68/84 [00:08<00:01,  8.34it/s][A
+Iteration:  82%|████████▏ | 69/84 [00:09<00:01,  8.36it/s][A
+Iteration:  83%|████████▎ | 70/84 [00:09<00:01,  8.38it/s][A
+Iteration:  85%|████████▍ | 71/84 [00:09<00:01,  8.40it/s][A
+Iteration:  86%|████████▌ | 72/84 [00:09<00:01,  8.40it/s][A
+Iteration:  87%|████████▋ | 73/84 [00:09<00:01,  8.41it/s][A
+Iteration:  88%|████████▊ | 74/84 [00:09<00:01,  8.41it/s][A
+Iteration:  89%|████████▉ | 75/84 [00:09<00:01,  8.41it/s][A
+Iteration:  90%|█████████ | 76/84 [00:09<00:00,  8.42it/s][A
+Iteration:  92%|█████████▏| 77/84 [00:09<00:00,  8.42it/s][A
+Iteration:  93%|█████████▎| 78/84 [00:10<00:00,  8.42it/s][A
+Iteration:  94%|█████████▍| 79/84 [00:10<00:00,  8.43it/s][A
+Iteration:  95%|█████████▌| 80/84 [00:10<00:00,  8.42it/s][A
+Iteration:  96%|█████████▋| 81/84 [00:10<00:00,  8.43it/s][A
+Iteration:  98%|█████████▊| 82/84 [00:10<00:00,  8.43it/s][A
+Iteration:  99%|█████████▉| 83/84 [00:10<00:00,  8.42it/s][AIteration: 100%|██████████| 84/84 [00:10<00:00,  7.70it/s]
+
+Iteration:   0%|          | 0/56 [00:00<?, ?it/s][A
+Iteration:   2%|▏         | 1/56 [00:00<00:41,  1.34it/s][A
+Iteration:   7%|▋         | 4/56 [00:00<00:27,  1.88it/s][A
+Iteration:  16%|█▌        | 9/56 [00:00<00:17,  2.63it/s][A
+Iteration:  25%|██▌       | 14/56 [00:01<00:11,  3.66it/s][A
+Iteration:  34%|███▍      | 19/56 [00:01<00:07,  5.05it/s][A
+Iteration:  43%|████▎     | 24/56 [00:01<00:04,  6.88it/s][A
+Iteration:  52%|█████▏    | 29/56 [00:01<00:02,  9.21it/s][A
+Iteration:  61%|██████    | 34/56 [00:01<00:01, 12.07it/s][A
+Iteration:  70%|██████▉   | 39/56 [00:01<00:01, 15.42it/s][A
+Iteration:  79%|███████▊  | 44/56 [00:01<00:00, 19.17it/s][A
+Iteration:  88%|████████▊ | 49/56 [00:01<00:00, 23.16it/s][A
+Iteration:  96%|█████████▋| 54/56 [00:01<00:00, 27.09it/s][AIteration: 100%|██████████| 56/56 [00:02<00:00, 25.79it/s]
+***** Epoch: 11: Eval results *****
+  train_loss = 4.6752
+  cls_loss = 2.4816
+  label_cons_loss = 2.1936
+  best_eval_score = 0.6792
+  eval_score = 0.6914
+Epoch:  11%|█         | 11/100 [02:27<19:41, 13.27s/it]
+Iteration:   0%|          | 0/84 [00:00<?, ?it/s][A
+Iteration:   1%|          | 1/84 [00:00<01:10,  1.19it/s][A
+Iteration:   2%|▏         | 2/84 [00:01<00:53,  1.52it/s][A
+Iteration:   4%|▎         | 3/84 [00:01<00:40,  2.01it/s][A
+Iteration:   5%|▍         | 4/84 [00:01<00:30,  2.61it/s][A
+Iteration:   6%|▌         | 5/84 [00:01<00:24,  3.28it/s][A
+Iteration:   7%|▋         | 6/84 [00:01<00:19,  4.01it/s][A
+Iteration:   8%|▊         | 7/84 [00:01<00:16,  4.75it/s][A
+Iteration:  10%|▉         | 8/84 [00:01<00:13,  5.45it/s][A
+Iteration:  11%|█         | 9/84 [00:01<00:12,  6.09it/s][A
+Iteration:  12%|█▏        | 10/84 [00:02<00:11,  6.62it/s][A
+Iteration:  13%|█▎        | 11/84 [00:02<00:10,  7.06it/s][A
+Iteration:  14%|█▍        | 12/84 [00:02<00:09,  7.40it/s][A
+Iteration:  15%|█▌        | 13/84 [00:02<00:09,  7.66it/s][A
+Iteration:  17%|█▋        | 14/84 [00:02<00:08,  7.85it/s][A
+Iteration:  18%|█▊        | 15/84 [00:02<00:08,  7.99it/s][A
+Iteration:  19%|█▉        | 16/84 [00:02<00:08,  8.08it/s][A
+Iteration:  20%|██        | 17/84 [00:02<00:08,  8.16it/s][A
+Iteration:  21%|██▏       | 18/84 [00:02<00:08,  8.21it/s][A
+Iteration:  23%|██▎       | 19/84 [00:03<00:07,  8.24it/s][A
+Iteration:  24%|██▍       | 20/84 [00:03<00:07,  8.27it/s][A
+Iteration:  25%|██▌       | 21/84 [00:03<00:07,  8.28it/s][A
+Iteration:  26%|██▌       | 22/84 [00:03<00:07,  8.29it/s][A
+Iteration:  27%|██▋       | 23/84 [00:03<00:07,  8.30it/s][A
+Iteration:  29%|██▊       | 24/84 [00:03<00:07,  8.31it/s][A
+Iteration:  30%|██▉       | 25/84 [00:03<00:07,  8.32it/s][A
+Iteration:  31%|███       | 26/84 [00:03<00:06,  8.32it/s][A
+Iteration:  32%|███▏      | 27/84 [00:04<00:06,  8.32it/s][A
+Iteration:  33%|███▎      | 28/84 [00:04<00:06,  8.33it/s][A
+Iteration:  35%|███▍      | 29/84 [00:04<00:06,  8.33it/s][A
+Iteration:  36%|███▌      | 30/84 [00:04<00:06,  8.33it/s][A
+Iteration:  37%|███▋      | 31/84 [00:04<00:06,  8.33it/s][A
+Iteration:  38%|███▊      | 32/84 [00:04<00:06,  8.33it/s][A
+Iteration:  39%|███▉      | 33/84 [00:04<00:06,  8.33it/s][A
+Iteration:  40%|████      | 34/84 [00:04<00:06,  8.33it/s][A
+Iteration:  42%|████▏     | 35/84 [00:05<00:05,  8.33it/s][A
+Iteration:  43%|████▎     | 36/84 [00:05<00:05,  8.33it/s][A
+Iteration:  44%|████▍     | 37/84 [00:05<00:05,  8.33it/s][A
+Iteration:  45%|████▌     | 38/84 [00:05<00:05,  8.33it/s][A
+Iteration:  46%|████▋     | 39/84 [00:05<00:05,  8.33it/s][A
+Iteration:  48%|████▊     | 40/84 [00:05<00:05,  8.33it/s][A
+Iteration:  49%|████▉     | 41/84 [00:05<00:05,  8.33it/s][A
+Iteration:  50%|█████     | 42/84 [00:05<00:05,  8.33it/s][A
+Iteration:  51%|█████     | 43/84 [00:05<00:04,  8.33it/s][A
+Iteration:  52%|█████▏    | 44/84 [00:06<00:04,  8.33it/s][A
+Iteration:  54%|█████▎    | 45/84 [00:06<00:04,  8.33it/s][A
+Iteration:  55%|█████▍    | 46/84 [00:06<00:04,  8.33it/s][A
+Iteration:  56%|█████▌    | 47/84 [00:06<00:04,  8.32it/s][A
+Iteration:  57%|█████▋    | 48/84 [00:06<00:04,  8.32it/s][A
+Iteration:  58%|█████▊    | 49/84 [00:06<00:04,  8.32it/s][A
+Iteration:  60%|█████▉    | 50/84 [00:06<00:04,  8.32it/s][A
+Iteration:  61%|██████    | 51/84 [00:06<00:03,  8.32it/s][A
+Iteration:  62%|██████▏   | 52/84 [00:07<00:03,  8.32it/s][A
+Iteration:  63%|██████▎   | 53/84 [00:07<00:03,  8.30it/s][A
+Iteration:  64%|██████▍   | 54/84 [00:07<00:03,  8.30it/s][A
+Iteration:  65%|██████▌   | 55/84 [00:07<00:03,  8.31it/s][A
+Iteration:  67%|██████▋   | 56/84 [00:07<00:03,  8.30it/s][A
+Iteration:  68%|██████▊   | 57/84 [00:07<00:03,  8.31it/s][A
+Iteration:  69%|██████▉   | 58/84 [00:07<00:03,  8.31it/s][A
+Iteration:  70%|███████   | 59/84 [00:07<00:03,  8.31it/s][A
+Iteration:  71%|███████▏  | 60/84 [00:08<00:02,  8.31it/s][A
+Iteration:  73%|███████▎  | 61/84 [00:08<00:02,  8.31it/s][A
+Iteration:  74%|███████▍  | 62/84 [00:08<00:02,  8.32it/s][A
+Iteration:  75%|███████▌  | 63/84 [00:08<00:02,  8.32it/s][A
+Iteration:  76%|███████▌  | 64/84 [00:08<00:02,  8.31it/s][A
+Iteration:  77%|███████▋  | 65/84 [00:08<00:02,  8.32it/s][A
+Iteration:  79%|███████▊  | 66/84 [00:08<00:02,  8.32it/s][A
+Iteration:  80%|███████▉  | 67/84 [00:08<00:02,  8.31it/s][A
+Iteration:  81%|████████  | 68/84 [00:08<00:01,  8.33it/s][A
+Iteration:  82%|████████▏ | 69/84 [00:09<00:01,  8.36it/s][A
+Iteration:  83%|████████▎ | 70/84 [00:09<00:01,  8.38it/s][A
+Iteration:  85%|████████▍ | 71/84 [00:09<00:01,  8.39it/s][A
+Iteration:  86%|████████▌ | 72/84 [00:09<00:01,  8.40it/s][A
+Iteration:  87%|████████▋ | 73/84 [00:09<00:01,  8.39it/s][A
+Iteration:  88%|████████▊ | 74/84 [00:09<00:01,  8.40it/s][A
+Iteration:  89%|████████▉ | 75/84 [00:09<00:01,  8.41it/s][A
+Iteration:  90%|█████████ | 76/84 [00:09<00:00,  8.41it/s][A
+Iteration:  92%|█████████▏| 77/84 [00:10<00:00,  8.42it/s][A
+Iteration:  93%|█████████▎| 78/84 [00:10<00:00,  8.43it/s][A
+Iteration:  94%|█████████▍| 79/84 [00:10<00:00,  8.43it/s][A
+Iteration:  95%|█████████▌| 80/84 [00:10<00:00,  8.44it/s][A
+Iteration:  96%|█████████▋| 81/84 [00:10<00:00,  8.42it/s][A
+Iteration:  98%|█████████▊| 82/84 [00:10<00:00,  8.43it/s][A
+Iteration:  99%|█████████▉| 83/84 [00:10<00:00,  8.43it/s][AIteration: 100%|██████████| 84/84 [00:10<00:00,  7.64it/s]
+
+Iteration:   0%|          | 0/56 [00:00<?, ?it/s][A
+Iteration:   2%|▏         | 1/56 [00:00<00:38,  1.42it/s][A
+Iteration:   5%|▌         | 3/56 [00:00<00:27,  1.96it/s][A
+Iteration:  14%|█▍        | 8/56 [00:00<00:17,  2.75it/s][A
+Iteration:  23%|██▎       | 13/56 [00:01<00:11,  3.82it/s][A
+Iteration:  32%|███▏      | 18/56 [00:01<00:07,  5.26it/s][A
+Iteration:  41%|████      | 23/56 [00:01<00:04,  7.15it/s][A
+Iteration:  50%|█████     | 28/56 [00:01<00:02,  9.55it/s][A
+Iteration:  59%|█████▉    | 33/56 [00:01<00:01, 12.48it/s][A
+Iteration:  68%|██████▊   | 38/56 [00:01<00:01, 15.87it/s][A
+Iteration:  77%|███████▋  | 43/56 [00:01<00:00, 19.65it/s][A
+Iteration:  86%|████████▌ | 48/56 [00:01<00:00, 23.66it/s][A
+Iteration:  95%|█████████▍| 53/56 [00:01<00:00, 27.58it/s][AIteration: 100%|██████████| 56/56 [00:02<00:00, 25.80it/s]
+***** Epoch: 12: Eval results *****
+  train_loss = 4.6312
+  cls_loss = 2.4731
+  label_cons_loss = 2.158
+  best_eval_score = 0.6914
+  eval_score = 0.694
+Epoch:  12%|█▏        | 12/100 [02:40<19:26, 13.25s/it]
+Iteration:   0%|          | 0/84 [00:00<?, ?it/s][A
+Iteration:   1%|          | 1/84 [00:00<01:08,  1.22it/s][A
+Iteration:   2%|▏         | 2/84 [00:01<00:52,  1.55it/s][A
+Iteration:   4%|▎         | 3/84 [00:01<00:39,  2.05it/s][A
+Iteration:   5%|▍         | 4/84 [00:01<00:30,  2.65it/s][A
+Iteration:   6%|▌         | 5/84 [00:01<00:23,  3.33it/s][A
+Iteration:   7%|▋         | 6/84 [00:01<00:19,  4.06it/s][A
+Iteration:   8%|▊         | 7/84 [00:01<00:16,  4.80it/s][A
+Iteration:  10%|▉         | 8/84 [00:01<00:13,  5.49it/s][A
+Iteration:  11%|█         | 9/84 [00:01<00:12,  6.12it/s][A
+Iteration:  12%|█▏        | 10/84 [00:02<00:11,  6.65it/s][A
+Iteration:  13%|█▎        | 11/84 [00:02<00:10,  7.08it/s][A
+Iteration:  14%|█▍        | 12/84 [00:02<00:09,  7.41it/s][A
+Iteration:  15%|█▌        | 13/84 [00:02<00:09,  7.66it/s][A
+Iteration:  17%|█▋        | 14/84 [00:02<00:09,  7.76it/s][A
+Iteration:  18%|█▊        | 15/84 [00:02<00:08,  7.92it/s][A
+Iteration:  19%|█▉        | 16/84 [00:02<00:08,  8.03it/s][A
+Iteration:  20%|██        | 17/84 [00:02<00:08,  8.11it/s][A
+Iteration:  21%|██▏       | 18/84 [00:02<00:08,  8.18it/s][A
+Iteration:  23%|██▎       | 19/84 [00:03<00:07,  8.22it/s][A
+Iteration:  24%|██▍       | 20/84 [00:03<00:07,  8.25it/s][A
+Iteration:  25%|██▌       | 21/84 [00:03<00:07,  8.27it/s][A
+Iteration:  26%|██▌       | 22/84 [00:03<00:07,  8.30it/s][A
+Iteration:  27%|██▋       | 23/84 [00:03<00:07,  8.30it/s][A
+Iteration:  29%|██▊       | 24/84 [00:03<00:07,  8.30it/s][A
+Iteration:  30%|██▉       | 25/84 [00:03<00:07,  8.31it/s][A
+Iteration:  31%|███       | 26/84 [00:03<00:06,  8.32it/s][A
+Iteration:  32%|███▏      | 27/84 [00:04<00:06,  8.32it/s][A
+Iteration:  33%|███▎      | 28/84 [00:04<00:06,  8.32it/s][A
+Iteration:  35%|███▍      | 29/84 [00:04<00:06,  8.32it/s][A
+Iteration:  36%|███▌      | 30/84 [00:04<00:06,  8.32it/s][A
+Iteration:  37%|███▋      | 31/84 [00:04<00:06,  8.31it/s][A
+Iteration:  38%|███▊      | 32/84 [00:04<00:06,  8.32it/s][A
+Iteration:  39%|███▉      | 33/84 [00:04<00:06,  8.31it/s][A
+Iteration:  40%|████      | 34/84 [00:04<00:06,  8.32it/s][A
+Iteration:  42%|████▏     | 35/84 [00:05<00:05,  8.32it/s][A
+Iteration:  43%|████▎     | 36/84 [00:05<00:05,  8.32it/s][A
+Iteration:  44%|████▍     | 37/84 [00:05<00:05,  8.32it/s][A
+Iteration:  45%|████▌     | 38/84 [00:05<00:05,  8.32it/s][A
+Iteration:  46%|████▋     | 39/84 [00:05<00:05,  8.32it/s][A
+Iteration:  48%|████▊     | 40/84 [00:05<00:05,  8.33it/s][A
+Iteration:  49%|████▉     | 41/84 [00:05<00:05,  8.32it/s][A
+Iteration:  50%|█████     | 42/84 [00:05<00:05,  8.31it/s][A
+Iteration:  51%|█████     | 43/84 [00:05<00:04,  8.31it/s][A
+Iteration:  52%|█████▏    | 44/84 [00:06<00:04,  8.31it/s][A
+Iteration:  54%|█████▎    | 45/84 [00:06<00:04,  8.32it/s][A
+Iteration:  55%|█████▍    | 46/84 [00:06<00:04,  8.33it/s][A
+Iteration:  56%|█████▌    | 47/84 [00:06<00:04,  8.33it/s][A
+Iteration:  57%|█████▋    | 48/84 [00:06<00:04,  8.33it/s][A
+Iteration:  58%|█████▊    | 49/84 [00:06<00:04,  8.33it/s][A
+Iteration:  60%|█████▉    | 50/84 [00:06<00:04,  8.33it/s][A
+Iteration:  61%|██████    | 51/84 [00:06<00:03,  8.33it/s][A
+Iteration:  62%|██████▏   | 52/84 [00:07<00:03,  8.32it/s][A
+Iteration:  63%|██████▎   | 53/84 [00:07<00:03,  8.32it/s][A
+Iteration:  64%|██████▍   | 54/84 [00:07<00:03,  8.32it/s][A
+Iteration:  65%|██████▌   | 55/84 [00:07<00:03,  8.32it/s][A
+Iteration:  67%|██████▋   | 56/84 [00:07<00:03,  8.32it/s][A
+Iteration:  68%|██████▊   | 57/84 [00:07<00:03,  8.32it/s][A
+Iteration:  69%|██████▉   | 58/84 [00:07<00:03,  8.32it/s][A
+Iteration:  70%|███████   | 59/84 [00:07<00:03,  8.33it/s][A
+Iteration:  71%|███████▏  | 60/84 [00:08<00:02,  8.32it/s][A
+Iteration:  73%|███████▎  | 61/84 [00:08<00:02,  8.31it/s][A
+Iteration:  74%|███████▍  | 62/84 [00:08<00:02,  8.32it/s][A
+Iteration:  75%|███████▌  | 63/84 [00:08<00:02,  8.32it/s][A
+Iteration:  76%|███████▌  | 64/84 [00:08<00:02,  8.32it/s][A
+Iteration:  77%|███████▋  | 65/84 [00:08<00:02,  8.32it/s][A
+Iteration:  79%|███████▊  | 66/84 [00:08<00:02,  8.32it/s][A
+Iteration:  80%|███████▉  | 67/84 [00:08<00:02,  8.32it/s][A
+Iteration:  81%|████████  | 68/84 [00:08<00:01,  8.34it/s][A
+Iteration:  82%|████████▏ | 69/84 [00:09<00:01,  8.37it/s][A
+Iteration:  83%|████████▎ | 70/84 [00:09<00:01,  8.37it/s][A
+Iteration:  85%|████████▍ | 71/84 [00:09<00:01,  8.39it/s][A
+Iteration:  86%|████████▌ | 72/84 [00:09<00:01,  8.40it/s][A
+Iteration:  87%|████████▋ | 73/84 [00:09<00:01,  8.41it/s][A
+Iteration:  88%|████████▊ | 74/84 [00:09<00:01,  8.42it/s][A
+Iteration:  89%|████████▉ | 75/84 [00:09<00:01,  8.42it/s][A
+Iteration:  90%|█████████ | 76/84 [00:09<00:00,  8.43it/s][A
+Iteration:  92%|█████████▏| 77/84 [00:10<00:00,  8.43it/s][A
+Iteration:  93%|█████████▎| 78/84 [00:10<00:00,  8.42it/s][A
+Iteration:  94%|█████████▍| 79/84 [00:10<00:00,  8.43it/s][A
+Iteration:  95%|█████████▌| 80/84 [00:10<00:00,  8.43it/s][A
+Iteration:  96%|█████████▋| 81/84 [00:10<00:00,  8.43it/s][A
+Iteration:  98%|█████████▊| 82/84 [00:10<00:00,  8.43it/s][A
+Iteration:  99%|█████████▉| 83/84 [00:10<00:00,  8.43it/s][AIteration: 100%|██████████| 84/84 [00:10<00:00,  7.64it/s]
+
+Iteration:   0%|          | 0/56 [00:00<?, ?it/s][A
+Iteration:   2%|▏         | 1/56 [00:00<00:37,  1.47it/s][A
+Iteration:   4%|▎         | 2/56 [00:00<00:27,  1.95it/s][A
+Iteration:  12%|█▎        | 7/56 [00:00<00:17,  2.73it/s][A
+Iteration:  21%|██▏       | 12/56 [00:01<00:11,  3.79it/s][A
+Iteration:  30%|███       | 17/56 [00:01<00:07,  5.23it/s][A
+Iteration:  39%|███▉      | 22/56 [00:01<00:04,  7.10it/s][A
+Iteration:  48%|████▊     | 27/56 [00:01<00:03,  9.49it/s][A
+Iteration:  57%|█████▋    | 32/56 [00:01<00:01, 12.41it/s][A
+Iteration:  66%|██████▌   | 37/56 [00:01<00:01, 15.81it/s][A
+Iteration:  75%|███████▌  | 42/56 [00:01<00:00, 19.59it/s][A
+Iteration:  84%|████████▍ | 47/56 [00:01<00:00, 23.59it/s][A
+Iteration:  93%|█████████▎| 52/56 [00:01<00:00, 27.53it/s][AIteration: 100%|██████████| 56/56 [00:02<00:00, 25.86it/s]
+***** Epoch: 13: Eval results *****
+  train_loss = 4.5333
+  cls_loss = 2.4526
+  label_cons_loss = 2.0807
+  best_eval_score = 0.694
+  eval_score = 0.6904
+EarlyStopping counter: 1 out of 4
+Epoch:  13%|█▎        | 13/100 [02:53<19:10, 13.23s/it]
+Iteration:   0%|          | 0/84 [00:00<?, ?it/s][A
+Iteration:   1%|          | 1/84 [00:00<01:07,  1.24it/s][A
+Iteration:   2%|▏         | 2/84 [00:01<00:53,  1.54it/s][A
+Iteration:   4%|▎         | 3/84 [00:01<00:39,  2.04it/s][A
+Iteration:   5%|▍         | 4/84 [00:01<00:30,  2.63it/s][A
+Iteration:   6%|▌         | 5/84 [00:01<00:23,  3.31it/s][A
+Iteration:   7%|▋         | 6/84 [00:01<00:19,  4.05it/s][A
+Iteration:   8%|▊         | 7/84 [00:01<00:16,  4.78it/s][A
+Iteration:  10%|▉         | 8/84 [00:01<00:13,  5.48it/s][A
+Iteration:  11%|█         | 9/84 [00:01<00:12,  6.10it/s][A
+Iteration:  12%|█▏        | 10/84 [00:02<00:11,  6.61it/s][A
+Iteration:  13%|█▎        | 11/84 [00:02<00:10,  7.02it/s][A
+Iteration:  14%|█▍        | 12/84 [00:02<00:09,  7.35it/s][A
+Iteration:  15%|█▌        | 13/84 [00:02<00:09,  7.61it/s][A
+Iteration:  17%|█▋        | 14/84 [00:02<00:08,  7.79it/s][A
+Iteration:  18%|█▊        | 15/84 [00:02<00:08,  7.92it/s][A
+Iteration:  19%|█▉        | 16/84 [00:02<00:08,  8.01it/s][A
+Iteration:  20%|██        | 17/84 [00:02<00:08,  8.08it/s][A
+Iteration:  21%|██▏       | 18/84 [00:03<00:08,  8.13it/s][A
+Iteration:  23%|██▎       | 19/84 [00:03<00:07,  8.17it/s][A
+Iteration:  24%|██▍       | 20/84 [00:03<00:07,  8.19it/s][A
+Iteration:  25%|██▌       | 21/84 [00:03<00:07,  8.21it/s][A
+Iteration:  26%|██▌       | 22/84 [00:03<00:07,  8.22it/s][A
+Iteration:  27%|██▋       | 23/84 [00:03<00:07,  8.23it/s][A
+Iteration:  29%|██▊       | 24/84 [00:03<00:07,  8.24it/s][A
+Iteration:  30%|██▉       | 25/84 [00:03<00:07,  8.25it/s][A
+Iteration:  31%|███       | 26/84 [00:03<00:07,  8.25it/s][A
+Iteration:  32%|███▏      | 27/84 [00:04<00:06,  8.26it/s][A
+Iteration:  33%|███▎      | 28/84 [00:04<00:06,  8.27it/s][A
+Iteration:  35%|███▍      | 29/84 [00:04<00:06,  8.27it/s][A
+Iteration:  36%|███▌      | 30/84 [00:04<00:06,  8.28it/s][A
+Iteration:  37%|███▋      | 31/84 [00:04<00:06,  8.28it/s][A
+Iteration:  38%|███▊      | 32/84 [00:04<00:06,  8.29it/s][A
+Iteration:  39%|███▉      | 33/84 [00:04<00:06,  8.28it/s][A
+Iteration:  40%|████      | 34/84 [00:04<00:06,  8.28it/s][A
+Iteration:  42%|████▏     | 35/84 [00:05<00:05,  8.29it/s][A
+Iteration:  43%|████▎     | 36/84 [00:05<00:05,  8.30it/s][A
+Iteration:  44%|████▍     | 37/84 [00:05<00:05,  8.29it/s][A
+Iteration:  45%|████▌     | 38/84 [00:05<00:05,  8.29it/s][A
+Iteration:  46%|████▋     | 39/84 [00:05<00:05,  8.29it/s][A
+Iteration:  48%|████▊     | 40/84 [00:05<00:05,  8.30it/s][A
+Iteration:  49%|████▉     | 41/84 [00:05<00:05,  8.30it/s][A
+Iteration:  50%|█████     | 42/84 [00:05<00:05,  8.30it/s][A
+Iteration:  51%|█████     | 43/84 [00:06<00:04,  8.29it/s][A
+Iteration:  52%|█████▏    | 44/84 [00:06<00:04,  8.28it/s][A
+Iteration:  54%|█████▎    | 45/84 [00:06<00:04,  8.28it/s][A
+Iteration:  55%|█████▍    | 46/84 [00:06<00:04,  8.28it/s][A
+Iteration:  56%|█████▌    | 47/84 [00:06<00:04,  8.28it/s][A
+Iteration:  57%|█████▋    | 48/84 [00:06<00:04,  8.29it/s][A
+Iteration:  58%|█████▊    | 49/84 [00:06<00:04,  8.30it/s][A
+Iteration:  60%|█████▉    | 50/84 [00:06<00:04,  8.29it/s][A
+Iteration:  61%|██████    | 51/84 [00:07<00:03,  8.29it/s][A
+Iteration:  62%|██████▏   | 52/84 [00:07<00:03,  8.29it/s][A
+Iteration:  63%|██████▎   | 53/84 [00:07<00:03,  8.28it/s][A
+Iteration:  64%|██████▍   | 54/84 [00:07<00:03,  8.27it/s][A
+Iteration:  65%|██████▌   | 55/84 [00:07<00:03,  8.27it/s][A
+Iteration:  67%|██████▋   | 56/84 [00:07<00:03,  8.28it/s][A
+Iteration:  68%|██████▊   | 57/84 [00:07<00:03,  8.29it/s][A
+Iteration:  69%|██████▉   | 58/84 [00:07<00:03,  8.29it/s][A
+Iteration:  70%|███████   | 59/84 [00:07<00:03,  8.29it/s][A
+Iteration:  71%|███████▏  | 60/84 [00:08<00:02,  8.29it/s][A
+Iteration:  73%|███████▎  | 61/84 [00:08<00:02,  8.30it/s][A
+Iteration:  74%|███████▍  | 62/84 [00:08<00:02,  8.30it/s][A
+Iteration:  75%|███████▌  | 63/84 [00:08<00:02,  8.31it/s][A
+Iteration:  76%|███████▌  | 64/84 [00:08<00:02,  8.31it/s][A
+Iteration:  77%|███████▋  | 65/84 [00:08<00:02,  8.30it/s][A
+Iteration:  79%|███████▊  | 66/84 [00:08<00:02,  8.27it/s][A
+Iteration:  80%|███████▉  | 67/84 [00:08<00:02,  8.27it/s][A
+Iteration:  81%|████████  | 68/84 [00:09<00:01,  8.28it/s][A
+Iteration:  82%|████████▏ | 69/84 [00:09<00:01,  8.30it/s][A
+Iteration:  83%|████████▎ | 70/84 [00:09<00:01,  8.31it/s][A
+Iteration:  85%|████████▍ | 71/84 [00:09<00:01,  8.32it/s][A
+Iteration:  86%|████████▌ | 72/84 [00:09<00:01,  8.32it/s][A
+Iteration:  87%|████████▋ | 73/84 [00:09<00:01,  8.32it/s][A
+Iteration:  88%|████████▊ | 74/84 [00:09<00:01,  8.33it/s][A
+Iteration:  89%|████████▉ | 75/84 [00:09<00:01,  8.31it/s][A
+Iteration:  90%|█████████ | 76/84 [00:10<00:00,  8.32it/s][A
+Iteration:  92%|█████████▏| 77/84 [00:10<00:00,  8.32it/s][A
+Iteration:  93%|█████████▎| 78/84 [00:10<00:00,  8.33it/s][A
+Iteration:  94%|█████████▍| 79/84 [00:10<00:00,  8.32it/s][A
+Iteration:  95%|█████████▌| 80/84 [00:10<00:00,  8.32it/s][A
+Iteration:  96%|█████████▋| 81/84 [00:10<00:00,  8.32it/s][A
+Iteration:  98%|█████████▊| 82/84 [00:10<00:00,  8.34it/s][A
+Iteration:  99%|█████████▉| 83/84 [00:10<00:00,  8.37it/s][AIteration: 100%|██████████| 84/84 [00:11<00:00,  7.57it/s]
+
+Iteration:   0%|          | 0/56 [00:00<?, ?it/s][A
+Iteration:   2%|▏         | 1/56 [00:00<00:38,  1.42it/s][A
+Iteration:   4%|▎         | 2/56 [00:00<00:28,  1.87it/s][A
+Iteration:  12%|█▎        | 7/56 [00:00<00:18,  2.62it/s][A
+Iteration:  21%|██▏       | 12/56 [00:01<00:12,  3.65it/s][A
+Iteration:  30%|███       | 17/56 [00:01<00:07,  5.03it/s][A
+Iteration:  39%|███▉      | 22/56 [00:01<00:04,  6.85it/s][A
+Iteration:  48%|████▊     | 27/56 [00:01<00:03,  9.18it/s][A
+Iteration:  57%|█████▋    | 32/56 [00:01<00:01, 12.04it/s][A
+Iteration:  66%|██████▌   | 37/56 [00:01<00:01, 15.38it/s][A
+Iteration:  75%|███████▌  | 42/56 [00:01<00:00, 19.11it/s][A
+Iteration:  84%|████████▍ | 47/56 [00:01<00:00, 23.08it/s][A
+Iteration:  93%|█████████▎| 52/56 [00:01<00:00, 27.04it/s][AIteration: 100%|██████████| 56/56 [00:02<00:00, 24.89it/s]
+***** Epoch: 14: Eval results *****
+  train_loss = 4.4861
+  cls_loss = 2.4432
+  label_cons_loss = 2.0429
+  best_eval_score = 0.694
+  eval_score = 0.6907
+EarlyStopping counter: 2 out of 4
+Epoch:  14%|█▍        | 14/100 [03:06<19:00, 13.27s/it]
+Iteration:   0%|          | 0/84 [00:00<?, ?it/s][A
+Iteration:   1%|          | 1/84 [00:00<01:08,  1.21it/s][A
+Iteration:   2%|▏         | 2/84 [00:01<00:53,  1.54it/s][A
+Iteration:   4%|▎         | 3/84 [00:01<00:39,  2.04it/s][A
+Iteration:   5%|▍         | 4/84 [00:01<00:30,  2.63it/s][A
+Iteration:   6%|▌         | 5/84 [00:01<00:23,  3.31it/s][A
+Iteration:   7%|▋         | 6/84 [00:01<00:19,  4.04it/s][A
+Iteration:   8%|▊         | 7/84 [00:01<00:16,  4.78it/s][A
+Iteration:  10%|▉         | 8/84 [00:01<00:13,  5.48it/s][A
+Iteration:  11%|█         | 9/84 [00:01<00:12,  6.10it/s][A
+Iteration:  12%|█▏        | 10/84 [00:02<00:11,  6.64it/s][A
+Iteration:  13%|█▎        | 11/84 [00:02<00:10,  7.07it/s][A
+Iteration:  14%|█▍        | 12/84 [00:02<00:09,  7.40it/s][A
+Iteration:  15%|█▌        | 13/84 [00:02<00:09,  7.66it/s][A
+Iteration:  17%|█▋        | 14/84 [00:02<00:08,  7.84it/s][A
+Iteration:  18%|█▊        | 15/84 [00:02<00:08,  7.98it/s][A
+Iteration:  19%|█▉        | 16/84 [00:02<00:08,  8.08it/s][A
+Iteration:  20%|██        | 17/84 [00:02<00:08,  8.16it/s][A
+Iteration:  21%|██▏       | 18/84 [00:02<00:08,  8.20it/s][A
+Iteration:  23%|██▎       | 19/84 [00:03<00:07,  8.24it/s][A
+Iteration:  24%|██▍       | 20/84 [00:03<00:07,  8.27it/s][A
+Iteration:  25%|██▌       | 21/84 [00:03<00:07,  8.28it/s][A
+Iteration:  26%|██▌       | 22/84 [00:03<00:07,  8.29it/s][A
+Iteration:  27%|██▋       | 23/84 [00:03<00:07,  8.31it/s][A
+Iteration:  29%|██▊       | 24/84 [00:03<00:07,  8.31it/s][A
+Iteration:  30%|██▉       | 25/84 [00:03<00:07,  8.32it/s][A
+Iteration:  31%|███       | 26/84 [00:03<00:06,  8.32it/s][A
+Iteration:  32%|███▏      | 27/84 [00:04<00:06,  8.32it/s][A
+Iteration:  33%|███▎      | 28/84 [00:04<00:06,  8.33it/s][A
+Iteration:  35%|███▍      | 29/84 [00:04<00:06,  8.31it/s][A
+Iteration:  36%|███▌      | 30/84 [00:04<00:06,  8.32it/s][A
+Iteration:  37%|███▋      | 31/84 [00:04<00:06,  8.33it/s][A
+Iteration:  38%|███▊      | 32/84 [00:04<00:06,  8.32it/s][A
+Iteration:  39%|███▉      | 33/84 [00:04<00:06,  8.34it/s][A
+Iteration:  40%|████      | 34/84 [00:04<00:05,  8.34it/s][A
+Iteration:  42%|████▏     | 35/84 [00:05<00:05,  8.33it/s][A
+Iteration:  43%|████▎     | 36/84 [00:05<00:05,  8.34it/s][A
+Iteration:  44%|████▍     | 37/84 [00:05<00:05,  8.33it/s][A
+Iteration:  45%|████▌     | 38/84 [00:05<00:05,  8.33it/s][A
+Iteration:  46%|████▋     | 39/84 [00:05<00:05,  8.34it/s][A
+Iteration:  48%|████▊     | 40/84 [00:05<00:05,  8.34it/s][A
+Iteration:  49%|████▉     | 41/84 [00:05<00:05,  8.33it/s][A
+Iteration:  50%|█████     | 42/84 [00:05<00:05,  8.33it/s][A
+Iteration:  51%|█████     | 43/84 [00:05<00:04,  8.33it/s][A
+Iteration:  52%|█████▏    | 44/84 [00:06<00:04,  8.32it/s][A
+Iteration:  54%|█████▎    | 45/84 [00:06<00:04,  8.32it/s][A
+Iteration:  55%|█████▍    | 46/84 [00:06<00:04,  8.32it/s][A
+Iteration:  56%|█████▌    | 47/84 [00:06<00:04,  8.33it/s][A
+Iteration:  57%|█████▋    | 48/84 [00:06<00:04,  8.33it/s][A
+Iteration:  58%|█████▊    | 49/84 [00:06<00:04,  8.33it/s][A
+Iteration:  60%|█████▉    | 50/84 [00:06<00:04,  8.33it/s][A
+Iteration:  61%|██████    | 51/84 [00:06<00:03,  8.33it/s][A
+Iteration:  62%|██████▏   | 52/84 [00:07<00:03,  8.32it/s][A
+Iteration:  63%|██████▎   | 53/84 [00:07<00:03,  8.32it/s][A
+Iteration:  64%|██████▍   | 54/84 [00:07<00:03,  8.32it/s][A
+Iteration:  65%|██████▌   | 55/84 [00:07<00:03,  8.32it/s][A
+Iteration:  67%|██████▋   | 56/84 [00:07<00:03,  8.32it/s][A
+Iteration:  68%|██████▊   | 57/84 [00:07<00:03,  8.33it/s][A
+Iteration:  69%|██████▉   | 58/84 [00:07<00:03,  8.33it/s][A
+Iteration:  70%|███████   | 59/84 [00:07<00:03,  8.32it/s][A
+Iteration:  71%|███████▏  | 60/84 [00:08<00:02,  8.33it/s][A
+Iteration:  73%|███████▎  | 61/84 [00:08<00:02,  8.33it/s][A
+Iteration:  74%|███████▍  | 62/84 [00:08<00:02,  8.33it/s][A
+Iteration:  75%|███████▌  | 63/84 [00:08<00:02,  8.33it/s][A
+Iteration:  76%|███████▌  | 64/84 [00:08<00:02,  8.33it/s][A
+Iteration:  77%|███████▋  | 65/84 [00:08<00:02,  8.33it/s][A
+Iteration:  79%|███████▊  | 66/84 [00:08<00:02,  8.32it/s][A
+Iteration:  80%|███████▉  | 67/84 [00:08<00:02,  8.32it/s][A
+Iteration:  81%|████████  | 68/84 [00:08<00:01,  8.34it/s][A
+Iteration:  82%|████████▏ | 69/84 [00:09<00:01,  8.36it/s][A
+Iteration:  83%|████████▎ | 70/84 [00:09<00:01,  8.39it/s][A
+Iteration:  85%|████████▍ | 71/84 [00:09<00:01,  8.40it/s][A
+Iteration:  86%|████████▌ | 72/84 [00:09<00:01,  8.40it/s][A
+Iteration:  87%|████████▋ | 73/84 [00:09<00:01,  8.41it/s][A
+Iteration:  88%|████████▊ | 74/84 [00:09<00:01,  8.42it/s][A
+Iteration:  89%|████████▉ | 75/84 [00:09<00:01,  8.41it/s][A
+Iteration:  90%|█████████ | 76/84 [00:09<00:00,  8.42it/s][A
+Iteration:  92%|█████████▏| 77/84 [00:10<00:00,  8.42it/s][A
+Iteration:  93%|█████████▎| 78/84 [00:10<00:00,  8.42it/s][A
+Iteration:  94%|█████████▍| 79/84 [00:10<00:00,  8.43it/s][A
+Iteration:  95%|█████████▌| 80/84 [00:10<00:00,  8.42it/s][A
+Iteration:  96%|█████████▋| 81/84 [00:10<00:00,  8.43it/s][A
+Iteration:  98%|█████████▊| 82/84 [00:10<00:00,  8.44it/s][A
+Iteration:  99%|█████████▉| 83/84 [00:10<00:00,  8.43it/s][AIteration: 100%|██████████| 84/84 [00:10<00:00,  7.65it/s]
+
+Iteration:   0%|          | 0/56 [00:00<?, ?it/s][A
+Iteration:   2%|▏         | 1/56 [00:00<00:39,  1.40it/s][A
+Iteration:   5%|▌         | 3/56 [00:00<00:27,  1.93it/s][A
+Iteration:  14%|█▍        | 8/56 [00:00<00:17,  2.71it/s][A
+Iteration:  23%|██▎       | 13/56 [00:01<00:11,  3.77it/s][A
+Iteration:  32%|███▏      | 18/56 [00:01<00:07,  5.20it/s][A
+Iteration:  41%|████      | 23/56 [00:01<00:04,  7.07it/s][A
+Iteration:  50%|█████     | 28/56 [00:01<00:02,  9.44it/s][A
+Iteration:  59%|█████▉    | 33/56 [00:01<00:01, 12.36it/s][A
+Iteration:  68%|██████▊   | 38/56 [00:01<00:01, 15.75it/s][A
+Iteration:  77%|███████▋  | 43/56 [00:01<00:00, 19.53it/s][A
+Iteration:  86%|████████▌ | 48/56 [00:01<00:00, 23.54it/s][A
+Iteration:  95%|█████████▍| 53/56 [00:01<00:00, 27.45it/s][AIteration: 100%|██████████| 56/56 [00:02<00:00, 25.62it/s]
+***** Epoch: 15: Eval results *****
+  train_loss = 4.4587
+  cls_loss = 2.4378
+  label_cons_loss = 2.0209
+  best_eval_score = 0.694
+  eval_score = 0.7134
+Epoch:  15%|█▌        | 15/100 [03:19<18:46, 13.25s/it]
+Iteration:   0%|          | 0/84 [00:00<?, ?it/s][A
+Iteration:   1%|          | 1/84 [00:00<01:09,  1.19it/s][A
+Iteration:   2%|▏         | 2/84 [00:01<00:54,  1.49it/s][A
+Iteration:   4%|▎         | 3/84 [00:01<00:40,  1.98it/s][A
+Iteration:   5%|▍         | 4/84 [00:01<00:31,  2.57it/s][A
+Iteration:   6%|▌         | 5/84 [00:01<00:24,  3.24it/s][A
+Iteration:   7%|▋         | 6/84 [00:01<00:19,  3.96it/s][A
+Iteration:   8%|▊         | 7/84 [00:01<00:16,  4.70it/s][A
+Iteration:  10%|▉         | 8/84 [00:01<00:14,  5.40it/s][A
+Iteration:  11%|█         | 9/84 [00:01<00:12,  6.04it/s][A
+Iteration:  12%|█▏        | 10/84 [00:02<00:11,  6.58it/s][A
+Iteration:  13%|█▎        | 11/84 [00:02<00:10,  7.02it/s][A
+Iteration:  14%|█▍        | 12/84 [00:02<00:09,  7.36it/s][A
+Iteration:  15%|█▌        | 13/84 [00:02<00:09,  7.62it/s][A
+Iteration:  17%|█▋        | 14/84 [00:02<00:08,  7.81it/s][A
+Iteration:  18%|█▊        | 15/84 [00:02<00:08,  7.96it/s][A
+Iteration:  19%|█▉        | 16/84 [00:02<00:08,  8.06it/s][A
+Iteration:  20%|██        | 17/84 [00:02<00:08,  8.13it/s][A
+Iteration:  21%|██▏       | 18/84 [00:03<00:08,  8.19it/s][A
+Iteration:  23%|██▎       | 19/84 [00:03<00:07,  8.22it/s][A
+Iteration:  24%|██▍       | 20/84 [00:03<00:07,  8.24it/s][A
+Iteration:  25%|██▌       | 21/84 [00:03<00:07,  8.26it/s][A
+Iteration:  26%|██▌       | 22/84 [00:03<00:07,  8.27it/s][A
+Iteration:  27%|██▋       | 23/84 [00:03<00:07,  8.28it/s][A
+Iteration:  29%|██▊       | 24/84 [00:03<00:07,  8.28it/s][A
+Iteration:  30%|██▉       | 25/84 [00:03<00:07,  8.29it/s][A
+Iteration:  31%|███       | 26/84 [00:03<00:06,  8.30it/s][A
+Iteration:  32%|███▏      | 27/84 [00:04<00:06,  8.30it/s][A
+Iteration:  33%|███▎      | 28/84 [00:04<00:06,  8.29it/s][A
+Iteration:  35%|███▍      | 29/84 [00:04<00:06,  8.30it/s][A
+Iteration:  36%|███▌      | 30/84 [00:04<00:06,  8.31it/s][A
+Iteration:  37%|███▋      | 31/84 [00:04<00:06,  8.31it/s][A
+Iteration:  38%|███▊      | 32/84 [00:04<00:06,  8.31it/s][A
+Iteration:  39%|███▉      | 33/84 [00:04<00:06,  8.31it/s][A
+Iteration:  40%|████      | 34/84 [00:04<00:06,  8.31it/s][A
+Iteration:  42%|████▏     | 35/84 [00:05<00:05,  8.29it/s][A
+Iteration:  43%|████▎     | 36/84 [00:05<00:05,  8.30it/s][A
+Iteration:  44%|████▍     | 37/84 [00:05<00:05,  8.30it/s][A
+Iteration:  45%|████▌     | 38/84 [00:05<00:05,  8.31it/s][A
+Iteration:  46%|████▋     | 39/84 [00:05<00:05,  8.32it/s][A
+Iteration:  48%|████▊     | 40/84 [00:05<00:05,  8.31it/s][A
+Iteration:  49%|████▉     | 41/84 [00:05<00:05,  8.31it/s][A
+Iteration:  50%|█████     | 42/84 [00:05<00:05,  8.31it/s][A
+Iteration:  51%|█████     | 43/84 [00:06<00:04,  8.31it/s][A
+Iteration:  52%|█████▏    | 44/84 [00:06<00:04,  8.31it/s][A
+Iteration:  54%|█████▎    | 45/84 [00:06<00:04,  8.31it/s][A
+Iteration:  55%|█████▍    | 46/84 [00:06<00:04,  8.32it/s][A
+Iteration:  56%|█████▌    | 47/84 [00:06<00:04,  8.33it/s][A
+Iteration:  57%|█████▋    | 48/84 [00:06<00:04,  8.32it/s][A
+Iteration:  58%|█████▊    | 49/84 [00:06<00:04,  8.33it/s][A
+Iteration:  60%|█████▉    | 50/84 [00:06<00:04,  8.33it/s][A
+Iteration:  61%|██████    | 51/84 [00:07<00:03,  8.32it/s][A
+Iteration:  62%|██████▏   | 52/84 [00:07<00:03,  8.33it/s][A
+Iteration:  63%|██████▎   | 53/84 [00:07<00:03,  8.33it/s][A
+Iteration:  64%|██████▍   | 54/84 [00:07<00:03,  8.32it/s][A
+Iteration:  65%|██████▌   | 55/84 [00:07<00:03,  8.33it/s][A
+Iteration:  67%|██████▋   | 56/84 [00:07<00:03,  8.33it/s][A
+Iteration:  68%|██████▊   | 57/84 [00:07<00:03,  8.32it/s][A
+Iteration:  69%|██████▉   | 58/84 [00:07<00:03,  8.32it/s][A
+Iteration:  70%|███████   | 59/84 [00:07<00:03,  8.32it/s][A
+Iteration:  71%|███████▏  | 60/84 [00:08<00:02,  8.32it/s][A
+Iteration:  73%|███████▎  | 61/84 [00:08<00:02,  8.31it/s][A
+Iteration:  74%|███████▍  | 62/84 [00:08<00:02,  8.32it/s][A
+Iteration:  75%|███████▌  | 63/84 [00:08<00:02,  8.31it/s][A
+Iteration:  76%|███████▌  | 64/84 [00:08<00:02,  8.31it/s][A
+Iteration:  77%|███████▋  | 65/84 [00:08<00:02,  8.29it/s][A
+Iteration:  79%|███████▊  | 66/84 [00:08<00:02,  8.30it/s][A
+Iteration:  80%|███████▉  | 67/84 [00:08<00:02,  8.30it/s][A
+Iteration:  81%|████████  | 68/84 [00:09<00:01,  8.32it/s][A
+Iteration:  82%|████████▏ | 69/84 [00:09<00:01,  8.35it/s][A
+Iteration:  83%|████████▎ | 70/84 [00:09<00:01,  8.38it/s][A
+Iteration:  85%|████████▍ | 71/84 [00:09<00:01,  8.38it/s][A
+Iteration:  86%|████████▌ | 72/84 [00:09<00:01,  8.40it/s][A
+Iteration:  87%|████████▋ | 73/84 [00:09<00:01,  8.41it/s][A
+Iteration:  88%|████████▊ | 74/84 [00:09<00:01,  8.40it/s][A
+Iteration:  89%|████████▉ | 75/84 [00:09<00:01,  8.41it/s][A
+Iteration:  90%|█████████ | 76/84 [00:09<00:00,  8.41it/s][A
+Iteration:  92%|█████████▏| 77/84 [00:10<00:00,  8.40it/s][A
+Iteration:  93%|█████████▎| 78/84 [00:10<00:00,  8.41it/s][A
+Iteration:  94%|█████████▍| 79/84 [00:10<00:00,  8.41it/s][A
+Iteration:  95%|█████████▌| 80/84 [00:10<00:00,  8.41it/s][A
+Iteration:  96%|█████████▋| 81/84 [00:10<00:00,  8.41it/s][A
+Iteration:  98%|█████████▊| 82/84 [00:10<00:00,  8.41it/s][A
+Iteration:  99%|█████████▉| 83/84 [00:10<00:00,  8.42it/s][AIteration: 100%|██████████| 84/84 [00:11<00:00,  7.60it/s]
+
+Iteration:   0%|          | 0/56 [00:00<?, ?it/s][A
+Iteration:   2%|▏         | 1/56 [00:00<00:40,  1.36it/s][A
+Iteration:   5%|▌         | 3/56 [00:00<00:28,  1.88it/s][A
+Iteration:  14%|█▍        | 8/56 [00:00<00:18,  2.64it/s][A
+Iteration:  23%|██▎       | 13/56 [00:01<00:11,  3.67it/s][A
+Iteration:  32%|███▏      | 18/56 [00:01<00:07,  5.06it/s][A
+Iteration:  41%|████      | 23/56 [00:01<00:04,  6.89it/s][A
+Iteration:  50%|█████     | 28/56 [00:01<00:03,  9.22it/s][A
+Iteration:  59%|█████▉    | 33/56 [00:01<00:01, 12.09it/s][A
+Iteration:  68%|██████▊   | 38/56 [00:01<00:01, 15.45it/s][A
+Iteration:  77%|███████▋  | 43/56 [00:01<00:00, 19.21it/s][A
+Iteration:  86%|████████▌ | 48/56 [00:01<00:00, 23.20it/s][A
+Iteration:  95%|█████████▍| 53/56 [00:01<00:00, 27.13it/s][AIteration: 100%|██████████| 56/56 [00:02<00:00, 25.54it/s]
+***** Epoch: 16: Eval results *****
+  train_loss = 4.421
+  cls_loss = 2.4303
+  label_cons_loss = 1.9907
+  best_eval_score = 0.7134
+  eval_score = 0.683
+EarlyStopping counter: 1 out of 4
+Epoch:  16%|█▌        | 16/100 [03:33<18:33, 13.25s/it]
+Iteration:   0%|          | 0/84 [00:00<?, ?it/s][A
+Iteration:   1%|          | 1/84 [00:00<01:07,  1.23it/s][A
+Iteration:   2%|▏         | 2/84 [00:01<00:53,  1.52it/s][A
+Iteration:   4%|▎         | 3/84 [00:01<00:40,  2.01it/s][A
+Iteration:   5%|▍         | 4/84 [00:01<00:30,  2.61it/s][A
+Iteration:   6%|▌         | 5/84 [00:01<00:24,  3.28it/s][A
+Iteration:   7%|▋         | 6/84 [00:01<00:19,  4.01it/s][A
+Iteration:   8%|▊         | 7/84 [00:01<00:16,  4.75it/s][A
+Iteration:  10%|▉         | 8/84 [00:01<00:13,  5.45it/s][A
+Iteration:  11%|█         | 9/84 [00:01<00:12,  6.08it/s][A
+Iteration:  12%|█▏        | 10/84 [00:02<00:11,  6.62it/s][A
+Iteration:  13%|█▎        | 11/84 [00:02<00:10,  7.06it/s][A
+Iteration:  14%|█▍        | 12/84 [00:02<00:09,  7.40it/s][A
+Iteration:  15%|█▌        | 13/84 [00:02<00:09,  7.64it/s][A
+Iteration:  17%|█▋        | 14/84 [00:02<00:08,  7.84it/s][A
+Iteration:  18%|█▊        | 15/84 [00:02<00:08,  7.98it/s][A
+Iteration:  19%|█▉        | 16/84 [00:02<00:08,  8.07it/s][A
+Iteration:  20%|██        | 17/84 [00:02<00:08,  8.15it/s][A
+Iteration:  21%|██▏       | 18/84 [00:03<00:08,  8.20it/s][A
+Iteration:  23%|██▎       | 19/84 [00:03<00:07,  8.23it/s][A
+Iteration:  24%|██▍       | 20/84 [00:03<00:07,  8.26it/s][A
+Iteration:  25%|██▌       | 21/84 [00:03<00:07,  8.27it/s][A
+Iteration:  26%|██▌       | 22/84 [00:03<00:07,  8.29it/s][A
+Iteration:  27%|██▋       | 23/84 [00:03<00:07,  8.30it/s][A
+Iteration:  29%|██▊       | 24/84 [00:03<00:07,  8.30it/s][A
+Iteration:  30%|██▉       | 25/84 [00:03<00:07,  8.32it/s][A
+Iteration:  31%|███       | 26/84 [00:03<00:06,  8.31it/s][A
+Iteration:  32%|███▏      | 27/84 [00:04<00:06,  8.31it/s][A
+Iteration:  33%|███▎      | 28/84 [00:04<00:06,  8.31it/s][A
+Iteration:  35%|███▍      | 29/84 [00:04<00:06,  8.32it/s][A
+Iteration:  36%|███▌      | 30/84 [00:04<00:06,  8.32it/s][A
+Iteration:  37%|███▋      | 31/84 [00:04<00:06,  8.32it/s][A
+Iteration:  38%|███▊      | 32/84 [00:04<00:06,  8.32it/s][A
+Iteration:  39%|███▉      | 33/84 [00:04<00:06,  8.31it/s][A
+Iteration:  40%|████      | 34/84 [00:04<00:06,  8.31it/s][A
+Iteration:  42%|████▏     | 35/84 [00:05<00:05,  8.32it/s][A
+Iteration:  43%|████▎     | 36/84 [00:05<00:05,  8.31it/s][A
+Iteration:  44%|████▍     | 37/84 [00:05<00:05,  8.31it/s][A
+Iteration:  45%|████▌     | 38/84 [00:05<00:05,  8.31it/s][A
+Iteration:  46%|████▋     | 39/84 [00:05<00:05,  8.30it/s][A
+Iteration:  48%|████▊     | 40/84 [00:05<00:05,  8.30it/s][A
+Iteration:  49%|████▉     | 41/84 [00:05<00:05,  8.29it/s][A
+Iteration:  50%|█████     | 42/84 [00:05<00:05,  8.30it/s][A
+Iteration:  51%|█████     | 43/84 [00:06<00:04,  8.30it/s][A
+Iteration:  52%|█████▏    | 44/84 [00:06<00:04,  8.30it/s][A
+Iteration:  54%|█████▎    | 45/84 [00:06<00:04,  8.31it/s][A
+Iteration:  55%|█████▍    | 46/84 [00:06<00:04,  8.32it/s][A
+Iteration:  56%|█████▌    | 47/84 [00:06<00:04,  8.32it/s][A
+Iteration:  57%|█████▋    | 48/84 [00:06<00:04,  8.31it/s][A
+Iteration:  58%|█████▊    | 49/84 [00:06<00:04,  8.31it/s][A
+Iteration:  60%|█████▉    | 50/84 [00:06<00:04,  8.30it/s][A
+Iteration:  61%|██████    | 51/84 [00:07<00:03,  8.30it/s][A
+Iteration:  62%|██████▏   | 52/84 [00:07<00:03,  8.30it/s][A
+Iteration:  63%|██████▎   | 53/84 [00:07<00:03,  8.29it/s][A
+Iteration:  64%|██████▍   | 54/84 [00:07<00:03,  8.29it/s][A
+Iteration:  65%|██████▌   | 55/84 [00:07<00:03,  8.29it/s][A
+Iteration:  67%|██████▋   | 56/84 [00:07<00:03,  8.29it/s][A
+Iteration:  68%|██████▊   | 57/84 [00:07<00:03,  8.30it/s][A
+Iteration:  69%|██████▉   | 58/84 [00:07<00:03,  8.30it/s][A
+Iteration:  70%|███████   | 59/84 [00:07<00:03,  8.31it/s][A
+Iteration:  71%|███████▏  | 60/84 [00:08<00:02,  8.32it/s][A
+Iteration:  73%|███████▎  | 61/84 [00:08<00:02,  8.31it/s][A
+Iteration:  74%|███████▍  | 62/84 [00:08<00:02,  8.31it/s][A
+Iteration:  75%|███████▌  | 63/84 [00:08<00:02,  8.31it/s][A
+Iteration:  76%|███████▌  | 64/84 [00:08<00:02,  8.31it/s][A
+Iteration:  77%|███████▋  | 65/84 [00:08<00:02,  8.30it/s][A
+Iteration:  79%|███████▊  | 66/84 [00:08<00:02,  8.31it/s][A
+Iteration:  80%|███████▉  | 67/84 [00:08<00:02,  8.31it/s][A
+Iteration:  81%|████████  | 68/84 [00:09<00:01,  8.32it/s][A
+Iteration:  82%|████████▏ | 69/84 [00:09<00:01,  8.35it/s][A
+Iteration:  83%|████████▎ | 70/84 [00:09<00:01,  8.36it/s][A
+Iteration:  85%|████████▍ | 71/84 [00:09<00:01,  8.37it/s][A
+Iteration:  86%|████████▌ | 72/84 [00:09<00:01,  8.39it/s][A
+Iteration:  87%|████████▋ | 73/84 [00:09<00:01,  8.40it/s][A
+Iteration:  88%|████████▊ | 74/84 [00:09<00:01,  8.40it/s][A
+Iteration:  89%|████████▉ | 75/84 [00:09<00:01,  8.39it/s][A
+Iteration:  90%|█████████ | 76/84 [00:10<00:00,  8.39it/s][A
+Iteration:  92%|█████████▏| 77/84 [00:10<00:00,  8.40it/s][A
+Iteration:  93%|█████████▎| 78/84 [00:10<00:00,  8.38it/s][A
+Iteration:  94%|█████████▍| 79/84 [00:10<00:00,  8.39it/s][A
+Iteration:  95%|█████████▌| 80/84 [00:10<00:00,  8.40it/s][A
+Iteration:  96%|█████████▋| 81/84 [00:10<00:00,  8.39it/s][A
+Iteration:  98%|█████████▊| 82/84 [00:10<00:00,  8.39it/s][A
+Iteration:  99%|█████████▉| 83/84 [00:10<00:00,  8.41it/s][AIteration: 100%|██████████| 84/84 [00:11<00:00,  7.60it/s]
+
+Iteration:   0%|          | 0/56 [00:00<?, ?it/s][A
+Iteration:   2%|▏         | 1/56 [00:00<00:38,  1.44it/s][A
+Iteration:   4%|▎         | 2/56 [00:00<00:28,  1.87it/s][A
+Iteration:  12%|█▎        | 7/56 [00:00<00:18,  2.62it/s][A
+Iteration:  21%|██▏       | 12/56 [00:01<00:12,  3.65it/s][A
+Iteration:  30%|███       | 17/56 [00:01<00:07,  5.04it/s][A
+Iteration:  39%|███▉      | 22/56 [00:01<00:04,  6.86it/s][A
+Iteration:  48%|████▊     | 27/56 [00:01<00:03,  9.18it/s][A
+Iteration:  57%|█████▋    | 32/56 [00:01<00:01, 12.03it/s][A
+Iteration:  66%|██████▌   | 37/56 [00:01<00:01, 15.39it/s][A
+Iteration:  75%|███████▌  | 42/56 [00:01<00:00, 19.12it/s][A
+Iteration:  84%|████████▍ | 47/56 [00:01<00:00, 23.09it/s][A
+Iteration:  93%|█████████▎| 52/56 [00:01<00:00, 27.04it/s][AIteration: 100%|██████████| 56/56 [00:02<00:00, 24.93it/s]
+***** Epoch: 17: Eval results *****
+  train_loss = 4.4037
+  cls_loss = 2.427
+  label_cons_loss = 1.9766
+  best_eval_score = 0.7134
+  eval_score = 0.716
+Epoch:  17%|█▋        | 17/100 [03:46<18:22, 13.28s/it]
+Iteration:   0%|          | 0/84 [00:00<?, ?it/s][A
+Iteration:   1%|          | 1/84 [00:00<01:07,  1.23it/s][A
+Iteration:   2%|▏         | 2/84 [00:01<00:52,  1.57it/s][A
+Iteration:   4%|▎         | 3/84 [00:01<00:39,  2.08it/s][A
+Iteration:   5%|▍         | 4/84 [00:01<00:29,  2.68it/s][A
+Iteration:   6%|▌         | 5/84 [00:01<00:23,  3.36it/s][A
+Iteration:   7%|▋         | 6/84 [00:01<00:19,  4.09it/s][A
+Iteration:   8%|▊         | 7/84 [00:01<00:15,  4.83it/s][A
+Iteration:  10%|▉         | 8/84 [00:01<00:13,  5.52it/s][A
+Iteration:  11%|█         | 9/84 [00:01<00:12,  6.14it/s][A
+Iteration:  12%|█▏        | 10/84 [00:01<00:11,  6.67it/s][A
+Iteration:  13%|█▎        | 11/84 [00:02<00:10,  7.10it/s][A
+Iteration:  14%|█▍        | 12/84 [00:02<00:09,  7.42it/s][A
+Iteration:  15%|█▌        | 13/84 [00:02<00:09,  7.63it/s][A
+Iteration:  17%|█▋        | 14/84 [00:02<00:08,  7.83it/s][A
+Iteration:  18%|█▊        | 15/84 [00:02<00:08,  7.96it/s][A
+Iteration:  19%|█▉        | 16/84 [00:02<00:08,  8.06it/s][A
+Iteration:  20%|██        | 17/84 [00:02<00:08,  8.14it/s][A
+Iteration:  21%|██▏       | 18/84 [00:02<00:08,  8.18it/s][A
+Iteration:  23%|██▎       | 19/84 [00:03<00:07,  8.21it/s][A
+Iteration:  24%|██▍       | 20/84 [00:03<00:07,  8.24it/s][A
+Iteration:  25%|██▌       | 21/84 [00:03<00:07,  8.25it/s][A
+Iteration:  26%|██▌       | 22/84 [00:03<00:07,  8.27it/s][A
+Iteration:  27%|██▋       | 23/84 [00:03<00:07,  8.28it/s][A
+Iteration:  29%|██▊       | 24/84 [00:03<00:07,  8.30it/s][A
+Iteration:  30%|██▉       | 25/84 [00:03<00:07,  8.30it/s][A
+Iteration:  31%|███       | 26/84 [00:03<00:06,  8.30it/s][A
+Iteration:  32%|███▏      | 27/84 [00:04<00:06,  8.31it/s][A
+Iteration:  33%|███▎      | 28/84 [00:04<00:06,  8.32it/s][A
+Iteration:  35%|███▍      | 29/84 [00:04<00:06,  8.32it/s][A
+Iteration:  36%|███▌      | 30/84 [00:04<00:06,  8.33it/s][A
+Iteration:  37%|███▋      | 31/84 [00:04<00:06,  8.33it/s][A
+Iteration:  38%|███▊      | 32/84 [00:04<00:06,  8.32it/s][A
+Iteration:  39%|███▉      | 33/84 [00:04<00:06,  8.31it/s][A
+Iteration:  40%|████      | 34/84 [00:04<00:06,  8.32it/s][A
+Iteration:  42%|████▏     | 35/84 [00:05<00:05,  8.31it/s][A
+Iteration:  43%|████▎     | 36/84 [00:05<00:05,  8.32it/s][A
+Iteration:  44%|████▍     | 37/84 [00:05<00:05,  8.31it/s][A
+Iteration:  45%|████▌     | 38/84 [00:05<00:05,  8.32it/s][A
+Iteration:  46%|████▋     | 39/84 [00:05<00:05,  8.32it/s][A
+Iteration:  48%|████▊     | 40/84 [00:05<00:05,  8.31it/s][A
+Iteration:  49%|████▉     | 41/84 [00:05<00:05,  8.32it/s][A
+Iteration:  50%|█████     | 42/84 [00:05<00:05,  8.32it/s][A
+Iteration:  51%|█████     | 43/84 [00:05<00:04,  8.32it/s][A
+Iteration:  52%|█████▏    | 44/84 [00:06<00:04,  8.33it/s][A
+Iteration:  54%|█████▎    | 45/84 [00:06<00:04,  8.33it/s][A
+Iteration:  55%|█████▍    | 46/84 [00:06<00:04,  8.32it/s][A
+Iteration:  56%|█████▌    | 47/84 [00:06<00:04,  8.32it/s][A
+Iteration:  57%|█████▋    | 48/84 [00:06<00:04,  8.32it/s][A
+Iteration:  58%|█████▊    | 49/84 [00:06<00:04,  8.32it/s][A
+Iteration:  60%|█████▉    | 50/84 [00:06<00:04,  8.33it/s][A
+Iteration:  61%|██████    | 51/84 [00:06<00:03,  8.33it/s][A
+Iteration:  62%|██████▏   | 52/84 [00:07<00:03,  8.32it/s][A
+Iteration:  63%|██████▎   | 53/84 [00:07<00:03,  8.32it/s][A
+Iteration:  64%|██████▍   | 54/84 [00:07<00:03,  8.33it/s][A
+Iteration:  65%|██████▌   | 55/84 [00:07<00:03,  8.32it/s][A
+Iteration:  67%|██████▋   | 56/84 [00:07<00:03,  8.32it/s][A
+Iteration:  68%|██████▊   | 57/84 [00:07<00:03,  8.33it/s][A
+Iteration:  69%|██████▉   | 58/84 [00:07<00:03,  8.33it/s][A
+Iteration:  70%|███████   | 59/84 [00:07<00:03,  8.33it/s][A
+Iteration:  71%|███████▏  | 60/84 [00:08<00:02,  8.33it/s][A
+Iteration:  73%|███████▎  | 61/84 [00:08<00:02,  8.33it/s][A
+Iteration:  74%|███████▍  | 62/84 [00:08<00:02,  8.32it/s][A
+Iteration:  75%|███████▌  | 63/84 [00:08<00:02,  8.32it/s][A
+Iteration:  76%|███████▌  | 64/84 [00:08<00:02,  8.33it/s][A
+Iteration:  77%|███████▋  | 65/84 [00:08<00:02,  8.32it/s][A
+Iteration:  79%|███████▊  | 66/84 [00:08<00:02,  8.31it/s][A
+Iteration:  80%|███████▉  | 67/84 [00:08<00:02,  8.32it/s][A
+Iteration:  81%|████████  | 68/84 [00:08<00:01,  8.34it/s][A
+Iteration:  82%|████████▏ | 69/84 [00:09<00:01,  8.35it/s][A
+Iteration:  83%|████████▎ | 70/84 [00:09<00:01,  8.37it/s][A
+Iteration:  85%|████████▍ | 71/84 [00:09<00:01,  8.39it/s][A
+Iteration:  86%|████████▌ | 72/84 [00:09<00:01,  8.40it/s][A
+Iteration:  87%|████████▋ | 73/84 [00:09<00:01,  8.41it/s][A
+Iteration:  88%|████████▊ | 74/84 [00:09<00:01,  8.41it/s][A
+Iteration:  89%|████████▉ | 75/84 [00:09<00:01,  8.42it/s][A
+Iteration:  90%|█████████ | 76/84 [00:09<00:00,  8.42it/s][A
+Iteration:  92%|█████████▏| 77/84 [00:10<00:00,  8.41it/s][A
+Iteration:  93%|█████████▎| 78/84 [00:10<00:00,  8.42it/s][A
+Iteration:  94%|█████████▍| 79/84 [00:10<00:00,  8.43it/s][A
+Iteration:  95%|█████████▌| 80/84 [00:10<00:00,  8.41it/s][A
+Iteration:  96%|█████████▋| 81/84 [00:10<00:00,  8.42it/s][A
+Iteration:  98%|█████████▊| 82/84 [00:10<00:00,  8.42it/s][A
+Iteration:  99%|█████████▉| 83/84 [00:10<00:00,  8.41it/s][AIteration: 100%|██████████| 84/84 [00:10<00:00,  7.66it/s]
+
+Iteration:   0%|          | 0/56 [00:00<?, ?it/s][A
+Iteration:   2%|▏         | 1/56 [00:00<00:38,  1.42it/s][A
+Iteration:   4%|▎         | 2/56 [00:00<00:28,  1.90it/s][A
+Iteration:  11%|█         | 6/56 [00:00<00:18,  2.66it/s][A
+Iteration:  20%|█▉        | 11/56 [00:01<00:12,  3.70it/s][A
+Iteration:  29%|██▊       | 16/56 [00:01<00:07,  5.10it/s][A
+Iteration:  38%|███▊      | 21/56 [00:01<00:05,  6.94it/s][A
+Iteration:  46%|████▋     | 26/56 [00:01<00:03,  9.29it/s][A
+Iteration:  55%|█████▌    | 31/56 [00:01<00:02, 12.07it/s][A
+Iteration:  64%|██████▍   | 36/56 [00:01<00:01, 15.42it/s][A
+Iteration:  73%|███████▎  | 41/56 [00:01<00:00, 19.15it/s][A
+Iteration:  82%|████████▏ | 46/56 [00:01<00:00, 23.12it/s][A
+Iteration:  91%|█████████ | 51/56 [00:01<00:00, 27.06it/s][A
+Iteration: 100%|██████████| 56/56 [00:02<00:00, 31.04it/s][AIteration: 100%|██████████| 56/56 [00:02<00:00, 25.39it/s]
+***** Epoch: 18: Eval results *****
+  train_loss = 4.3803
+  cls_loss = 2.4224
+  label_cons_loss = 1.9579
+  best_eval_score = 0.716
+  eval_score = 0.7005
+EarlyStopping counter: 1 out of 4
+Epoch:  18%|█▊        | 18/100 [03:59<18:06, 13.25s/it]
+Iteration:   0%|          | 0/84 [00:00<?, ?it/s][A
+Iteration:   1%|          | 1/84 [00:00<01:15,  1.10it/s][A
+Iteration:   2%|▏         | 2/84 [00:01<00:55,  1.48it/s][A
+Iteration:   4%|▎         | 3/84 [00:01<00:41,  1.97it/s][A
+Iteration:   5%|▍         | 4/84 [00:01<00:31,  2.55it/s][A
+Iteration:   6%|▌         | 5/84 [00:01<00:24,  3.22it/s][A
+Iteration:   7%|▋         | 6/84 [00:01<00:19,  3.95it/s][A
+Iteration:   8%|▊         | 7/84 [00:01<00:16,  4.69it/s][A
+Iteration:  10%|▉         | 8/84 [00:01<00:14,  5.39it/s][A
+Iteration:  11%|█         | 9/84 [00:01<00:12,  6.03it/s][A
+Iteration:  12%|█▏        | 10/84 [00:01<00:11,  6.57it/s][A
+Iteration:  13%|█▎        | 11/84 [00:02<00:10,  7.01it/s][A
+Iteration:  14%|█▍        | 12/84 [00:02<00:09,  7.35it/s][A
+Iteration:  15%|█▌        | 13/84 [00:02<00:09,  7.62it/s][A
+Iteration:  17%|█▋        | 14/84 [00:02<00:08,  7.82it/s][A
+Iteration:  18%|█▊        | 15/84 [00:02<00:08,  7.96it/s][A
+Iteration:  19%|█▉        | 16/84 [00:02<00:08,  8.06it/s][A
+Iteration:  20%|██        | 17/84 [00:02<00:08,  8.14it/s][A
+Iteration:  21%|██▏       | 18/84 [00:02<00:08,  8.19it/s][A
+Iteration:  23%|██▎       | 19/84 [00:03<00:07,  8.23it/s][A
+Iteration:  24%|██▍       | 20/84 [00:03<00:07,  8.26it/s][A
+Iteration:  25%|██▌       | 21/84 [00:03<00:07,  8.27it/s][A
+Iteration:  26%|██▌       | 22/84 [00:03<00:07,  8.28it/s][A
+Iteration:  27%|██▋       | 23/84 [00:03<00:07,  8.29it/s][A
+Iteration:  29%|██▊       | 24/84 [00:03<00:07,  8.29it/s][A
+Iteration:  30%|██▉       | 25/84 [00:03<00:07,  8.30it/s][A
+Iteration:  31%|███       | 26/84 [00:03<00:06,  8.31it/s][A
+Iteration:  32%|███▏      | 27/84 [00:04<00:06,  8.31it/s][A
+Iteration:  33%|███▎      | 28/84 [00:04<00:06,  8.32it/s][A
+Iteration:  35%|███▍      | 29/84 [00:04<00:06,  8.32it/s][A
+Iteration:  36%|███▌      | 30/84 [00:04<00:06,  8.31it/s][A
+Iteration:  37%|███▋      | 31/84 [00:04<00:06,  8.32it/s][A
+Iteration:  38%|███▊      | 32/84 [00:04<00:06,  8.31it/s][A
+Iteration:  39%|███▉      | 33/84 [00:04<00:06,  8.32it/s][A
+Iteration:  40%|████      | 34/84 [00:04<00:06,  8.33it/s][A
+Iteration:  42%|████▏     | 35/84 [00:05<00:05,  8.32it/s][A
+Iteration:  43%|████▎     | 36/84 [00:05<00:05,  8.33it/s][A
+Iteration:  44%|████▍     | 37/84 [00:05<00:05,  8.33it/s][A
+Iteration:  45%|████▌     | 38/84 [00:05<00:05,  8.33it/s][A
+Iteration:  46%|████▋     | 39/84 [00:05<00:05,  8.33it/s][A
+Iteration:  48%|████▊     | 40/84 [00:05<00:05,  8.33it/s][A
+Iteration:  49%|████▉     | 41/84 [00:05<00:05,  8.32it/s][A
+Iteration:  50%|█████     | 42/84 [00:05<00:05,  8.33it/s][A
+Iteration:  51%|█████     | 43/84 [00:05<00:04,  8.32it/s][A
+Iteration:  52%|█████▏    | 44/84 [00:06<00:04,  8.32it/s][A
+Iteration:  54%|█████▎    | 45/84 [00:06<00:04,  8.32it/s][A
+Iteration:  55%|█████▍    | 46/84 [00:06<00:04,  8.32it/s][A
+Iteration:  56%|█████▌    | 47/84 [00:06<00:04,  8.32it/s][A
+Iteration:  57%|█████▋    | 48/84 [00:06<00:04,  8.32it/s][A
+Iteration:  58%|█████▊    | 49/84 [00:06<00:04,  8.31it/s][A
+Iteration:  60%|█████▉    | 50/84 [00:06<00:04,  8.31it/s][A
+Iteration:  61%|██████    | 51/84 [00:06<00:03,  8.32it/s][A
+Iteration:  62%|██████▏   | 52/84 [00:07<00:03,  8.32it/s][A
+Iteration:  63%|██████▎   | 53/84 [00:07<00:03,  8.31it/s][A
+Iteration:  64%|██████▍   | 54/84 [00:07<00:03,  8.31it/s][A
+Iteration:  65%|██████▌   | 55/84 [00:07<00:03,  8.32it/s][A
+Iteration:  67%|██████▋   | 56/84 [00:07<00:03,  8.32it/s][A
+Iteration:  68%|██████▊   | 57/84 [00:07<00:03,  8.31it/s][A
+Iteration:  69%|██████▉   | 58/84 [00:07<00:03,  8.31it/s][A
+Iteration:  70%|███████   | 59/84 [00:07<00:03,  8.32it/s][A
+Iteration:  71%|███████▏  | 60/84 [00:08<00:02,  8.32it/s][A
+Iteration:  73%|███████▎  | 61/84 [00:08<00:02,  8.31it/s][A
+Iteration:  74%|███████▍  | 62/84 [00:08<00:02,  8.31it/s][A
+Iteration:  75%|███████▌  | 63/84 [00:08<00:02,  8.31it/s][A
+Iteration:  76%|███████▌  | 64/84 [00:08<00:02,  8.32it/s][A
+Iteration:  77%|███████▋  | 65/84 [00:08<00:02,  8.31it/s][A
+Iteration:  79%|███████▊  | 66/84 [00:08<00:02,  8.32it/s][A
+Iteration:  80%|███████▉  | 67/84 [00:08<00:02,  8.32it/s][A
+Iteration:  81%|████████  | 68/84 [00:08<00:01,  8.33it/s][A
+Iteration:  82%|████████▏ | 69/84 [00:09<00:01,  8.35it/s][A
+Iteration:  83%|████████▎ | 70/84 [00:09<00:01,  8.38it/s][A
+Iteration:  85%|████████▍ | 71/84 [00:09<00:01,  8.40it/s][A
+Iteration:  86%|████████▌ | 72/84 [00:09<00:01,  8.39it/s][A
+Iteration:  87%|████████▋ | 73/84 [00:09<00:01,  8.40it/s][A
+Iteration:  88%|████████▊ | 74/84 [00:09<00:01,  8.41it/s][A
+Iteration:  89%|████████▉ | 75/84 [00:09<00:01,  8.41it/s][A
+Iteration:  90%|█████████ | 76/84 [00:09<00:00,  8.41it/s][A
+Iteration:  92%|█████████▏| 77/84 [00:10<00:00,  8.41it/s][A
+Iteration:  93%|█████████▎| 78/84 [00:10<00:00,  8.40it/s][A
+Iteration:  94%|█████████▍| 79/84 [00:10<00:00,  8.40it/s][A
+Iteration:  95%|█████████▌| 80/84 [00:10<00:00,  8.41it/s][A
+Iteration:  96%|█████████▋| 81/84 [00:10<00:00,  8.40it/s][A
+Iteration:  98%|█████████▊| 82/84 [00:10<00:00,  8.41it/s][A
+Iteration:  99%|█████████▉| 83/84 [00:10<00:00,  8.41it/s][AIteration: 100%|██████████| 84/84 [00:10<00:00,  7.66it/s]
+
+Iteration:   0%|          | 0/56 [00:00<?, ?it/s][A
+Iteration:   2%|▏         | 1/56 [00:00<00:40,  1.37it/s][A
+Iteration:   7%|▋         | 4/56 [00:00<00:27,  1.91it/s][A
+Iteration:  16%|█▌        | 9/56 [00:00<00:17,  2.68it/s][A
+Iteration:  25%|██▌       | 14/56 [00:01<00:11,  3.73it/s][A
+Iteration:  34%|███▍      | 19/56 [00:01<00:07,  5.14it/s][A
+Iteration:  43%|████▎     | 24/56 [00:01<00:04,  6.99it/s][A
+Iteration:  52%|█████▏    | 29/56 [00:01<00:02,  9.35it/s][A
+Iteration:  61%|██████    | 34/56 [00:01<00:01, 12.24it/s][A
+Iteration:  70%|██████▉   | 39/56 [00:01<00:01, 15.62it/s][A
+Iteration:  79%|███████▊  | 44/56 [00:01<00:00, 19.40it/s][A
+Iteration:  88%|████████▊ | 49/56 [00:01<00:00, 23.39it/s][A
+Iteration:  96%|█████████▋| 54/56 [00:01<00:00, 27.33it/s][AIteration: 100%|██████████| 56/56 [00:02<00:00, 25.86it/s]
+***** Epoch: 19: Eval results *****
+  train_loss = 4.3681
+  cls_loss = 2.4201
+  label_cons_loss = 1.948
+  best_eval_score = 0.716
+  eval_score = 0.6758
+EarlyStopping counter: 2 out of 4
+Epoch:  19%|█▉        | 19/100 [04:12<17:50, 13.22s/it]
+Iteration:   0%|          | 0/84 [00:00<?, ?it/s][A
+Iteration:   1%|          | 1/84 [00:00<01:12,  1.14it/s][A
+Iteration:   2%|▏         | 2/84 [00:01<00:53,  1.53it/s][A
+Iteration:   4%|▎         | 3/84 [00:01<00:39,  2.03it/s][A
+Iteration:   5%|▍         | 4/84 [00:01<00:30,  2.62it/s][A
+Iteration:   6%|▌         | 5/84 [00:01<00:23,  3.30it/s][A
+Iteration:   7%|▋         | 6/84 [00:01<00:19,  4.03it/s][A
+Iteration:   8%|▊         | 7/84 [00:01<00:16,  4.77it/s][A
+Iteration:  10%|▉         | 8/84 [00:01<00:13,  5.48it/s][A
+Iteration:  11%|█         | 9/84 [00:01<00:12,  6.10it/s][A
+Iteration:  12%|█▏        | 10/84 [00:01<00:11,  6.64it/s][A
+Iteration:  13%|█▎        | 11/84 [00:02<00:10,  7.07it/s][A
+Iteration:  14%|█▍        | 12/84 [00:02<00:09,  7.40it/s][A
+Iteration:  15%|█▌        | 13/84 [00:02<00:09,  7.65it/s][A
+Iteration:  17%|█▋        | 14/84 [00:02<00:08,  7.84it/s][A
+Iteration:  18%|█▊        | 15/84 [00:02<00:08,  7.95it/s][A
+Iteration:  19%|█▉        | 16/84 [00:02<00:08,  8.05it/s][A
+Iteration:  20%|██        | 17/84 [00:02<00:08,  8.12it/s][A
+Iteration:  21%|██▏       | 18/84 [00:02<00:08,  8.17it/s][A
+Iteration:  23%|██▎       | 19/84 [00:03<00:07,  8.18it/s][A
+Iteration:  24%|██▍       | 20/84 [00:03<00:07,  8.19it/s][A
+Iteration:  25%|██▌       | 21/84 [00:03<00:07,  8.21it/s][A
+Iteration:  26%|██▌       | 22/84 [00:03<00:07,  8.23it/s][A
+Iteration:  27%|██▋       | 23/84 [00:03<00:07,  8.24it/s][A
+Iteration:  29%|██▊       | 24/84 [00:03<00:07,  8.25it/s][A
+Iteration:  30%|██▉       | 25/84 [00:03<00:07,  8.26it/s][A
+Iteration:  31%|███       | 26/84 [00:03<00:07,  8.27it/s][A
+Iteration:  32%|███▏      | 27/84 [00:04<00:06,  8.27it/s][A
+Iteration:  33%|███▎      | 28/84 [00:04<00:06,  8.26it/s][A
+Iteration:  35%|███▍      | 29/84 [00:04<00:06,  8.27it/s][A
+Iteration:  36%|███▌      | 30/84 [00:04<00:06,  8.28it/s][A
+Iteration:  37%|███▋      | 31/84 [00:04<00:06,  8.28it/s][A
+Iteration:  38%|███▊      | 32/84 [00:04<00:06,  8.28it/s][A
+Iteration:  39%|███▉      | 33/84 [00:04<00:06,  8.28it/s][A
+Iteration:  40%|████      | 34/84 [00:04<00:06,  8.28it/s][A
+Iteration:  42%|████▏     | 35/84 [00:04<00:05,  8.28it/s][A
+Iteration:  43%|████▎     | 36/84 [00:05<00:05,  8.29it/s][A
+Iteration:  44%|████▍     | 37/84 [00:05<00:05,  8.28it/s][A
+Iteration:  45%|████▌     | 38/84 [00:05<00:05,  8.28it/s][A
+Iteration:  46%|████▋     | 39/84 [00:05<00:05,  8.26it/s][A
+Iteration:  48%|████▊     | 40/84 [00:05<00:05,  8.27it/s][A
+Iteration:  49%|████▉     | 41/84 [00:05<00:05,  8.27it/s][A
+Iteration:  50%|█████     | 42/84 [00:05<00:05,  8.28it/s][A
+Iteration:  51%|█████     | 43/84 [00:05<00:04,  8.28it/s][A
+Iteration:  52%|█████▏    | 44/84 [00:06<00:04,  8.28it/s][A
+Iteration:  54%|█████▎    | 45/84 [00:06<00:04,  8.28it/s][A
+Iteration:  55%|█████▍    | 46/84 [00:06<00:04,  8.27it/s][A
+Iteration:  56%|█████▌    | 47/84 [00:06<00:04,  8.27it/s][A
+Iteration:  57%|█████▋    | 48/84 [00:06<00:04,  8.27it/s][A
+Iteration:  58%|█████▊    | 49/84 [00:06<00:04,  8.27it/s][A
+Iteration:  60%|█████▉    | 50/84 [00:06<00:04,  8.27it/s][A
+Iteration:  61%|██████    | 51/84 [00:06<00:03,  8.27it/s][A
+Iteration:  62%|██████▏   | 52/84 [00:07<00:03,  8.28it/s][A
+Iteration:  63%|██████▎   | 53/84 [00:07<00:03,  8.28it/s][A
+Iteration:  64%|██████▍   | 54/84 [00:07<00:03,  8.28it/s][A
+Iteration:  65%|██████▌   | 55/84 [00:07<00:03,  8.28it/s][A
+Iteration:  67%|██████▋   | 56/84 [00:07<00:03,  8.28it/s][A
+Iteration:  68%|██████▊   | 57/84 [00:07<00:03,  8.28it/s][A
+Iteration:  69%|██████▉   | 58/84 [00:07<00:03,  8.28it/s][A
+Iteration:  70%|███████   | 59/84 [00:07<00:03,  8.28it/s][A
+Iteration:  71%|███████▏  | 60/84 [00:08<00:02,  8.16it/s][A
+Iteration:  73%|███████▎  | 61/84 [00:08<00:02,  8.20it/s][A
+Iteration:  74%|███████▍  | 62/84 [00:08<00:02,  8.22it/s][A
+Iteration:  75%|███████▌  | 63/84 [00:08<00:02,  8.24it/s][A
+Iteration:  76%|███████▌  | 64/84 [00:08<00:02,  8.25it/s][A
+Iteration:  77%|███████▋  | 65/84 [00:08<00:02,  8.26it/s][A
+Iteration:  79%|███████▊  | 66/84 [00:08<00:02,  8.27it/s][A
+Iteration:  80%|███████▉  | 67/84 [00:08<00:02,  8.29it/s][A
+Iteration:  81%|████████  | 68/84 [00:08<00:01,  8.32it/s][A
+Iteration:  82%|████████▏ | 69/84 [00:09<00:01,  8.36it/s][A
+Iteration:  83%|████████▎ | 70/84 [00:09<00:01,  8.38it/s][A
+Iteration:  85%|████████▍ | 71/84 [00:09<00:01,  8.36it/s][A
+Iteration:  86%|████████▌ | 72/84 [00:09<00:01,  8.35it/s][A
+Iteration:  87%|████████▋ | 73/84 [00:09<00:01,  8.29it/s][A
+Iteration:  88%|████████▊ | 74/84 [00:09<00:01,  8.31it/s][A
+Iteration:  89%|████████▉ | 75/84 [00:09<00:01,  8.31it/s][A
+Iteration:  90%|█████████ | 76/84 [00:09<00:00,  8.32it/s][A
+Iteration:  92%|█████████▏| 77/84 [00:10<00:00,  8.32it/s][A
+Iteration:  93%|█████████▎| 78/84 [00:10<00:00,  8.32it/s][A
+Iteration:  94%|█████████▍| 79/84 [00:10<00:00,  8.32it/s][A
+Iteration:  95%|█████████▌| 80/84 [00:10<00:00,  8.33it/s][A
+Iteration:  96%|█████████▋| 81/84 [00:10<00:00,  8.33it/s][A
+Iteration:  98%|█████████▊| 82/84 [00:10<00:00,  8.33it/s][A
+Iteration:  99%|█████████▉| 83/84 [00:10<00:00,  8.32it/s][AIteration: 100%|██████████| 84/84 [00:11<00:00,  7.63it/s]
+
+Iteration:   0%|          | 0/56 [00:00<?, ?it/s][A
+Iteration:   2%|▏         | 1/56 [00:00<00:40,  1.36it/s][A
+Iteration:   4%|▎         | 2/56 [00:00<00:29,  1.82it/s][A
+Iteration:  12%|█▎        | 7/56 [00:00<00:19,  2.56it/s][A
+Iteration:  21%|██▏       | 12/56 [00:01<00:12,  3.57it/s][A
+Iteration:  30%|███       | 17/56 [00:01<00:07,  4.93it/s][A
+Iteration:  39%|███▉      | 22/56 [00:01<00:05,  6.72it/s][A
+Iteration:  48%|████▊     | 27/56 [00:01<00:03,  9.00it/s][A
+Iteration:  57%|█████▋    | 32/56 [00:01<00:02, 11.82it/s][A
+Iteration:  66%|██████▌   | 37/56 [00:01<00:01, 15.14it/s][A
+Iteration:  75%|███████▌  | 42/56 [00:01<00:00, 18.85it/s][A
+Iteration:  84%|████████▍ | 47/56 [00:01<00:00, 22.82it/s][A
+Iteration:  93%|█████████▎| 52/56 [00:01<00:00, 26.78it/s][AIteration: 100%|██████████| 56/56 [00:02<00:00, 25.38it/s]
+***** Epoch: 20: Eval results *****
+  train_loss = 4.3805
+  cls_loss = 2.4235
+  label_cons_loss = 1.957
+  best_eval_score = 0.716
+  eval_score = 0.6901
+EarlyStopping counter: 3 out of 4
+Epoch:  20%|██        | 20/100 [04:26<17:37, 13.22s/it]
+Iteration:   0%|          | 0/84 [00:00<?, ?it/s][A
+Iteration:   1%|          | 1/84 [00:00<01:07,  1.23it/s][A
+Iteration:   2%|▏         | 2/84 [00:00<00:50,  1.64it/s][A
+Iteration:   4%|▎         | 3/84 [00:01<00:37,  2.15it/s][A
+Iteration:   5%|▍         | 4/84 [00:01<00:28,  2.77it/s][A
+Iteration:   6%|▌         | 5/84 [00:01<00:22,  3.46it/s][A
+Iteration:   7%|▋         | 6/84 [00:01<00:18,  4.20it/s][A
+Iteration:   8%|▊         | 7/84 [00:01<00:15,  4.93it/s][A
+Iteration:  10%|▉         | 8/84 [00:01<00:13,  5.61it/s][A
+Iteration:  11%|█         | 9/84 [00:01<00:12,  6.22it/s][A
+Iteration:  12%|█▏        | 10/84 [00:01<00:10,  6.73it/s][A
+Iteration:  13%|█▎        | 11/84 [00:02<00:10,  7.14it/s][A
+Iteration:  14%|█▍        | 12/84 [00:02<00:09,  7.45it/s][A
+Iteration:  15%|█▌        | 13/84 [00:02<00:09,  7.69it/s][A
+Iteration:  17%|█▋        | 14/84 [00:02<00:08,  7.87it/s][A
+Iteration:  18%|█▊        | 15/84 [00:02<00:08,  8.00it/s][A
+Iteration:  19%|█▉        | 16/84 [00:02<00:08,  8.09it/s][A
+Iteration:  20%|██        | 17/84 [00:02<00:08,  8.16it/s][A
+Iteration:  21%|██▏       | 18/84 [00:02<00:08,  8.20it/s][A
+Iteration:  23%|██▎       | 19/84 [00:02<00:07,  8.23it/s][A
+Iteration:  24%|██▍       | 20/84 [00:03<00:07,  8.27it/s][A
+Iteration:  25%|██▌       | 21/84 [00:03<00:07,  8.27it/s][A
+Iteration:  26%|██▌       | 22/84 [00:03<00:07,  8.29it/s][A
+Iteration:  27%|██▋       | 23/84 [00:03<00:07,  8.29it/s][A
+Iteration:  29%|██▊       | 24/84 [00:03<00:07,  8.30it/s][A
+Iteration:  30%|██▉       | 25/84 [00:03<00:07,  8.31it/s][A
+Iteration:  31%|███       | 26/84 [00:03<00:06,  8.31it/s][A
+Iteration:  32%|███▏      | 27/84 [00:03<00:06,  8.32it/s][A
+Iteration:  33%|███▎      | 28/84 [00:04<00:06,  8.32it/s][A
+Iteration:  35%|███▍      | 29/84 [00:04<00:06,  8.31it/s][A
+Iteration:  36%|███▌      | 30/84 [00:04<00:06,  8.32it/s][A
+Iteration:  37%|███▋      | 31/84 [00:04<00:06,  8.33it/s][A
+Iteration:  38%|███▊      | 32/84 [00:04<00:06,  8.32it/s][A
+Iteration:  39%|███▉      | 33/84 [00:04<00:06,  8.32it/s][A
+Iteration:  40%|████      | 34/84 [00:04<00:06,  8.32it/s][A
+Iteration:  42%|████▏     | 35/84 [00:04<00:05,  8.32it/s][A
+Iteration:  43%|████▎     | 36/84 [00:05<00:05,  8.33it/s][A
+Iteration:  44%|████▍     | 37/84 [00:05<00:05,  8.32it/s][A
+Iteration:  45%|████▌     | 38/84 [00:05<00:05,  8.32it/s][A
+Iteration:  46%|████▋     | 39/84 [00:05<00:05,  8.32it/s][A
+Iteration:  48%|████▊     | 40/84 [00:05<00:05,  8.32it/s][A
+Iteration:  49%|████▉     | 41/84 [00:05<00:05,  8.32it/s][A
+Iteration:  50%|█████     | 42/84 [00:05<00:05,  8.32it/s][A
+Iteration:  51%|█████     | 43/84 [00:05<00:04,  8.32it/s][A
+Iteration:  52%|█████▏    | 44/84 [00:06<00:04,  8.32it/s][A
+Iteration:  54%|█████▎    | 45/84 [00:06<00:04,  8.32it/s][A
+Iteration:  55%|█████▍    | 46/84 [00:06<00:04,  8.32it/s][A
+Iteration:  56%|█████▌    | 47/84 [00:06<00:04,  8.33it/s][A
+Iteration:  57%|█████▋    | 48/84 [00:06<00:04,  8.32it/s][A
+Iteration:  58%|█████▊    | 49/84 [00:06<00:04,  8.31it/s][A
+Iteration:  60%|█████▉    | 50/84 [00:06<00:04,  8.32it/s][A
+Iteration:  61%|██████    | 51/84 [00:06<00:03,  8.33it/s][A
+Iteration:  62%|██████▏   | 52/84 [00:06<00:03,  8.32it/s][A
+Iteration:  63%|██████▎   | 53/84 [00:07<00:03,  8.32it/s][A
+Iteration:  64%|██████▍   | 54/84 [00:07<00:03,  8.32it/s][A
+Iteration:  65%|██████▌   | 55/84 [00:07<00:03,  8.32it/s][A
+Iteration:  67%|██████▋   | 56/84 [00:07<00:03,  8.32it/s][A
+Iteration:  68%|██████▊   | 57/84 [00:07<00:03,  8.32it/s][A
+Iteration:  69%|██████▉   | 58/84 [00:07<00:03,  8.31it/s][A
+Iteration:  70%|███████   | 59/84 [00:07<00:03,  8.31it/s][A
+Iteration:  71%|███████▏  | 60/84 [00:07<00:02,  8.33it/s][A
+Iteration:  73%|███████▎  | 61/84 [00:08<00:02,  8.32it/s][A
+Iteration:  74%|███████▍  | 62/84 [00:08<00:02,  8.32it/s][A
+Iteration:  75%|███████▌  | 63/84 [00:08<00:02,  8.32it/s][A
+Iteration:  76%|███████▌  | 64/84 [00:08<00:02,  8.32it/s][A
+Iteration:  77%|███████▋  | 65/84 [00:08<00:02,  8.32it/s][A
+Iteration:  79%|███████▊  | 66/84 [00:08<00:02,  8.32it/s][A
+Iteration:  80%|███████▉  | 67/84 [00:08<00:02,  8.32it/s][A
+Iteration:  81%|████████  | 68/84 [00:08<00:01,  8.34it/s][A
+Iteration:  82%|████████▏ | 69/84 [00:09<00:01,  8.35it/s][A
+Iteration:  83%|████████▎ | 70/84 [00:09<00:01,  8.38it/s][A
+Iteration:  85%|████████▍ | 71/84 [00:09<00:01,  8.40it/s][A
+Iteration:  86%|████████▌ | 72/84 [00:09<00:01,  8.39it/s][A
+Iteration:  87%|████████▋ | 73/84 [00:09<00:01,  8.40it/s][A
+Iteration:  88%|████████▊ | 74/84 [00:09<00:01,  8.41it/s][A
+Iteration:  89%|████████▉ | 75/84 [00:09<00:01,  8.40it/s][A
+Iteration:  90%|█████████ | 76/84 [00:09<00:00,  8.40it/s][A
+Iteration:  92%|█████████▏| 77/84 [00:09<00:00,  8.38it/s][A
+Iteration:  93%|█████████▎| 78/84 [00:10<00:00,  8.34it/s][A
+Iteration:  94%|█████████▍| 79/84 [00:10<00:00,  8.36it/s][A
+Iteration:  95%|█████████▌| 80/84 [00:10<00:00,  8.36it/s][A
+Iteration:  96%|█████████▋| 81/84 [00:10<00:00,  8.37it/s][A
+Iteration:  98%|█████████▊| 82/84 [00:10<00:00,  8.39it/s][A
+Iteration:  99%|█████████▉| 83/84 [00:10<00:00,  8.39it/s][AIteration: 100%|██████████| 84/84 [00:10<00:00,  7.69it/s]
+
+Iteration:   0%|          | 0/56 [00:00<?, ?it/s][A
+Iteration:   2%|▏         | 1/56 [00:00<00:36,  1.49it/s][A
+Iteration:   4%|▎         | 2/56 [00:00<00:27,  1.95it/s][A
+Iteration:  12%|█▎        | 7/56 [00:00<00:17,  2.73it/s][A
+Iteration:  21%|██▏       | 12/56 [00:01<00:11,  3.79it/s][A
+Iteration:  30%|███       | 17/56 [00:01<00:07,  5.23it/s][A
+Iteration:  39%|███▉      | 22/56 [00:01<00:04,  7.10it/s][A
+Iteration:  48%|████▊     | 27/56 [00:01<00:03,  9.49it/s][A
+Iteration:  57%|█████▋    | 32/56 [00:01<00:01, 12.41it/s][A
+Iteration:  66%|██████▌   | 37/56 [00:01<00:01, 15.81it/s][A
+Iteration:  75%|███████▌  | 42/56 [00:01<00:00, 19.57it/s][A
+Iteration:  84%|████████▍ | 47/56 [00:01<00:00, 23.57it/s][A
+Iteration:  93%|█████████▎| 52/56 [00:01<00:00, 27.47it/s][AIteration: 100%|██████████| 56/56 [00:02<00:00, 25.64it/s]
+***** Epoch: 21: Eval results *****
+  train_loss = 4.3508
+  cls_loss = 2.4173
+  label_cons_loss = 1.9335
+  best_eval_score = 0.716
+  eval_score = 0.6914
+EarlyStopping counter: 4 out of 4
+EarlyStopping at epoch 21
+Epoch:  20%|██        | 20/100 [04:39<18:36, 13.96s/it]
+Training is finished...
+Testing begins...
+Iteration:   0%|          | 0/56 [00:00<?, ?it/s]Iteration:   2%|▏         | 1/56 [00:00<00:39,  1.40it/s]Iteration:   5%|▌         | 3/56 [00:00<00:27,  1.93it/s]Iteration:  14%|█▍        | 8/56 [00:00<00:17,  2.70it/s]Iteration:  23%|██▎       | 13/56 [00:01<00:11,  3.76it/s]Iteration:  32%|███▏      | 18/56 [00:01<00:07,  5.18it/s]Iteration:  41%|████      | 23/56 [00:01<00:04,  7.04it/s]Iteration:  50%|█████     | 28/56 [00:01<00:02,  9.41it/s]Iteration:  59%|█████▉    | 33/56 [00:01<00:01, 12.24it/s]Iteration:  68%|██████▊   | 38/56 [00:01<00:01, 15.62it/s]Iteration:  77%|███████▋  | 43/56 [00:01<00:00, 19.37it/s]Iteration:  86%|████████▌ | 48/56 [00:01<00:00, 23.36it/s]Iteration:  95%|█████████▍| 53/56 [00:01<00:00, 27.27it/s]Iteration: 100%|██████████| 56/56 [00:02<00:00, 25.53it/s]
+***** Test: Confusion Matrix *****
+[[39  1  0  0  7  0  0  1  0  3  2  0  2  1  0  1  0  0  0  0]
+ [ 0 40  0  0  0  0  0  0  1  0  1  0  1  0  0  0  0  0  0  0]
+ [ 1  0 26  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0]
+ [ 0  0  0 25  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0]
+ [ 1  1  0  0 16  0  2  0  0  0  0  0  0  1  1  0  0  1  0  0]
+ [ 0  0  0  0  0 11  0  0  0  0  0  0  1  0  0  0  0  0  0  0]
+ [ 2  2  0  0  3  0  2  0  1  0  0  0  0  0  1  0  1  0  0  0]
+ [ 1  0  0  0  0  0  0  7  1  0  1  0  0  0  0  0  0  0  0  0]
+ [ 1  0  0  0  1  0  1  3  1  0  0  0  0  1  0  1  1  0  0  0]
+ [ 1  0  0  0  1  0  0  1  0  4  0  0  0  0  0  2  0  1  0  0]
+ [ 3  0  0  0  0  0  0  0  0  0 15  0  0  0  0  0  0  0  0  0]
+ [ 0  0  0  0  0  0  1  0  0  0  0 17  0  0  0  0  0  0  0  1]
+ [ 2  1  0  1  1  1  0  1  1  1  2  0 36  2  4  1  2  0  1  0]
+ [ 1  0  0  0  0  1  1  0  0  0  1  1  1 16  3  0  0  0  0  0]
+ [ 0  0  1  0  1  0  0  0  0  0  0  0  1  3 14  0  1  0  0  1]
+ [ 0  1  0  1  0  0  0  1  0  0  0  0  3  0  1 14  0  0  0  0]
+ [ 0  0  0  0  0  0  0  1  0  0  0  0  2  0  2  0 12  0  0  0]
+ [ 0  0  0  0  0  0  0  0  0  1  0  0  0  0  0  0  0 14  0  0]
+ [ 0  1  0  0  0  0  0  0  0  0  0  0  1  0  0  0  0  0 10  0]
+ [ 0  0  0  0  0  0  0  0  0  0  0  0  0  1  1  0  0  0  0  8]]
+***** Evaluation results *****
+  acc = 0.7348
+  f1 = 0.6941
+  prec = 0.6914
+  rec = 0.7066
+  weighted_f1 = 0.7291
+  weighted_prec = 0.7311
+  weighted_rec = 0.7348
+Test predictions saved to /public/home/202420144954/job1/Base/results_rerun/test_predictions_full.tsv
+Per-class metrics saved to /public/home/202420144954/job1/Base/results_rerun/output_show_each_class_full.tsv
+Multimodal intent recognition is finished...
+Results are saved in /public/home/202420144954/job1/Base/results_rerun/results_final.csv
+============================== Params ==============================
+logger_name: mag_bert_MIntRec_multi-class_6_2026-09-09-01-05-27
+dataset: MIntRec
+data_mode: multi-class
+method: mag_bert
+text_backbone: bert-large-uncased
+seed: 6
+num_workers: 8
+gpu_id: 0
+data_path: /public/home/202420144954/MIntRec-TCLMAP
+train: True
+tune: True
+save_model: False
+save_results: True
+log_path: /public/home/202420144954/job1/Base/logs/rerun
+cache_path: cache
+video_data_path: video_data
+audio_data_path: audio_data
+video_feats_path: video_feats.pkl
+audio_feats_path: audio_feats.pkl
+ablation_mode: full
+label_descriptions_path: /public/home/202420144954/job2/Base_for_emo_mintrec10_c2f_inject_large/data/label_descriptions_mintrec.pt
+results_path: /public/home/202420144954/job1/Base/results_rerun
+output_path: outputs
+model_path: models
+config_file_name: mag_bert
+results_file_name: results_final.csv
+padding_mode: zero
+padding_loc: end
+need_aligned: True
+eval_monitor: f1
+train_batch_size: 16
+eval_batch_size: 8
+test_batch_size: 8
+wait_patience: 4
+num_train_epochs: 100
+beta_shift: 0.005
+dropout_prob: 0.6
+warmup_proportion: 0.1
+lr: 2e-05
+aligned_method: ctc
+weight_decay: 0.03
+num_experts: 2
+nheads: 8
+n_levels: 5
+attn_dropout: 0.1
+relu_dropout: 0.0
+embed_dropout: 0.2
+res_dropout: 0.1
+attn_mask: True
+pred_output_path: outputs/mag_bert_MIntRec_multi-class_6_2026-09-09-01-05-27
+model_output_path: outputs/mag_bert_MIntRec_multi-class_6_2026-09-09-01-05-27/models
+num_labels: 20
+label_list: ['Complain', 'Praise', 'Apologise', 'Thank', 'Criticize', 'Agree', 'Taunt', 'Flaunt', 'Joke', 'Oppose', 'Comfort', 'Care', 'Inform', 'Advise', 'Arrange', 'Introduce', 'Leave', 'Prevent', 'Greet', 'Ask for help']
+text_feat_dim: 1024
+video_feat_dim: 1024
+audio_feat_dim: 768
+text_seq_len: 37
+video_seq_len: 230
+audio_seq_len: 480
+device: cuda:0
+============================== End Params ==============================
+Generate Text Features Begin...
+Generate Text Features Finished...
+Load Video Features Begin...
+Load Video Features Finished...
+Load Audio Features Begin...
+Load Audio Features Finished...
+Some weights of the model checkpoint at /public/home/202420144954/bert-large-uncased were not used when initializing MAG_BertForSequenceClassification: ['cls.predictions.bias', 'cls.predictions.transform.LayerNorm.weight', 'cls.predictions.transform.dense.bias', 'cls.predictions.decoder.weight', 'cls.predictions.transform.LayerNorm.bias', 'cls.seq_relationship.bias', 'cls.predictions.transform.dense.weight', 'cls.seq_relationship.weight']
+- This IS expected if you are initializing MAG_BertForSequenceClassification from the checkpoint of a model trained on another task or with another architecture (e.g. initializing a BertForSequenceClassification model from a BertForPreTraining model).
+- This IS NOT expected if you are initializing MAG_BertForSequenceClassification from the checkpoint of a model that you expect to be exactly identical (initializing a BertForSequenceClassification model from a BertForSequenceClassification model).
+Some weights of MAG_BertForSequenceClassification were not initialized from the model checkpoint at /public/home/202420144954/bert-large-uncased and are newly initialized: ['bert.MAG.W_v.bias', 'bert.MAG.alignNet.ctc_t.pred_output_position_inclu_blank.bias_ih_l1', 'bert.MAG.alignNet.ctc_a.pred_output_position_inclu_blank.bias_hh_l0', 'bert.MAG.alignNet.ctc_v.pred_output_position_inclu_blank.weight_ih_l1', 'bert.MAG.W_a.weight', 'bert.MAG.alignNet.ctc_v.pred_output_position_inclu_blank.bias_hh_l0', 'bert.MAG.alignNet.ctc_t.pred_output_position_inclu_blank.bias_ih_l0', 'bert.MAG.alignNet.ctc_t.pred_output_position_inclu_blank.weight_ih_l0', 'bert.MAG.alignNet.ctc_a.pred_output_position_inclu_blank.weight_hh_l0', 'bert.MAG.W_hv.weight', 'bert.MAG.alignNet.ctc_v.pred_output_position_inclu_blank.weight_hh_l1', 'bert.MAG.alignNet.ctc_t.pred_output_position_inclu_blank.weight_ih_l1', 'bert.MAG.alignNet.ctc_a.pred_output_position_inclu_blank.bias_ih_l0', 'bert.MAG.alignNet.ctc_t.pred_output_position_inclu_blank.weight_hh_l1', 'bert.MAG.alignNet.ctc_v.pred_output_position_inclu_blank.weight_hh_l0', 'bert.MAG.W_ha.weight', 'bert.MAG.W_v.weight', 'bert.MAG.LayerNorm.weight', 'bert.MAG.W_hv.bias', 'bert.MAG.alignNet.ctc_a.pred_output_position_inclu_blank.weight_ih_l0', 'bert.MAG.alignNet.ctc_a.pred_output_position_inclu_blank.weight_hh_l1', 'bert.MAG.alignNet.ctc_v.pred_output_position_inclu_blank.bias_hh_l1', 'bert.MAG.alignNet.ctc_v.pred_output_position_inclu_blank.weight_ih_l0', 'bert.MAG.alignNet.ctc_t.pred_output_position_inclu_blank.bias_hh_l0', 'bert.MAG.alignNet.ctc_a.pred_output_position_inclu_blank.bias_ih_l1', 'bert.MAG.W_ha.bias', 'bert.MAG.alignNet.ctc_a.pred_output_position_inclu_blank.bias_hh_l1', 'classifier.weight', 'bert.MAG.alignNet.ctc_a.pred_output_position_inclu_blank.weight_ih_l1', 'bert.MAG.alignNet.ctc_v.pred_output_position_inclu_blank.bias_ih_l0', 'bert.MAG.LayerNorm.bias', 'bert.MAG.alignNet.ctc_t.pred_output_position_inclu_blank.bias_hh_l1', 'bert.MAG.alignNet.ctc_t.pred_output_position_inclu_blank.weight_hh_l0', 'classifier.bias', 'bert.MAG.alignNet.ctc_v.pred_output_position_inclu_blank.bias_ih_l1', 'bert.MAG.W_a.bias']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+Ablation mode=full, label_classifier=True, label_cons_loss=True
+Multimodal intent recognition begins...
+Training begins...
+Epoch:   0%|          | 0/100 [00:00<?, ?it/s]
+Iteration:   0%|          | 0/84 [00:00<?, ?it/s][A
+Iteration:   1%|          | 1/84 [00:00<01:21,  1.01it/s][A
+Iteration:   2%|▏         | 2/84 [00:01<01:01,  1.33it/s][A
+Iteration:   4%|▎         | 3/84 [00:01<00:45,  1.77it/s][A
+Iteration:   5%|▍         | 4/84 [00:01<00:34,  2.32it/s][A
+Iteration:   6%|▌         | 5/84 [00:01<00:26,  2.96it/s][A
+Iteration:   7%|▋         | 6/84 [00:01<00:21,  3.66it/s][A
+Iteration:   8%|▊         | 7/84 [00:01<00:17,  4.40it/s][A
+Iteration:  10%|▉         | 8/84 [00:01<00:14,  5.11it/s][A
+Iteration:  11%|█         | 9/84 [00:02<00:12,  5.78it/s][A
+Iteration:  12%|█▏        | 10/84 [00:02<00:11,  6.35it/s][A
+Iteration:  13%|█▎        | 11/84 [00:02<00:10,  6.83it/s][A
+Iteration:  14%|█▍        | 12/84 [00:02<00:09,  7.21it/s][A
+Iteration:  15%|█▌        | 13/84 [00:02<00:09,  7.50it/s][A
+Iteration:  17%|█▋        | 14/84 [00:02<00:09,  7.72it/s][A
+Iteration:  18%|█▊        | 15/84 [00:02<00:08,  7.88it/s][A
+Iteration:  19%|█▉        | 16/84 [00:02<00:08,  8.00it/s][A
+Iteration:  20%|██        | 17/84 [00:03<00:08,  8.09it/s][A
+Iteration:  21%|██▏       | 18/84 [00:03<00:08,  8.15it/s][A
+Iteration:  23%|██▎       | 19/84 [00:03<00:07,  8.18it/s][A
+Iteration:  24%|██▍       | 20/84 [00:03<00:07,  8.21it/s][A
+Iteration:  25%|██▌       | 21/84 [00:03<00:07,  8.23it/s][A
+Iteration:  26%|██▌       | 22/84 [00:03<00:07,  8.25it/s][A
+Iteration:  27%|██▋       | 23/84 [00:03<00:07,  8.26it/s][A
+Iteration:  29%|██▊       | 24/84 [00:03<00:07,  8.27it/s][A
+Iteration:  30%|██▉       | 25/84 [00:03<00:07,  8.27it/s][A
+Iteration:  31%|███       | 26/84 [00:04<00:07,  8.28it/s][A
+Iteration:  32%|███▏      | 27/84 [00:04<00:06,  8.28it/s][A
+Iteration:  33%|███▎      | 28/84 [00:04<00:06,  8.27it/s][A
+Iteration:  35%|███▍      | 29/84 [00:04<00:06,  8.27it/s][A
+Iteration:  36%|███▌      | 30/84 [00:04<00:06,  8.27it/s][A
+Iteration:  37%|███▋      | 31/84 [00:04<00:06,  8.27it/s][A
+Iteration:  38%|███▊      | 32/84 [00:04<00:06,  8.28it/s][A
+Iteration:  39%|███▉      | 33/84 [00:04<00:06,  8.28it/s][A
+Iteration:  40%|████      | 34/84 [00:05<00:06,  8.28it/s][A
+Iteration:  42%|████▏     | 35/84 [00:05<00:05,  8.29it/s][A
+Iteration:  43%|████▎     | 36/84 [00:05<00:05,  8.28it/s][A
+Iteration:  44%|████▍     | 37/84 [00:05<00:05,  8.29it/s][A
+Iteration:  45%|████▌     | 38/84 [00:05<00:05,  8.29it/s][A
+Iteration:  46%|████▋     | 39/84 [00:05<00:05,  8.28it/s][A
+Iteration:  48%|████▊     | 40/84 [00:05<00:05,  8.28it/s][A
+Iteration:  49%|████▉     | 41/84 [00:05<00:05,  8.29it/s][A
+Iteration:  50%|█████     | 42/84 [00:06<00:05,  8.28it/s][A
+Iteration:  51%|█████     | 43/84 [00:06<00:04,  8.29it/s][A
+Iteration:  52%|█████▏    | 44/84 [00:06<00:04,  8.29it/s][A
+Iteration:  54%|█████▎    | 45/84 [00:06<00:04,  8.28it/s][A
+Iteration:  55%|█████▍    | 46/84 [00:06<00:04,  8.29it/s][A
+Iteration:  56%|█████▌    | 47/84 [00:06<00:04,  8.28it/s][A
+Iteration:  57%|█████▋    | 48/84 [00:06<00:04,  8.28it/s][A
+Iteration:  58%|█████▊    | 49/84 [00:06<00:04,  8.29it/s][A
+Iteration:  60%|█████▉    | 50/84 [00:06<00:04,  8.29it/s][A
+Iteration:  61%|██████    | 51/84 [00:07<00:03,  8.28it/s][A
+Iteration:  62%|██████▏   | 52/84 [00:07<00:03,  8.28it/s][A
+Iteration:  63%|██████▎   | 53/84 [00:07<00:03,  8.28it/s][A
+Iteration:  64%|██████▍   | 54/84 [00:07<00:03,  8.28it/s][A
+Iteration:  65%|██████▌   | 55/84 [00:07<00:03,  8.28it/s][A
+Iteration:  67%|██████▋   | 56/84 [00:07<00:03,  8.29it/s][A
+Iteration:  68%|██████▊   | 57/84 [00:07<00:03,  8.28it/s][A
+Iteration:  69%|██████▉   | 58/84 [00:07<00:03,  8.29it/s][A
+Iteration:  70%|███████   | 59/84 [00:08<00:03,  8.29it/s][A
+Iteration:  71%|███████▏  | 60/84 [00:08<00:02,  8.29it/s][A
+Iteration:  73%|███████▎  | 61/84 [00:08<00:02,  8.29it/s][A
+Iteration:  74%|███████▍  | 62/84 [00:08<00:02,  8.28it/s][A
+Iteration:  75%|███████▌  | 63/84 [00:08<00:02,  8.28it/s][A
+Iteration:  76%|███████▌  | 64/84 [00:08<00:02,  8.28it/s][A
+Iteration:  77%|███████▋  | 65/84 [00:08<00:02,  8.27it/s][A
+Iteration:  79%|███████▊  | 66/84 [00:08<00:02,  8.27it/s][A
+Iteration:  80%|███████▉  | 67/84 [00:09<00:02,  8.28it/s][A
+Iteration:  81%|████████  | 68/84 [00:09<00:01,  8.28it/s][A
+Iteration:  82%|████████▏ | 69/84 [00:09<00:01,  8.31it/s][A
+Iteration:  83%|████████▎ | 70/84 [00:09<00:01,  8.33it/s][A
+Iteration:  85%|████████▍ | 71/84 [00:09<00:01,  8.33it/s][A
+Iteration:  86%|████████▌ | 72/84 [00:09<00:01,  8.35it/s][A
+Iteration:  87%|████████▋ | 73/84 [00:09<00:01,  8.35it/s][A
+Iteration:  88%|████████▊ | 74/84 [00:09<00:01,  8.35it/s][A
+Iteration:  89%|████████▉ | 75/84 [00:10<00:01,  8.35it/s][A
+Iteration:  90%|█████████ | 76/84 [00:10<00:00,  8.35it/s][A
+Iteration:  92%|█████████▏| 77/84 [00:10<00:00,  8.34it/s][A
+Iteration:  93%|█████████▎| 78/84 [00:10<00:00,  8.35it/s][A
+Iteration:  94%|█████████▍| 79/84 [00:10<00:00,  8.35it/s][A
+Iteration:  95%|█████████▌| 80/84 [00:10<00:00,  8.35it/s][A
+Iteration:  96%|█████████▋| 81/84 [00:10<00:00,  8.36it/s][A
+Iteration:  98%|█████████▊| 82/84 [00:10<00:00,  8.35it/s][A
+Iteration:  99%|█████████▉| 83/84 [00:10<00:00,  8.36it/s][AIteration: 100%|██████████| 84/84 [00:11<00:00,  7.50it/s]
+
+Iteration:   0%|          | 0/56 [00:00<?, ?it/s][A
+Iteration:   2%|▏         | 1/56 [00:00<00:41,  1.33it/s][A
+Iteration:   4%|▎         | 2/56 [00:00<00:30,  1.75it/s][A
+Iteration:  12%|█▎        | 7/56 [00:01<00:19,  2.46it/s][A
+Iteration:  21%|██▏       | 12/56 [00:01<00:12,  3.43it/s][A
+Iteration:  30%|███       | 17/56 [00:01<00:08,  4.74it/s][A
+Iteration:  39%|███▉      | 22/56 [00:01<00:05,  6.48it/s][A
+Iteration:  48%|████▊     | 27/56 [00:01<00:03,  8.69it/s][A
+Iteration:  57%|█████▋    | 32/56 [00:01<00:02, 11.45it/s][A
+Iteration:  66%|██████▌   | 37/56 [00:01<00:01, 14.71it/s][A
+Iteration:  75%|███████▌  | 42/56 [00:01<00:00, 18.37it/s][A
+Iteration:  84%|████████▍ | 47/56 [00:01<00:00, 22.33it/s][A
+Iteration:  93%|█████████▎| 52/56 [00:02<00:00, 26.27it/s][AIteration: 100%|██████████| 56/56 [00:02<00:00, 24.47it/s]
+***** Epoch: 1: Eval results *****
+  train_loss = 7.5185
+  cls_loss = 2.9921
+  label_cons_loss = 4.5263
+  best_eval_score = 0.0
+  eval_score = 0.0371
+Epoch:   1%|          | 1/100 [00:13<22:18, 13.52s/it]
+Iteration:   0%|          | 0/84 [00:00<?, ?it/s][A
+Iteration:   1%|          | 1/84 [00:00<01:22,  1.01it/s][A
+Iteration:   2%|▏         | 2/84 [00:01<00:59,  1.37it/s][A
+Iteration:   4%|▎         | 3/84 [00:01<00:44,  1.83it/s][A
+Iteration:   5%|▍         | 4/84 [00:01<00:33,  2.38it/s][A
+Iteration:   6%|▌         | 5/84 [00:01<00:26,  3.03it/s][A
+Iteration:   7%|▋         | 6/84 [00:01<00:20,  3.74it/s][A
+Iteration:   8%|▊         | 7/84 [00:01<00:17,  4.48it/s][A
+Iteration:  10%|▉         | 8/84 [00:01<00:16,  4.57it/s][A
+Iteration:  11%|█         | 9/84 [00:02<00:14,  5.28it/s][A
+Iteration:  12%|█▏        | 10/84 [00:02<00:12,  5.92it/s][A
+Iteration:  13%|█▎        | 11/84 [00:02<00:11,  6.47it/s][A
+Iteration:  14%|█▍        | 12/84 [00:02<00:10,  6.93it/s][A
+Iteration:  15%|█▌        | 13/84 [00:02<00:09,  7.29it/s][A
+Iteration:  17%|█▋        | 14/84 [00:02<00:09,  7.55it/s][A
+Iteration:  18%|█▊        | 15/84 [00:02<00:08,  7.76it/s][A
+Iteration:  19%|█▉        | 16/84 [00:02<00:08,  7.91it/s][A
+Iteration:  20%|██        | 17/84 [00:03<00:08,  8.02it/s][A
+Iteration:  21%|██▏       | 18/84 [00:03<00:08,  8.10it/s][A
+Iteration:  23%|██▎       | 19/84 [00:03<00:07,  8.15it/s][A
+Iteration:  24%|██▍       | 20/84 [00:03<00:07,  8.19it/s][A
+Iteration:  25%|██▌       | 21/84 [00:03<00:07,  8.22it/s][A
+Iteration:  26%|██▌       | 22/84 [00:03<00:07,  8.23it/s][A
+Iteration:  27%|██▋       | 23/84 [00:03<00:07,  8.25it/s][A
+Iteration:  29%|██▊       | 24/84 [00:03<00:07,  8.26it/s][A
+Iteration:  30%|██▉       | 25/84 [00:03<00:07,  8.27it/s][A
+Iteration:  31%|███       | 26/84 [00:04<00:07,  8.27it/s][A
+Iteration:  32%|███▏      | 27/84 [00:04<00:06,  8.28it/s][A
+Iteration:  33%|███▎      | 28/84 [00:04<00:06,  8.28it/s][A
+Iteration:  35%|███▍      | 29/84 [00:04<00:06,  8.28it/s][A
+Iteration:  36%|███▌      | 30/84 [00:04<00:06,  8.28it/s][A
+Iteration:  37%|███▋      | 31/84 [00:04<00:06,  8.27it/s][A
+Iteration:  38%|███▊      | 32/84 [00:04<00:06,  8.27it/s][A
+Iteration:  39%|███▉      | 33/84 [00:04<00:06,  8.27it/s][A
+Iteration:  40%|████      | 34/84 [00:05<00:06,  8.27it/s][A
+Iteration:  42%|████▏     | 35/84 [00:05<00:05,  8.28it/s][A
+Iteration:  43%|████▎     | 36/84 [00:05<00:05,  8.28it/s][A
+Iteration:  44%|████▍     | 37/84 [00:05<00:05,  8.28it/s][A
+Iteration:  45%|████▌     | 38/84 [00:05<00:05,  8.28it/s][A
+Iteration:  46%|████▋     | 39/84 [00:05<00:05,  8.27it/s][A
+Iteration:  48%|████▊     | 40/84 [00:05<00:05,  8.28it/s][A
+Iteration:  49%|████▉     | 41/84 [00:05<00:05,  8.28it/s][A
+Iteration:  50%|█████     | 42/84 [00:06<00:05,  8.28it/s][A
+Iteration:  51%|█████     | 43/84 [00:06<00:04,  8.28it/s][A
+Iteration:  52%|█████▏    | 44/84 [00:06<00:04,  8.28it/s][A
+Iteration:  54%|█████▎    | 45/84 [00:06<00:04,  8.28it/s][A
+Iteration:  55%|█████▍    | 46/84 [00:06<00:04,  8.29it/s][A
+Iteration:  56%|█████▌    | 47/84 [00:06<00:04,  8.28it/s][A
+Iteration:  57%|█████▋    | 48/84 [00:06<00:04,  8.28it/s][A
+Iteration:  58%|█████▊    | 49/84 [00:06<00:04,  8.28it/s][A
+Iteration:  60%|█████▉    | 50/84 [00:06<00:04,  8.28it/s][A
+Iteration:  61%|██████    | 51/84 [00:07<00:03,  8.27it/s][A
+Iteration:  62%|██████▏   | 52/84 [00:07<00:03,  8.28it/s][A
+Iteration:  63%|██████▎   | 53/84 [00:07<00:03,  8.28it/s][A
+Iteration:  64%|██████▍   | 54/84 [00:07<00:03,  8.28it/s][A
+Iteration:  65%|██████▌   | 55/84 [00:07<00:03,  8.28it/s][A
+Iteration:  67%|██████▋   | 56/84 [00:07<00:03,  8.28it/s][A
+Iteration:  68%|██████▊   | 57/84 [00:07<00:03,  8.28it/s][A
+Iteration:  69%|██████▉   | 58/84 [00:07<00:03,  8.29it/s][A
+Iteration:  70%|███████   | 59/84 [00:08<00:03,  8.28it/s][A
+Iteration:  71%|███████▏  | 60/84 [00:08<00:02,  8.28it/s][A
+Iteration:  73%|███████▎  | 61/84 [00:08<00:02,  8.29it/s][A
+Iteration:  74%|███████▍  | 62/84 [00:08<00:02,  8.28it/s][A
+Iteration:  75%|███████▌  | 63/84 [00:08<00:02,  8.28it/s][A
+Iteration:  76%|███████▌  | 64/84 [00:08<00:02,  8.28it/s][A
+Iteration:  77%|███████▋  | 65/84 [00:08<00:02,  8.28it/s][A
+Iteration:  79%|███████▊  | 66/84 [00:08<00:02,  8.28it/s][A
+Iteration:  80%|███████▉  | 67/84 [00:09<00:02,  8.28it/s][A
+Iteration:  81%|████████  | 68/84 [00:09<00:01,  8.29it/s][A
+Iteration:  82%|████████▏ | 69/84 [00:09<00:01,  8.31it/s][A
+Iteration:  83%|████████▎ | 70/84 [00:09<00:01,  8.33it/s][A
+Iteration:  85%|████████▍ | 71/84 [00:09<00:01,  8.33it/s][A
+Iteration:  86%|████████▌ | 72/84 [00:09<00:01,  8.34it/s][A
+Iteration:  87%|████████▋ | 73/84 [00:09<00:01,  8.35it/s][A
+Iteration:  88%|████████▊ | 74/84 [00:09<00:01,  8.34it/s][A
+Iteration:  89%|████████▉ | 75/84 [00:10<00:01,  8.35it/s][A
+Iteration:  90%|█████████ | 76/84 [00:10<00:00,  8.36it/s][A
+Iteration:  92%|█████████▏| 77/84 [00:10<00:00,  8.34it/s][A
+Iteration:  93%|█████████▎| 78/84 [00:10<00:00,  8.35it/s][A
+Iteration:  94%|█████████▍| 79/84 [00:10<00:00,  8.35it/s][A
+Iteration:  95%|█████████▌| 80/84 [00:10<00:00,  8.35it/s][A
+Iteration:  96%|█████████▋| 81/84 [00:10<00:00,  8.35it/s][A
+Iteration:  98%|█████████▊| 82/84 [00:10<00:00,  8.35it/s][A
+Iteration:  99%|█████████▉| 83/84 [00:10<00:00,  8.36it/s][AIteration: 100%|██████████| 84/84 [00:11<00:00,  7.50it/s]
+
+Iteration:   0%|          | 0/56 [00:00<?, ?it/s][A
+Iteration:   2%|▏         | 1/56 [00:00<00:45,  1.20it/s][A
+Iteration:   5%|▌         | 3/56 [00:00<00:31,  1.68it/s][A
+Iteration:  14%|█▍        | 8/56 [00:01<00:20,  2.36it/s][A
+Iteration:  23%|██▎       | 13/56 [00:01<00:13,  3.29it/s][A
+Iteration:  32%|███▏      | 18/56 [00:01<00:08,  4.55it/s][A
+Iteration:  41%|████      | 23/56 [00:01<00:05,  6.23it/s][A
+Iteration:  50%|█████     | 28/56 [00:01<00:03,  8.38it/s][A
+Iteration:  59%|█████▉    | 33/56 [00:01<00:02, 11.06it/s][A
+Iteration:  68%|██████▊   | 38/56 [00:01<00:01, 14.26it/s][A
+Iteration:  77%|███████▋  | 43/56 [00:01<00:00, 17.89it/s][A
+Iteration:  86%|████████▌ | 48/56 [00:01<00:00, 21.81it/s][A
+Iteration:  95%|█████████▍| 53/56 [00:02<00:00, 25.79it/s][AIteration: 100%|██████████| 56/56 [00:02<00:00, 24.06it/s]
+***** Epoch: 2: Eval results *****
+  train_loss = 6.9979
+  cls_loss = 2.9877
+  label_cons_loss = 4.0102
+  best_eval_score = 0.0371
+  eval_score = 0.0817
+Epoch:   2%|▏         | 2/100 [00:27<22:06, 13.54s/it]
+Iteration:   0%|          | 0/84 [00:00<?, ?it/s][A
+Iteration:   1%|          | 1/84 [00:00<01:15,  1.10it/s][A
+Iteration:   2%|▏         | 2/84 [00:01<00:55,  1.47it/s][A
+Iteration:   4%|▎         | 3/84 [00:01<00:41,  1.96it/s][A
+Iteration:   5%|▍         | 4/84 [00:01<00:31,  2.53it/s][A
+Iteration:   6%|▌         | 5/84 [00:01<00:24,  3.20it/s][A
+Iteration:   7%|▋         | 6/84 [00:01<00:19,  3.92it/s][A
+Iteration:   8%|▊         | 7/84 [00:01<00:16,  4.65it/s][A
+Iteration:  10%|▉         | 8/84 [00:01<00:14,  5.36it/s][A
+Iteration:  11%|█         | 9/84 [00:01<00:12,  5.99it/s][A
+Iteration:  12%|█▏        | 10/84 [00:02<00:11,  6.54it/s][A
+Iteration:  13%|█▎        | 11/84 [00:02<00:10,  6.97it/s][A
+Iteration:  14%|█▍        | 12/84 [00:02<00:09,  7.32it/s][A
+Iteration:  15%|█▌        | 13/84 [00:02<00:09,  7.58it/s][A
+Iteration:  17%|█▋        | 14/84 [00:02<00:08,  7.78it/s][A
+Iteration:  18%|█▊        | 15/84 [00:02<00:08,  7.91it/s][A
+Iteration:  19%|█▉        | 16/84 [00:02<00:08,  8.02it/s][A
+Iteration:  20%|██        | 17/84 [00:02<00:08,  8.10it/s][A
+Iteration:  21%|██▏       | 18/84 [00:02<00:08,  8.14it/s][A
+Iteration:  23%|██▎       | 19/84 [00:03<00:07,  8.17it/s][A
+Iteration:  24%|██▍       | 20/84 [00:03<00:07,  8.20it/s][A
+Iteration:  25%|██▌       | 21/84 [00:03<00:07,  8.20it/s][A
+Iteration:  26%|██▌       | 22/84 [00:03<00:07,  8.21it/s][A
+Iteration:  27%|██▋       | 23/84 [00:03<00:07,  8.23it/s][A
+Iteration:  29%|██▊       | 24/84 [00:03<00:07,  8.22it/s][A
+Iteration:  30%|██▉       | 25/84 [00:03<00:07,  8.25it/s][A
+Iteration:  31%|███       | 26/84 [00:03<00:07,  8.24it/s][A
+Iteration:  32%|███▏      | 27/84 [00:04<00:06,  8.24it/s][A
+Iteration:  33%|███▎      | 28/84 [00:04<00:06,  8.25it/s][A
+Iteration:  35%|███▍      | 29/84 [00:04<00:06,  8.24it/s][A
+Iteration:  36%|███▌      | 30/84 [00:04<00:06,  8.23it/s][A
+Iteration:  37%|███▋      | 31/84 [00:04<00:06,  8.23it/s][A
+Iteration:  38%|███▊      | 32/84 [00:04<00:06,  8.24it/s][A
+Iteration:  39%|███▉      | 33/84 [00:04<00:06,  8.25it/s][A
+Iteration:  40%|████      | 34/84 [00:04<00:06,  8.26it/s][A
+Iteration:  42%|████▏     | 35/84 [00:05<00:05,  8.26it/s][A
+Iteration:  43%|████▎     | 36/84 [00:05<00:05,  8.27it/s][A
+Iteration:  44%|████▍     | 37/84 [00:05<00:05,  8.26it/s][A
+Iteration:  45%|████▌     | 38/84 [00:05<00:05,  8.25it/s][A
+Iteration:  46%|████▋     | 39/84 [00:05<00:05,  8.26it/s][A
+Iteration:  48%|████▊     | 40/84 [00:05<00:05,  8.26it/s][A
+Iteration:  49%|████▉     | 41/84 [00:05<00:05,  8.24it/s][A
+Iteration:  50%|█████     | 42/84 [00:05<00:05,  8.25it/s][A
+Iteration:  51%|█████     | 43/84 [00:06<00:04,  8.26it/s][A
+Iteration:  52%|█████▏    | 44/84 [00:06<00:04,  8.25it/s][A
+Iteration:  54%|█████▎    | 45/84 [00:06<00:04,  8.26it/s][A
+Iteration:  55%|█████▍    | 46/84 [00:06<00:04,  8.25it/s][A
+Iteration:  56%|█████▌    | 47/84 [00:06<00:04,  8.24it/s][A
+Iteration:  57%|█████▋    | 48/84 [00:06<00:04,  8.24it/s][A
+Iteration:  58%|█████▊    | 49/84 [00:06<00:04,  8.24it/s][A
+Iteration:  60%|█████▉    | 50/84 [00:06<00:04,  8.23it/s][A
+Iteration:  61%|██████    | 51/84 [00:06<00:04,  8.24it/s][A
+Iteration:  62%|██████▏   | 52/84 [00:07<00:03,  8.25it/s][A
+Iteration:  63%|██████▎   | 53/84 [00:07<00:03,  8.25it/s][A
+Iteration:  64%|██████▍   | 54/84 [00:07<00:03,  8.26it/s][A
+Iteration:  65%|██████▌   | 55/84 [00:07<00:03,  8.26it/s][A
+Iteration:  67%|██████▋   | 56/84 [00:07<00:03,  8.26it/s][A
+Iteration:  68%|██████▊   | 57/84 [00:07<00:03,  8.27it/s][A
+Iteration:  69%|██████▉   | 58/84 [00:07<00:03,  8.27it/s][A
+Iteration:  70%|███████   | 59/84 [00:07<00:03,  8.28it/s][A
+Iteration:  71%|███████▏  | 60/84 [00:08<00:02,  8.28it/s][A
+Iteration:  73%|███████▎  | 61/84 [00:08<00:02,  8.28it/s][A
+Iteration:  74%|███████▍  | 62/84 [00:08<00:02,  8.28it/s][A
+Iteration:  75%|███████▌  | 63/84 [00:08<00:02,  8.29it/s][A
+Iteration:  76%|███████▌  | 64/84 [00:08<00:02,  8.28it/s][A
+Iteration:  77%|███████▋  | 65/84 [00:08<00:02,  8.29it/s][A
+Iteration:  79%|███████▊  | 66/84 [00:08<00:02,  8.29it/s][A
+Iteration:  80%|███████▉  | 67/84 [00:08<00:02,  8.29it/s][A
+Iteration:  81%|████████  | 68/84 [00:09<00:01,  8.30it/s][A
+Iteration:  82%|████████▏ | 69/84 [00:09<00:01,  8.32it/s][A
+Iteration:  83%|████████▎ | 70/84 [00:09<00:01,  8.32it/s][A
+Iteration:  85%|████████▍ | 71/84 [00:09<00:01,  8.33it/s][A
+Iteration:  86%|████████▌ | 72/84 [00:09<00:01,  8.34it/s][A
+Iteration:  87%|████████▋ | 73/84 [00:09<00:01,  8.34it/s][A
+Iteration:  88%|████████▊ | 74/84 [00:09<00:01,  8.35it/s][A
+Iteration:  89%|████████▉ | 75/84 [00:09<00:01,  8.35it/s][A
+Iteration:  90%|█████████ | 76/84 [00:10<00:00,  8.35it/s][A
+Iteration:  92%|█████████▏| 77/84 [00:10<00:00,  8.36it/s][A
+Iteration:  93%|█████████▎| 78/84 [00:10<00:00,  8.35it/s][A
+Iteration:  94%|█████████▍| 79/84 [00:10<00:00,  8.36it/s][A
+Iteration:  95%|█████████▌| 80/84 [00:10<00:00,  8.36it/s][A
+Iteration:  96%|█████████▋| 81/84 [00:10<00:00,  8.36it/s][A
+Iteration:  98%|█████████▊| 82/84 [00:10<00:00,  8.37it/s][A
+Iteration:  99%|█████████▉| 83/84 [00:10<00:00,  8.36it/s][AIteration: 100%|██████████| 84/84 [00:11<00:00,  7.57it/s]
+
+Iteration:   0%|          | 0/56 [00:00<?, ?it/s][A
+Iteration:   2%|▏         | 1/56 [00:00<00:44,  1.22it/s][A
+Iteration:   7%|▋         | 4/56 [00:00<00:30,  1.71it/s][A
+Iteration:  16%|█▌        | 9/56 [00:01<00:19,  2.41it/s][A
+Iteration:  25%|██▌       | 14/56 [00:01<00:12,  3.36it/s][A
+Iteration:  34%|███▍      | 19/56 [00:01<00:07,  4.64it/s][A
+Iteration:  43%|████▎     | 24/56 [00:01<00:05,  6.35it/s][A
+Iteration:  52%|█████▏    | 29/56 [00:01<00:03,  8.54it/s][A
+Iteration:  61%|██████    | 34/56 [00:01<00:01, 11.26it/s][A
+Iteration:  70%|██████▉   | 39/56 [00:01<00:01, 14.48it/s][A
+Iteration:  79%|███████▊  | 44/56 [00:01<00:00, 18.16it/s][A
+Iteration:  88%|████████▊ | 49/56 [00:01<00:00, 22.11it/s][A
+Iteration:  96%|█████████▋| 54/56 [00:02<00:00, 26.07it/s][AIteration: 100%|██████████| 56/56 [00:02<00:00, 24.66it/s]
+***** Epoch: 3: Eval results *****
+  train_loss = 6.8047
+  cls_loss = 2.9715
+  label_cons_loss = 3.8332
+  best_eval_score = 0.0817
+  eval_score = 0.1969
+Epoch:   3%|▎         | 3/100 [00:40<21:49, 13.50s/it]
+Iteration:   0%|          | 0/84 [00:00<?, ?it/s][A
+Iteration:   1%|          | 1/84 [00:00<01:19,  1.05it/s][A
+Iteration:   2%|▏         | 2/84 [00:01<00:57,  1.42it/s][A
+Iteration:   4%|▎         | 3/84 [00:01<00:43,  1.88it/s][A
+Iteration:   5%|▍         | 4/84 [00:01<00:32,  2.45it/s][A
+Iteration:   6%|▌         | 5/84 [00:01<00:25,  3.10it/s][A
+Iteration:   7%|▋         | 6/84 [00:01<00:20,  3.81it/s][A
+Iteration:   8%|▊         | 7/84 [00:01<00:16,  4.54it/s][A
+Iteration:  10%|▉         | 8/84 [00:01<00:14,  5.24it/s][A
+Iteration:  11%|█         | 9/84 [00:01<00:12,  5.88it/s][A
+Iteration:  12%|█▏        | 10/84 [00:02<00:11,  6.42it/s][A
+Iteration:  13%|█▎        | 11/84 [00:02<00:10,  6.87it/s][A
+Iteration:  14%|█▍        | 12/84 [00:02<00:09,  7.21it/s][A
+Iteration:  15%|█▌        | 13/84 [00:02<00:09,  7.49it/s][A
+Iteration:  17%|█▋        | 14/84 [00:02<00:09,  7.68it/s][A
+Iteration:  18%|█▊        | 15/84 [00:02<00:08,  7.82it/s][A
+Iteration:  19%|█▉        | 16/84 [00:02<00:08,  7.93it/s][A
+Iteration:  20%|██        | 17/84 [00:02<00:08,  8.02it/s][A
+Iteration:  21%|██▏       | 18/84 [00:03<00:08,  8.07it/s][A
+Iteration:  23%|██▎       | 19/84 [00:03<00:08,  8.11it/s][A
+Iteration:  24%|██▍       | 20/84 [00:03<00:07,  8.14it/s][A
+Iteration:  25%|██▌       | 21/84 [00:03<00:07,  8.16it/s][A
+Iteration:  26%|██▌       | 22/84 [00:03<00:07,  8.18it/s][A
+Iteration:  27%|██▋       | 23/84 [00:03<00:07,  8.18it/s][A
+Iteration:  29%|██▊       | 24/84 [00:03<00:07,  8.19it/s][A
+Iteration:  30%|██▉       | 25/84 [00:03<00:07,  8.19it/s][A
+Iteration:  31%|███       | 26/84 [00:04<00:07,  8.20it/s][A
+Iteration:  32%|███▏      | 27/84 [00:04<00:06,  8.20it/s][A
+Iteration:  33%|███▎      | 28/84 [00:04<00:06,  8.21it/s][A
+Iteration:  35%|███▍      | 29/84 [00:04<00:06,  8.21it/s][A
+Iteration:  36%|███▌      | 30/84 [00:04<00:06,  8.21it/s][A
+Iteration:  37%|███▋      | 31/84 [00:04<00:06,  8.21it/s][A
+Iteration:  38%|███▊      | 32/84 [00:04<00:06,  8.21it/s][A
+Iteration:  39%|███▉      | 33/84 [00:04<00:06,  8.21it/s][A
+Iteration:  40%|████      | 34/84 [00:04<00:06,  8.21it/s][A
+Iteration:  42%|████▏     | 35/84 [00:05<00:05,  8.20it/s][A
+Iteration:  43%|████▎     | 36/84 [00:05<00:05,  8.20it/s][A
+Iteration:  44%|████▍     | 37/84 [00:05<00:05,  8.21it/s][A
+Iteration:  45%|████▌     | 38/84 [00:05<00:05,  8.21it/s][A
+Iteration:  46%|████▋     | 39/84 [00:05<00:05,  8.19it/s][A
+Iteration:  48%|████▊     | 40/84 [00:05<00:05,  8.17it/s][A
+Iteration:  49%|████▉     | 41/84 [00:05<00:05,  8.17it/s][A
+Iteration:  50%|█████     | 42/84 [00:05<00:05,  8.17it/s][A
+Iteration:  51%|█████     | 43/84 [00:06<00:05,  8.19it/s][A
+Iteration:  52%|█████▏    | 44/84 [00:06<00:04,  8.20it/s][A
+Iteration:  54%|█████▎    | 45/84 [00:06<00:04,  8.21it/s][A
+Iteration:  55%|█████▍    | 46/84 [00:06<00:04,  8.20it/s][A
+Iteration:  56%|█████▌    | 47/84 [00:06<00:04,  8.21it/s][A
+Iteration:  57%|█████▋    | 48/84 [00:06<00:04,  8.22it/s][A
+Iteration:  58%|█████▊    | 49/84 [00:06<00:04,  8.24it/s][A
+Iteration:  60%|█████▉    | 50/84 [00:06<00:04,  8.25it/s][A
+Iteration:  61%|██████    | 51/84 [00:07<00:03,  8.26it/s][A
+Iteration:  62%|██████▏   | 52/84 [00:07<00:03,  8.26it/s][A
+Iteration:  63%|██████▎   | 53/84 [00:07<00:03,  8.27it/s][A
+Iteration:  64%|██████▍   | 54/84 [00:07<00:03,  8.27it/s][A
+Iteration:  65%|██████▌   | 55/84 [00:07<00:03,  8.27it/s][A
+Iteration:  67%|██████▋   | 56/84 [00:07<00:03,  8.28it/s][A
+Iteration:  68%|██████▊   | 57/84 [00:07<00:03,  8.28it/s][A
+Iteration:  69%|██████▉   | 58/84 [00:07<00:03,  8.29it/s][A
+Iteration:  70%|███████   | 59/84 [00:08<00:03,  8.29it/s][A
+Iteration:  71%|███████▏  | 60/84 [00:08<00:02,  8.30it/s][A
+Iteration:  73%|███████▎  | 61/84 [00:08<00:02,  8.31it/s][A
+Iteration:  74%|███████▍  | 62/84 [00:08<00:02,  8.30it/s][A
+Iteration:  75%|███████▌  | 63/84 [00:08<00:02,  8.30it/s][A
+Iteration:  76%|███████▌  | 64/84 [00:08<00:02,  8.30it/s][A
+Iteration:  77%|███████▋  | 65/84 [00:08<00:02,  8.30it/s][A
+Iteration:  79%|███████▊  | 66/84 [00:08<00:02,  8.30it/s][A
+Iteration:  80%|███████▉  | 67/84 [00:08<00:02,  8.30it/s][A
+Iteration:  81%|████████  | 68/84 [00:09<00:01,  8.31it/s][A
+Iteration:  82%|████████▏ | 69/84 [00:09<00:01,  8.34it/s][A
+Iteration:  83%|████████▎ | 70/84 [00:09<00:01,  8.37it/s][A
+Iteration:  85%|████████▍ | 71/84 [00:09<00:01,  8.39it/s][A
+Iteration:  86%|████████▌ | 72/84 [00:09<00:01,  8.40it/s][A
+Iteration:  87%|████████▋ | 73/84 [00:09<00:01,  8.41it/s][Aslurmstepd: error: *** JOB 372352 ON gpu1 CANCELLED AT 2026-09-09T01:06:30 ***

@@ -25,7 +25,7 @@ python run.py \
     --dataset MIntRec \
     --method mag_bert \
     --data_mode multi-class \
-    --train --save_results --tune --seed 3 \
+    --train --save_results --tune --seed 7 \
     --config_file_name mag_bert_ablation \
     --log_path logs/ablation_components \
     --results_path results_ablation/components \
