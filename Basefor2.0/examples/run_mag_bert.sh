@@ -1,14 +1,14 @@
 #!/bin/bash
-#SBATCH --job-name=job1
-#SBATCH --output=seed45_%j.log
-#SBATCH --error=seed45_error%j.log
+#SBATCH --job-name=job1_da2
+#SBATCH --output=_%j.log
+#SBATCH --error=_error%j.log
 #SBATCH --partition=gpuA800
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=1
 #SBATCH --cpus-per-task=9
 #SBATCH --mem=100G
 #SBATCH --gres=gpu:1
-#SBATCH --time=24:00:00
+#SBATCH --time=4:00:00
 #SBATCH --exclude=gpu4,gpu12
 NODE=$(hostname)
 echo "===== 当前任务运行节点：$NODE ====="
@@ -41,7 +41,7 @@ conda activate mvcl-daf
 
 for dataset in "MIntRec2.0"
 do
-    for seed in 4
+    for seed in 2
     do
         python /public/home/202420144954/job1/Basefor2.0/run.py\
             --dataset $dataset \
@@ -52,10 +52,10 @@ do
             --tune \
             --seed $seed \
             --logger_name 'intra_inter_fusion' \
-            --log_path '/public/home/202420144954/job1/Basefor2.0/logs/rerun' \
+            --log_path '/public/home/202420144954/job1/Basefor2.0/logs/1225' \
             --config_file_name 'mag_bert' \
             --results_file_name 'results_ablation.csv' \
-            --results_path '/public/home/202420144954/job1/Basefor2.0/results_ablation' \
+            --results_path '/public/home/202420144954/job1/Basefor2.0/results_1225' \
             --video_feats_path 'video_feats.pkl' \
             --audio_feats_path 'audio_feats.pkl' \
             --text_backbone 'bert-large-uncased'

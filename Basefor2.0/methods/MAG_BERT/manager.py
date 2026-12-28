@@ -6,9 +6,10 @@ from utils.functions import restore_model, save_model, EarlyStopping
 from tqdm import trange, tqdm
 from utils.metrics import AverageMeter, Metrics
 from transformers import AdamW, get_linear_schedule_with_warmup
-from .loss import TripletContrastiveLoss,SingleContrastiveLoss,KContrastiveLoss
-from collections import defaultdict
-from .LabelAttentionClassifier import MoELabelAttentionClassifier
+# 此处有修改
+# from .loss import TripletContrastiveLoss,SingleContrastiveLoss,KContrastiveLoss
+# from collections import defaultdict
+# from .LabelAttentionClassifier import MoELabelAttentionClassifier
 
 __all__ = ['MAG_BERT']
 
@@ -27,12 +28,14 @@ class MAG_BERT:
         
         self.args = args
         self.criterion = nn.CrossEntropyLoss()
-        self.label_cons_criterion = TripletContrastiveLoss(device = self.device, temperature=0.07)
+        # 此处有修改
+        # self.label_cons_criterion = TripletContrastiveLoss(device = self.device, temperature=0.07)
         self.metrics = Metrics(args)
-        self.label_classifier = MoELabelAttentionClassifier(
-            num_experts=args.num_experts,
-            hidden_dim=1024
-        ).to(self.device)
+        # 此处有修改
+        # self.label_classifier = MoELabelAttentionClassifier(
+        #     num_experts=args.num_experts,
+        #     hidden_dim=1024
+        # ).to(self.device)
 
         self.optimizer, self.scheduler = self._set_optimizer(args, data, self.model)
 
@@ -42,8 +45,9 @@ class MAG_BERT:
             self.model = restore_model(self.model, args.model_output_path)
 
     def _set_optimizer(self, args, data, model):
-        
-        param_optimizer = list(model.named_parameters())+ list(self.label_classifier.named_parameters()) + list(self.label_cons_criterion.named_parameters())
+        # 此处有修改
+        # param_optimizer = list(model.named_parameters())+ list(self.label_classifier.named_parameters()) + list(self.label_cons_criterion.named_parameters())
+        param_optimizer = list(model.named_parameters())
         no_decay = ['bias', 'LayerNorm.bias', 'LayerNorm.weight','logit_scales', 'loss_scale']
         optimizer_grouped_parameters = [
             {'params': [p for n, p in param_optimizer if not any(nd in n for nd in no_decay)], 'weight_decay': args.weight_decay},
@@ -69,7 +73,8 @@ class MAG_BERT:
             self.model.train()
             loss_record = AverageMeter()
             cls_loss_record = AverageMeter()
-            label_cons_loss_record = AverageMeter()
+            # 此处有修改
+            # label_cons_loss_record = AverageMeter()
             
             for step, batch in enumerate(tqdm(self.train_dataloader, desc="Iteration")):
                 # torch.Size([16, 3, 30])
@@ -86,61 +91,56 @@ class MAG_BERT:
                     outputs = self.model(text_feats, video_feats, audio_feats)
                     # 输出概率分布
                     logits = outputs[0]
+                    # 此处有修改
                     # 输出句子向量
                     cls_output = outputs[1]
 
-                    # cls_loss = self.criterion(logits, label_ids)
+                    cls_loss = self.criterion(logits, label_ids)
 
+                    # 此处有修改
                     # 加载标签描述向量
-                    label_description_embedding = torch.load("/public/home/202420144954/MIntRec-TCLMAP/MIntRec2.0/label_descriptions_mintrec2.0.pt") 
-                    intent_to_embeddings = defaultdict(list)
-                    for item in label_description_embedding.values():
-                        intent = item["intent"]
-                        emb = item["embedding"]  # shape: [L, D]
-                        intent_to_embeddings[intent].append(torch.tensor(emb))
-                    # 2. 保证每个 intent 恰好有 3 个描述
-                    for k, v in intent_to_embeddings.items():
-                        assert len(v) == 3, f"Intent {k} does not have exactly 3 embeddings"
-                    
-                    # 基于标签描述计算分类损失
-                    all_label_embeds = []
-                    for label_idx in range(args.num_labels):
-                        # [3, D]
-                        embs = torch.stack(intent_to_embeddings[label_idx], dim=0).to(self.device)
-                        all_label_embeds.append(embs)
-                    all_label_embeds = torch.stack(all_label_embeds, dim=0)  # [num_labels, 3, D]
-                    # cls_output_norm = F.normalize(cls_output, dim=-1)  # 归一化 [B, D]
-                    # label_embeds_norm = F.normalize(all_label_embeds, dim=-1)  # 归一化 [num_labels, 3, D]
-                    # sim = torch.einsum('bd, lcd -> blc', cls_output_norm, label_embeds_norm) # 相似度计算: [B, num_labels, 3]
-                    # sim_scores = sim.sum(dim=-1)  # 每个标签的三个描述向量相似度求和 [B, num_labels]
-                    sim_scores, weights = self.label_classifier(cls_output, all_label_embeds)
-                    cls_loss = self.criterion(sim_scores, label_ids) # 交叉熵分类损失
+                    # label_description_embedding = torch.load("/public/home/202420144954/MIntRec-TCLMAP/MIntRec2.0/label_descriptions_mintrec2.0.pt") 
+                    # intent_to_embeddings = defaultdict(list)
+                    # for item in label_description_embedding.values():
+                    #     intent = item["intent"]
+                    #     emb = item["embedding"]  # shape: [L, D]
+                    #     intent_to_embeddings[intent].append(torch.tensor(emb))
+                    # # 2. 保证每个 intent 恰好有 3 个描述
+                    # for k, v in intent_to_embeddings.items():
+                    #     assert len(v) == 3, f"Intent {k} does not have exactly 3 embeddings"
+            
+                    # all_label_embeds = []
+                    # for label_idx in range(args.num_labels):
+                    #     # [3, D]
+                    #     embs = torch.stack(intent_to_embeddings[label_idx], dim=0).to(self.device)
+                    #     all_label_embeds.append(embs)
+                    # all_label_embeds = torch.stack(all_label_embeds, dim=0)  # [num_labels, 3, D]
+                    # sim_scores, weights = self.label_classifier(cls_output, all_label_embeds)
+                    # cls_loss = self.criterion(sim_scores, label_ids) # 交叉熵分类损失
 
-                    # 3. 构造 [T, 3, D] 张量
-                    all_intents = sorted(intent_to_embeddings.keys())   # 保证固定顺序
-                    label_embed_all = []
-                    for intent in all_intents:
-                        emb_list = intent_to_embeddings[intent]   # list of 3 tensors, 每个 [1, D]
-                        emb_list = [e.view(1, -1) for e in emb_list]
-                        stacked = torch.cat(emb_list, dim=0)      # [3, D]
-                        label_embed_all.append(stacked)
+                    # # 3. 构造 [T, 3, D] 张量用于计算损失
+                    # all_intents = sorted(intent_to_embeddings.keys())   # 保证固定顺序
+                    # label_embed_all = []
+                    # for intent in all_intents:
+                    #     emb_list = intent_to_embeddings[intent]   # list of 3 tensors, 每个 [1, D]
+                    #     emb_list = [e.view(1, -1) for e in emb_list]
+                    #     stacked = torch.cat(emb_list, dim=0)      # [3, D]
+                    #     label_embed_all.append(stacked)
 
-                    label_embed = torch.stack(label_embed_all, dim=0).to(self.device)  # [T, 3, D]
-                    # print("cls_output:", cls_output.shape)   # 期望 [B, D]
-                    # print("label_desc:", label_embed.shape)   # 期望 [T, 3, D]
+                    # label_embed = torch.stack(label_embed_all, dim=0).to(self.device)  # [T, 3, D]
 
-                    label_cons_loss = self.label_cons_criterion(cls_output, label_embed,label_ids)
+                    # label_cons_loss = self.label_cons_criterion(cls_output, label_embed,label_ids)
 
-
-                    loss = cls_loss + label_cons_loss
-                    # loss = cls_loss
+                    # 此处有修改
+                    # loss = cls_loss + label_cons_loss
+                    loss = cls_loss
 
                     self.optimizer.zero_grad()
-
                     loss.backward()
                     loss_record.update(loss.item(), label_ids.size(0))
                     cls_loss_record.update(cls_loss.item(), label_ids.size(0))
-                    label_cons_loss_record.update(label_cons_loss.item(),label_ids.size(0))
+                    # 此处有修改
+                    # label_cons_loss_record.update(label_cons_loss.item(),label_ids.size(0))
                     
                     self.optimizer.step()
                     self.scheduler.step()
@@ -151,7 +151,7 @@ class MAG_BERT:
             eval_results = {
                 'train_loss': round(loss_record.avg, 4),
                 'cls_loss': round(cls_loss_record.avg, 4),
-                'label_cons_loss': round(label_cons_loss_record.avg, 4),
+                # 'label_cons_loss': round(label_cons_loss_record.avg, 4),# 此处有修改
                 'best_eval_score': round(early_stopping.best_score, 4),
                 'eval_score': round(eval_score, 4)
             }
@@ -203,41 +203,39 @@ class MAG_BERT:
                 logits = output[0]
                 cls_output = output[1]
 
-                # 加载标签描述向量
-                label_description_embedding = torch.load("/public/home/202420144954/MIntRec-TCLMAP/MIntRec2.0/label_descriptions_mintrec2.0.pt") 
-                intent_to_embeddings = defaultdict(list)
-                for item in label_description_embedding.values():
-                    intent = item["intent"]
-                    emb = item["embedding"]  # shape: [L, D]
-                    intent_to_embeddings[intent].append(torch.tensor(emb))
-                # 2. 保证每个 intent 恰好有 3 个描述
-                for k, v in intent_to_embeddings.items():
-                    assert len(v) == 3, f"Intent {k} does not have exactly 3 embeddings"
+                # 此处有修改
+                # # 加载标签描述向量
+                # label_description_embedding = torch.load("/public/home/202420144954/MIntRec-TCLMAP/MIntRec2.0/label_descriptions_mintrec2.0.pt") 
+                # intent_to_embeddings = defaultdict(list)
+                # for item in label_description_embedding.values():
+                #     intent = item["intent"]
+                #     emb = item["embedding"]  # shape: [L, D]
+                #     intent_to_embeddings[intent].append(torch.tensor(emb))
+                # # 2. 保证每个 intent 恰好有 3 个描述
+                # for k, v in intent_to_embeddings.items():
+                #     assert len(v) == 3, f"Intent {k} does not have exactly 3 embeddings"
                     
-                # 基于标签描述计算分类损失
-                all_label_embeds = []
-                for label_idx in range(args.num_labels):
-                    # [3, D]
-                    embs = torch.stack(intent_to_embeddings[label_idx], dim=0).to(self.device)
-                    all_label_embeds.append(embs)
+                # # 基于标签描述计算分类损失
+                # all_label_embeds = []
+                # for label_idx in range(args.num_labels):
+                #     # [3, D]
+                #     embs = torch.stack(intent_to_embeddings[label_idx], dim=0).to(self.device)
+                #     all_label_embeds.append(embs)
+                # all_label_embeds = torch.stack(all_label_embeds, dim=0)  # [num_labels, 3, D]
 
-                all_label_embeds = torch.stack(all_label_embeds, dim=0)  # [num_labels, 3, D]
-                # cls_output_norm = F.normalize(cls_output, dim=-1)  # 归一化 [B, D]
-                # label_embeds_norm = F.normalize(all_label_embeds, dim=-1)  # 归一化 [num_labels, 3, D]
-                # sim = torch.einsum('bd, lcd -> blc', cls_output_norm, label_embeds_norm) # 相似度计算: [B, num_labels, 3]
-                # sim_scores = sim.sum(dim=-1)  # 每个标签的三个描述向量相似度求和 [B, num_labels]
-                
-                sim_scores, weights = self.label_classifier(cls_output, all_label_embeds)
+                # 此处有修改
+                # sim_scores, weights = self.label_classifier(cls_output, all_label_embeds)
                 
 
-                # total_logits = torch.cat((total_logits, logits))
-                total_logits = torch.cat((total_logits, sim_scores))
+                total_logits = torch.cat((total_logits, logits))
+                # 此处有修改
+                # total_logits = torch.cat((total_logits, sim_scores))
 
                 total_labels = torch.cat((total_labels, label_ids))
  
 
-                # loss = self.criterion(logits, label_ids)
-                loss = self.criterion(sim_scores, label_ids) 
+                loss = self.criterion(logits, label_ids)
+                # loss = self.criterion(sim_scores, label_ids) 
 
 
                 loss_record.update(loss.item(), label_ids.size(0))

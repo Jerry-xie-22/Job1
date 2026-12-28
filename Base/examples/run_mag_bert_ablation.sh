@@ -8,7 +8,7 @@
 #SBATCH --cpus-per-task=9
 #SBATCH --mem=100G
 #SBATCH --gres=gpu:1
-#SBATCH --time=24:00:00
+#SBATCH --time=2:00:00
 #SBATCH --exclude=gpu4
 
 set -e

@@ -10,6 +10,6 @@ class Param(BaseParam):
             # 'full',
             'label_cons_only',
             'label_classifier_only',
-            'without_both',
+            # 'without_both',
         ]
         return parameters
